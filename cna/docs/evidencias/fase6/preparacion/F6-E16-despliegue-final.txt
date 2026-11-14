@@ -1,0 +1,95 @@
+Fuente Git: 65b11733e5dbaddbebef014636586168b97db16a
+Secretos externos y CA existentes: referencias verificadas; valores no leidos.
+Preflight: estado previo de los diez servicios y filtro privado preparado.
+2026-11-14T05:58:12.314288+00:00
+{"service": "cna_audit", "image": "cna-audit-svc:1.0.0-87c76ad-db4af96523a3", "health": "healthy", "user": "10001:10001", "memory_MiB": 192.0}
+{"service": "cna_bridge", "image": "cna-event-bridge-svc:1.0.0-87c76ad-7135bd137bad", "health": "healthy", "user": "10001:10001", "memory_MiB": 128.0}
+{"service": "cna_export", "image": "cna-export-svc:1.0.0-a151dc4-e9c7ee889430", "health": "healthy", "user": "10001:10001", "memory_MiB": 128.0}
+{"service": "cna_export_redis", "image": "redis:7.4.6-alpine", "health": "healthy", "user": "redis", "memory_MiB": 128.0}
+{"service": "cna_export_worker", "image": "cna-export-svc:1.0.0-a151dc4-e9c7ee889430", "health": "healthy", "user": "10001:10001", "memory_MiB": 192.0}
+{"service": "cna_media", "image": "cna-media-svc:1.0.0-a151dc4-fc03bcebeae1", "health": "healthy", "user": "10001:10001", "memory_MiB": 320.0}
+{"service": "cna_minio", "image": "cna-minio:2025.09.07", "health": "healthy", "user": "10001:10001", "memory_MiB": 256.0}
+{"service": "cna_nats", "image": "nats:2.11.8-alpine", "health": "healthy", "user": "10001:10001", "memory_MiB": 128.0}
+{"service": "cna_postgres", "image": "postgres:17.6-alpine", "health": "healthy", "user": "", "memory_MiB": 256.0}
+{"service": "cna_search", "image": "cna-search-svc:1.0.0-87c76ad-021cea696896", "health": "healthy", "user": "10001:10001", "memory_MiB": 192.0}
+Diez contenedores healthy. Limites MiB: 1920.0
+PASS runtime F6-E16: los diez contenedores tienen healthcheck saludable y limites.
+F6-E16: un solo manifiesto, diez servicios. Secretos y volumenes externos conservados.
+Since --detach=false was not specified, tasks will be created in the background.
+In a future release, --detach=false will become the default.
+Updating service cna_export_worker (id: wvtagpmkda8raz0y475csebvj)
+Updating service cna_nats (id: j4o5s5x45x0j39lbrjle2l6mq)
+Updating service cna_search (id: i4evfr4reutp0paprqgs72r62)
+Updating service cna_export (id: 8noide7uwplz3p2tjm8rg7v0l)
+Updating service cna_media (id: ag0zl7e5xinbb9jcgvjvufim7)
+Updating service cna_export_redis (id: c5mywe3qv1qtm3l0ij3cj8k01)
+Updating service cna_postgres (id: y9x1jm4tifm0ekwwuwutrzox8)
+Updating service cna_audit (id: of1udbbb3ofs306rtx3t9ls9h)
+Updating service cna_bridge (id: aamm286swddehu9ptpal8smj1)
+Updating service cna_minio (id: ns6wa12lwyw8rt7bmlcj97ru5)
+Esperando convergencia: cna_nats
+Esperando convergencia: cna_nats
+Esperando convergencia: cna_nats
+Esperando convergencia: cna_nats
+Convergencia Swarm: diez servicios con actualizacion terminada y tarea Running.
+Esperando el estado final saludable en VM-2...
+2026-11-14T05:58:37.226194+00:00
+{"service": "cna_audit", "image": "cna-audit-svc:1.0.0-87c76ad-db4af96523a3", "health": "healthy", "user": "10001:10001", "memory_MiB": 192.0}
+{"service": "cna_bridge", "image": "cna-event-bridge-svc:1.0.0-87c76ad-7135bd137bad", "health": "healthy", "user": "10001:10001", "memory_MiB": 128.0}
+{"service": "cna_export", "image": "cna-export-svc:1.0.0-a151dc4-e9c7ee889430", "health": "healthy", "user": "10001:10001", "memory_MiB": 128.0}
+{"service": "cna_export_redis", "image": "redis:7.4.6-alpine", "health": "healthy", "user": "redis", "memory_MiB": 128.0}
+{"service": "cna_export_worker", "image": "cna-export-svc:1.0.0-a151dc4-e9c7ee889430", "health": "healthy", "user": "10001:10001", "memory_MiB": 192.0}
+{"service": "cna_media", "image": "cna-media-svc:1.0.0-a151dc4-fc03bcebeae1", "health": "healthy", "user": "10001:10001", "memory_MiB": 320.0}
+{"service": "cna_minio", "image": "cna-minio:2025.09.07", "health": "healthy", "user": "10001:10001", "memory_MiB": 256.0}
+{"service": "cna_nats", "image": "nats:2.11.8-alpine", "health": "healthy", "user": "10001:10001", "memory_MiB": 128.0}
+{"service": "cna_postgres", "image": "postgres:17.6-alpine", "health": "healthy", "user": "", "memory_MiB": 256.0}
+{"service": "cna_search", "image": "cna-search-svc:1.0.0-87c76ad-021cea696896", "health": "healthy", "user": "10001:10001", "memory_MiB": 192.0}
+Diez contenedores healthy. Limites MiB: 1920.0
+PASS runtime F6-E16: los diez contenedores tienen healthcheck saludable y limites.
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+Hostname api.bookstack.local does match certificate
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+2026-11-14T05:58:40+00:00
+Nodo: arqwebserver
+Gateway API: TLS 1.3 verificado y ruta /v2/search responde HTTP 401 sin clave, como corresponde.
+BookStack nativo /login: HTTP 200 con certificado verificado.
+Configuracion: /etc/nginx/conf.d/cna-api.conf
+Respaldo y comprobacion: /var/backups/cna-gateway.nOnMW0
+Gateway instalado. El cierre de B5 requiere F6-E14/F6-E15/F6-E16 y la comprobacion del 503 JSON.
+Gateway /v2/search?q=beta sin clave: HTTP 401
+Gateway /v2/audit sin clave: HTTP 401
+Gateway /v2/exports/00000000-0000-0000-0000-000000000000 sin clave: HTTP 401
+Gateway /v2/media/00000000-0000-0000-0000-000000000000 sin clave: HTTP 401
+Verificando auditoria del evento real de BookStack por el gateway...
+2026-11-14T05:58:46.720590+00:00
+{"service": "cna_audit", "image": "cna-audit-svc:1.0.0-87c76ad-db4af96523a3", "health": "healthy", "user": "10001:10001", "memory_MiB": 192.0}
+{"service": "cna_bridge", "image": "cna-event-bridge-svc:1.0.0-87c76ad-7135bd137bad", "health": "healthy", "user": "10001:10001", "memory_MiB": 128.0}
+{"service": "cna_export", "image": "cna-export-svc:1.0.0-a151dc4-e9c7ee889430", "health": "healthy", "user": "10001:10001", "memory_MiB": 128.0}
+{"service": "cna_export_redis", "image": "redis:7.4.6-alpine", "health": "healthy", "user": "redis", "memory_MiB": 128.0}
+{"service": "cna_export_worker", "image": "cna-export-svc:1.0.0-a151dc4-e9c7ee889430", "health": "healthy", "user": "10001:10001", "memory_MiB": 192.0}
+{"service": "cna_media", "image": "cna-media-svc:1.0.0-a151dc4-fc03bcebeae1", "health": "healthy", "user": "10001:10001", "memory_MiB": 320.0}
+{"service": "cna_minio", "image": "cna-minio:2025.09.07", "health": "healthy", "user": "10001:10001", "memory_MiB": 256.0}
+{"service": "cna_nats", "image": "nats:2.11.8-alpine", "health": "healthy", "user": "10001:10001", "memory_MiB": 128.0}
+{"service": "cna_postgres", "image": "postgres:17.6-alpine", "health": "healthy", "user": "", "memory_MiB": 256.0}
+{"service": "cna_search", "image": "cna-search-svc:1.0.0-87c76ad-021cea696896", "health": "healthy", "user": "10001:10001", "memory_MiB": 192.0}
+Diez contenedores healthy. Limites MiB: 1920.0
+PASS runtime F6-E16: los diez contenedores tienen healthcheck saludable y limites.
+Auditoria real por gateway HTTP 200: {"event_id": "d8521090-bb3d-4d65-a4b7-728fec445414", "type": "bookstack.page.updated", "occurred_at": "2026-11-14T00:16:51+00:00", "recorded_at": "2026-11-14T00:16:51.307400+00:00", "request_id": "57fcb693f916427487ff019231bfe52a", "actor": {"id": 1, "name": "Admin"}, "entity": {"type": "page", "id": "3"}, "action": "updated"}
+X-Request-ID de consulta gateway: e56dde0827de3ddd6a900de8d346ac92
+PASS integracion S2: el evento real de BookStack de F6-E4 esta registrado y consultable por gateway.
+ID             NAME                MODE         REPLICAS   IMAGE                                             PORTS
+of1udbbb3ofs   cna_audit           replicated   1/1        cna-audit-svc:1.0.0-87c76ad-db4af96523a3          
+aamm286swdde   cna_bridge          replicated   1/1        cna-event-bridge-svc:1.0.0-87c76ad-7135bd137bad   
+8noide7uwplz   cna_export          replicated   1/1        cna-export-svc:1.0.0-a151dc4-e9c7ee889430         
+c5mywe3qv1qt   cna_export_redis    replicated   1/1        redis:7.4.6-alpine                                
+wvtagpmkda8r   cna_export_worker   replicated   1/1        cna-export-svc:1.0.0-a151dc4-e9c7ee889430         
+ag0zl7e5xinb   cna_media           replicated   1/1        cna-media-svc:1.0.0-a151dc4-fc03bcebeae1          
+ns6wa12lwyw8   cna_minio           replicated   1/1        cna-minio:2025.09.07                              
+j4o5s5x45x0j   cna_nats            replicated   1/1        nats:2.11.8-alpine                                
+y9x1jm4tifm0   cna_postgres        replicated   1/1        postgres:17.6-alpine                              
+i4evfr4reutp   cna_search          replicated   1/1        cna-search-svc:1.0.0-87c76ad-021cea696896         
+2026-11-14T05:58:47+00:00
+PASS F6-E16: despliegue completo desde fuente Git, diez contenedores healthy y cuatro rutas por gateway.
+No se borraron volumenes ni se recrearon secretos; BookStack nativo conserva HTTP 200.
