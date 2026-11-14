@@ -1,0 +1,15 @@
+Fuente: salida aportada desde arqweb@arqwebserver.
+Nodos: arqwebserver Ready/Drain/Leader; cna-node1 Ready/Active.
+Tarea: xt1e8i0yu5i5r9xxiqgofcn30, cna_export_minio_init.1.
+Imagen: cna-minio-client:2025.08.13. Nodo: cna-node1.
+Estado: Shutdown / Failed; task: non-zero exit (137).
+Logs:
+Paso: bucket privado exports.
+Paso: cuenta y politica limitada de S3.
+
+137 indica terminación por SIGKILL; no se recibió State.OOMKilled ni
+registro del kernel que confirme OOM. El límite anterior del init era
+96 MiB. Se preparó elevarlo a 256 MiB con GOMEMLIMIT=192MiB y
+GOMAXPROCS=2, solo para esa tarea temporal. Redis, MinIO, otros servicios
+y el secreto de BookStack no se reemplazan. La inicialización es
+repetible sobre el bucket existente. Pendiente reintento y resultado.

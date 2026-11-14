@@ -1,0 +1,346 @@
+Nodo: cna-node1
+2026-11-14T04:49:06.194384+00:00
+B3 / F6-E9-E10: imagenes, usuario, limites, healthcheck y montajes; no se imprimen variables ni secretos.
+
+F6-E9: docker image ls
+REPOSITORY             TAG                          SIZE
+cna-media-svc          1.0.0-a151dc4-fc03bcebeae1   341MB
+cna-export-svc         1.0.0-a151dc4-e9c7ee889430   316MB
+cna-minio-client       2025.08.13                   176MB
+cna-minio              2025.09.07                   285MB
+cna-search-svc         1.0.0-87c76ad-021cea696896   257MB
+cna-event-bridge-svc   1.0.0-87c76ad-7135bd137bad   257MB
+cna-search-svc         1.0.0-87c76ad-277ad9eb91f4   257MB
+cna-audit-svc          1.0.0-87c76ad-db4af96523a3   257MB
+postgres               17.6-alpine                  398MB
+redis                  7.4.6-alpine                 61.2MB
+nats                   2.11.8-alpine                39.2MB
+
+Imagenes de contenedores activos | tamano MiB
+cna-audit-svc:1.0.0-87c76ad-db4af96523a3 | 244.82
+cna-event-bridge-svc:1.0.0-87c76ad-7135bd137bad | 244.87
+cna-export-svc:1.0.0-a151dc4-e9c7ee889430 | 300.95
+cna-media-svc:1.0.0-a151dc4-fc03bcebeae1 | 325.5
+cna-minio:2025.09.07 | 271.64
+cna-search-svc:1.0.0-87c76ad-021cea696896 | 244.9
+nats:2.11.8-alpine | 37.39
+postgres:17.6-alpine | 379.2
+redis:7.4.6-alpine | 57.85
+
+F6-E10: campos filtrados de docker inspect por contenedor
+{
+  "service": "cna_audit",
+  "image": "cna-audit-svc:1.0.0-87c76ad-db4af96523a3",
+  "image_id": "sha256:28e94813e60e07388a6048ad1ba7a640589d83a0ab3c7cd205a55e8b6a86c157",
+  "user": "10001:10001",
+  "memory": 201326592,
+  "nano_cpus": 500000000,
+  "cpu_quota": 0,
+  "cpu_period": 0,
+  "read_only": true,
+  "healthcheck": {
+    "Test": [
+      "CMD-SHELL",
+      "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=3)\""
+    ],
+    "Interval": 20000000000,
+    "Timeout": 5000000000,
+    "StartPeriod": 30000000000,
+    "Retries": 3
+  },
+  "health_state": "healthy",
+  "mounts": [],
+  "cpu_limit": 0.5,
+  "memory_MiB": 192.0
+}
+{
+  "service": "cna_bridge",
+  "image": "cna-event-bridge-svc:1.0.0-87c76ad-7135bd137bad",
+  "image_id": "sha256:d2e2a0a5d05797cb16605f1e439fe1f20c3c48e7f4af46d9515ffbc589128ec3",
+  "user": "10001:10001",
+  "memory": 134217728,
+  "nano_cpus": 250000000,
+  "cpu_quota": 0,
+  "cpu_period": 0,
+  "read_only": true,
+  "healthcheck": {
+    "Test": [
+      "CMD-SHELL",
+      "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=3)\""
+    ],
+    "Interval": 20000000000,
+    "Timeout": 5000000000,
+    "StartPeriod": 40000000000,
+    "Retries": 3
+  },
+  "health_state": "healthy",
+  "mounts": [
+    {
+      "type": "tmpfs",
+      "target": "/tmp",
+      "rw": true
+    }
+  ],
+  "cpu_limit": 0.25,
+  "memory_MiB": 128.0
+}
+{
+  "service": "cna_export",
+  "image": "cna-export-svc:1.0.0-a151dc4-e9c7ee889430",
+  "image_id": "sha256:ae199ff4624637dbbf7002c5392afbb839ff4435cac6a7473f974c30a82a7afb",
+  "user": "10001:10001",
+  "memory": 134217728,
+  "nano_cpus": 500000000,
+  "cpu_quota": 0,
+  "cpu_period": 0,
+  "read_only": true,
+  "healthcheck": {
+    "Test": [
+      "CMD-SHELL",
+      "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=3)\""
+    ],
+    "Interval": 20000000000,
+    "Timeout": 5000000000,
+    "StartPeriod": 30000000000,
+    "Retries": 3
+  },
+  "health_state": "healthy",
+  "mounts": [
+    {
+      "type": "tmpfs",
+      "target": "/tmp",
+      "rw": true
+    }
+  ],
+  "cpu_limit": 0.5,
+  "memory_MiB": 128.0
+}
+{
+  "service": "cna_export_redis",
+  "image": "redis:7.4.6-alpine",
+  "image_id": "sha256:3b73847e72874be07e6657b129a94761662b79bc0f679273757d4218573b2a98",
+  "user": "redis",
+  "memory": 134217728,
+  "nano_cpus": 250000000,
+  "cpu_quota": 0,
+  "cpu_period": 0,
+  "read_only": true,
+  "healthcheck": {
+    "Test": [
+      "CMD-SHELL",
+      "REDISCLI_AUTH=$(cat /run/secrets/export_redis_password) redis-cli ping | grep -qx PONG"
+    ],
+    "Interval": 15000000000,
+    "Timeout": 4000000000,
+    "StartPeriod": 15000000000,
+    "Retries": 3
+  },
+  "health_state": "healthy",
+  "mounts": [
+    {
+      "type": "volume",
+      "target": "/data",
+      "rw": true
+    },
+    {
+      "type": "tmpfs",
+      "target": "/tmp",
+      "rw": true
+    }
+  ],
+  "cpu_limit": 0.25,
+  "memory_MiB": 128.0
+}
+{
+  "service": "cna_export_worker",
+  "image": "cna-export-svc:1.0.0-a151dc4-e9c7ee889430",
+  "image_id": "sha256:ae199ff4624637dbbf7002c5392afbb839ff4435cac6a7473f974c30a82a7afb",
+  "user": "10001:10001",
+  "memory": 201326592,
+  "nano_cpus": 500000000,
+  "cpu_quota": 0,
+  "cpu_period": 0,
+  "read_only": true,
+  "healthcheck": {
+    "Test": [
+      "CMD-SHELL",
+      "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=3)\""
+    ],
+    "Interval": 20000000000,
+    "Timeout": 5000000000,
+    "StartPeriod": 30000000000,
+    "Retries": 3
+  },
+  "health_state": "healthy",
+  "mounts": [
+    {
+      "type": "tmpfs",
+      "target": "/tmp",
+      "rw": true
+    }
+  ],
+  "cpu_limit": 0.5,
+  "memory_MiB": 192.0
+}
+{
+  "service": "cna_media",
+  "image": "cna-media-svc:1.0.0-a151dc4-fc03bcebeae1",
+  "image_id": "sha256:34f7168d37aab8f708dbdaed03d87bc068d7fef76366b12d228aaba11aa73e7a",
+  "user": "10001:10001",
+  "memory": 335544320,
+  "nano_cpus": 500000000,
+  "cpu_quota": 0,
+  "cpu_period": 0,
+  "read_only": true,
+  "healthcheck": {
+    "Test": [
+      "CMD-SHELL",
+      "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=3)\""
+    ],
+    "Interval": 20000000000,
+    "Timeout": 5000000000,
+    "StartPeriod": 30000000000,
+    "Retries": 3
+  },
+  "health_state": "healthy",
+  "mounts": [
+    {
+      "type": "tmpfs",
+      "target": "/tmp",
+      "rw": true
+    }
+  ],
+  "cpu_limit": 0.5,
+  "memory_MiB": 320.0
+}
+{
+  "service": "cna_minio",
+  "image": "cna-minio:2025.09.07",
+  "image_id": "sha256:755f01f5bf6edd035a51034ec6a8dbfca23ca4a53f57544deb26164a1ef68782",
+  "user": "10001:10001",
+  "memory": 268435456,
+  "nano_cpus": 500000000,
+  "cpu_quota": 0,
+  "cpu_period": 0,
+  "read_only": true,
+  "healthcheck": {
+    "Test": [
+      "CMD",
+      "curl",
+      "-fsS",
+      "http://127.0.0.1:9000/minio/health/live"
+    ],
+    "Interval": 15000000000,
+    "Timeout": 4000000000,
+    "StartPeriod": 30000000000,
+    "Retries": 3
+  },
+  "health_state": "healthy",
+  "mounts": [
+    {
+      "type": "volume",
+      "target": "/data",
+      "rw": true
+    }
+  ],
+  "cpu_limit": 0.5,
+  "memory_MiB": 256.0
+}
+{
+  "service": "cna_nats",
+  "image": "nats:2.11.8-alpine",
+  "image_id": "sha256:71092f77d707a4a81b12aca5096d6b2d2e07ad16aa57c84066940a17af74f61a",
+  "user": "10001:10001",
+  "memory": 134217728,
+  "nano_cpus": 250000000,
+  "cpu_quota": 0,
+  "cpu_period": 0,
+  "read_only": true,
+  "healthcheck": {
+    "Test": [
+      "CMD-SHELL",
+      "/bin/busybox wget -q -O /dev/null http://127.0.0.1:8222/healthz"
+    ],
+    "Interval": 10000000000,
+    "Timeout": 3000000000,
+    "StartPeriod": 20000000000,
+    "Retries": 3
+  },
+  "health_state": "healthy",
+  "mounts": [
+    {
+      "type": "volume",
+      "target": "/data",
+      "rw": true
+    }
+  ],
+  "cpu_limit": 0.25,
+  "memory_MiB": 128.0
+}
+{
+  "service": "cna_postgres",
+  "image": "postgres:17.6-alpine",
+  "image_id": "sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94",
+  "user": "",
+  "memory": 268435456,
+  "nano_cpus": 500000000,
+  "cpu_quota": 0,
+  "cpu_period": 0,
+  "read_only": false,
+  "healthcheck": {
+    "Test": [
+      "CMD-SHELL",
+      "pg_isready -U postgres -d audit_db"
+    ],
+    "Interval": 10000000000,
+    "Timeout": 3000000000,
+    "Retries": 6
+  },
+  "health_state": "healthy",
+  "mounts": [
+    {
+      "type": "volume",
+      "target": "/var/lib/postgresql/data",
+      "rw": true
+    }
+  ],
+  "cpu_limit": 0.5,
+  "memory_MiB": 256.0
+}
+{
+  "service": "cna_search",
+  "image": "cna-search-svc:1.0.0-87c76ad-021cea696896",
+  "image_id": "sha256:2bca0627bc00658c7f1547987100ff970a55a102e4c668b2aa1507ad16de0aca",
+  "user": "10001:10001",
+  "memory": 201326592,
+  "nano_cpus": 500000000,
+  "cpu_quota": 0,
+  "cpu_period": 0,
+  "read_only": true,
+  "healthcheck": {
+    "Test": [
+      "CMD-SHELL",
+      "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=3)\""
+    ],
+    "Interval": 20000000000,
+    "Timeout": 5000000000,
+    "StartPeriod": 40000000000,
+    "Retries": 3
+  },
+  "health_state": "healthy",
+  "mounts": [
+    {
+      "type": "tmpfs",
+      "target": "/tmp",
+      "rw": true
+    }
+  ],
+  "cpu_limit": 0.5,
+  "memory_MiB": 192.0
+}
+Presupuesto de contenedores activos MiB: 1920.0
+RAM visible MiB: 2599.37
+Margen teorico para SO/Docker MiB: 679.37
+No es una medicion bajo carga ni incluye replicas/observabilidad futuras.
+PASS perfiles de imagen/aplicacion y presupuesto de RAM. Cotejar con Dockerfiles multi-stage del repositorio.
+No se declara Fase 6 completa; unir estas salidas a la revision de B3 y pendientes B4/B5.

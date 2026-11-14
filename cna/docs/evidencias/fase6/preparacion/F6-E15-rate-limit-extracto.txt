@@ -1,0 +1,10 @@
+Salida aportada por el equipo desde arqwebserver.
+100 GET concurrentes a /v2/search, 32 hilos, sin credenciales.
+Resultados HTTP: {401: 25, 429: 75}
+Duracion segundos: 0.486
+Ejemplo HTTP 429; Content-Type application/json.
+X-Request-ID: 752059f03a62985d35be40b8969d3993
+{"error":{"code":"rate_limited","message":"Se excedio el limite de solicitudes.","request_id":"752059f03a62985d35be40b8969d3993"}}
+2026-11-14T05:23:51.899547+00:00
+PASS F6-E14/F6-E15: nginx -t correcto y rechazo 429 JSON real con correlacion.
+No se detuvieron servicios ni se modificaron configuraciones o datos.

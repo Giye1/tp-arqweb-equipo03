@@ -165,6 +165,253 @@ subcarpeta \texttt{preparacion}, con el nombre:
 \begin{quote}\small\ttfamily
 F6-E4-busqueda-edicion-real.txt
 \end{quote}
-F6-E4 y CA-3 resultaron satisfactorios para esta edición. Aún faltan la
-comprobación del borrado en S1 y los restantes servicios y criterios de B2;
-este resultado tampoco cierra por sí solo B4 ni B5.
+F6-E4 y CA-3 resultaron satisfactorios para esta edición. El borrado de S1
+se documenta a continuación. Los restantes servicios y criterios de B2
+permanecen abiertos; este resultado tampoco cierra por sí solo B4 ni B5.
+
+\clearpage
+\subsubsection{Eliminación de páginas del índice ante un evento real}
+\label{sec:b2-search-delete}
+
+Para verificar el requisito de B2.1 se creó una página temporal en el
+libro Pruebas CNA, con el contenido \texttt{verificacionborradocna}.
+El observador de solo lectura identificó la página 4, comprobó su
+presencia inicial en el índice, en la API y en la búsqueda por gateway,
+y solicitó eliminarla desde la interfaz de BookStack. La página 3
+utilizada en la edición anterior se conservó.
+
+BookStack emitió \texttt{bookstack.page.deleted} para la página 4 del
+libro 2. JetStream entregó ese evento nuevo al consumidor.
+La cuenta de BookStack registrada en el evento fue Sofia, ID 4.
+S1 confirmó su procesamiento en \texttt{search\_events}. La comprobación
+consultó además la tabla del índice: no se limitó a comprobar que el
+gateway ocultara una página que ya no fuera accesible en el monolito.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{0.55\textwidth}p{0.35\textwidth}}
+\hline
+\textbf{Comprobación} & \textbf{Resultado obtenido} \\
+\hline
+Evento real nuevo para la página temporal & \texttt{bookstack.page.deleted} \\
+Identificador registrado en \texttt{search\_events} & Confirmado \\
+Filas de página 4 en \texttt{search\_documents} & 0 \\
+Búsqueda por el término de control en gateway & \texttt{total=0}, \texttt{items=[]} \\
+\hline
+\end{tabular}
+\caption{B2.1: comprobación de eliminación del índice y ausencia en búsqueda tras el evento real de borrado.}
+\label{tab:b2-search-delete}
+\end{table}
+
+El evento observado fue:
+\begin{quote}\small\ttfamily
+00bddb2d-9d38-4695-805e-05dc01fe9145
+\end{quote}
+Su fecha de ocurrencia fue \texttt{2026-11-14T01:07:45Z} (UTC).
+La salida textual aportada por el equipo se conserva como
+\texttt{B2-S1-borrado-evento-real.txt} en la subcarpeta
+\texttt{preparacion} de las evidencias de Fase 6. El extracto conservado
+contiene el evento real, la confirmación en base de datos, la consulta
+por gateway y el resultado final de la comprobación.
+
+\textbf{Resultado:} eliminación por evento de S1 verificada. Este ensayo
+no mide CA-3 ni sustituye las pruebas de los servicios S3 y S4,
+de integración completa B4 o de despliegue completo B5.
+
+\clearpage
+\subsection{B2.3: exportación asíncrona con API y worker separados}
+\label{sec:b2-export}
+
+S3 se desplegó en VM-2 como dos procesos independientes:
+\texttt{cna\_export} recibe solicitudes y expone su estado;
+\texttt{cna\_export\_worker} obtiene la exportación desde la API nativa
+de BookStack y almacena el resultado. Ambos utilizan la imagen:
+\begin{quote}\small\ttfamily
+cna-export-svc:1.0.0-a151dc4-e9c7ee889430
+\end{quote}
+La imagen superó 16 pruebas automatizadas en Linux. Los estados y la cola
+de trabajos residen en Redis con AOF y volumen; los archivos se conservan
+en el bucket privado \texttt{exports} de MinIO. La cuenta de MinIO de S3
+tiene acceso limitado a ese bucket. La API usa la credencial de lectura;
+el worker recibe una credencial de BookStack separada con permiso de
+exportación. Su prueba devolvió exportación Markdown HTTP 200 y
+administración de usuarios HTTP 403, con TLS verificado.
+
+\paragraph{F6-E6 / P38: ciclo real mediante curl.}
+Desde VM-2 se solicitó por HTTPS al gateway exportar la página 3 como PDF.
+El POST devolvió HTTP 202 con \texttt{job\_id}; las consultas posteriores
+mostraron \texttt{running} y \texttt{done}. El trabajo fue:
+\begin{quote}\small\ttfamily
+1b369be4-da20-4155-b958-a48809b97b3e
+\end{quote}
+La URL prefirmada permitió descargar un PDF de \textbf{701.828 bytes}
+con HTTP 200. La misma URL devolvió HTTP 403 después de vencer.
+La firma se ocultó en la salida conservada; los comandos utilizaron
+la URL real. El objeto permaneció almacenado después del vencimiento.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=7.0cm,keepaspectratio]{../../../cna/docs/evidencias/fase6/preparacion/F6-E6-exportacion-curl.png}
+\caption{F6-E6 / P38: trabajo de exportación terminado, descarga del PDF por URL prefirmada y rechazo de la misma URL al vencer.}
+\label{fig:F6-E6}
+\end{figure}
+
+La salida de F6-E6 registra el ciclo entre
+\texttt{2026-11-14T03:23:50Z} y \texttt{03:24:54Z}, en UTC.
+El vencimiento declarado fue \texttt{03:24:52.424266Z}.
+Su SHA-256 se conserva íntegro en la evidencia textual del mismo nombre.
+
+\clearpage
+\subsubsection{F6-E7 / P39: objeto de exportación en MinIO}
+
+Se accedió a la consola MinIO mediante un túnel SSH por VM-1.
+La captura muestra \texttt{exports} con acceso \texttt{PRIVATE} y el
+archivo del mismo trabajo de F6-E6:
+\begin{quote}\small\ttfamily
+1b369be4-da20-4155-b958-a48809b97b3e.pdf
+\end{quote}
+La consola informa \textbf{685,4 KiB}; el tamaño coincide, por redondeo,
+con los 701.828 bytes comprobados en la descarga.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../../../cna/docs/evidencias/fase6/preparacion/F6-E7-objeto-minio.png}
+\caption{F6-E7 / P39: PDF del trabajo verificado en el bucket privado exports de MinIO, con nombre y tamaño coincidentes.}
+\label{fig:F6-E7}
+\end{figure}
+
+\paragraph{Trazabilidad y límites del resultado.}
+Las fuentes de S3 se conservan en \path{cna/services/export_svc/};
+su Dockerfile y los scripts de construcción y despliegue se conservan
+en el proyecto junto con los contratos. La petición de creación tuvo el identificador:
+\begin{quote}\small\ttfamily
+797599d2db07fe11e039f1873fa0c45c
+\end{quote}
+Las salidas y capturas F6-E6/F6-E7 se encuentran en la subcarpeta
+\texttt{preparacion} de las evidencias de Fase 6. El caso \texttt{failed},
+los errores, la correlación y las respuestas del contrato también están
+cubiertos por las pruebas automatizadas; no se presentan como estados
+observados en este trabajo, que terminó satisfactoriamente.
+
+\textbf{Resultado de B2.3:} ciclo funcional y evidencias F6-E6/F6-E7
+verificados. La recuperación de un worker interrumpido a mitad del trabajo
+se comprobará en X3 de Fase 7. El servicio de medios S4 se documenta a
+continuación; la revisión final de B3, B4 y B5 permanece pendiente.
+
+\clearpage
+\subsection{B2.4: medios con miniaturas y evento de subida}
+\label{sec:b2-media}
+
+S4 se desplegó como \texttt{cna\_media} en VM-2. Los originales,
+miniaturas y metadatos se conservan en el bucket privado \texttt{media},
+con credencial propia y política separada de \texttt{exports}.
+El servicio valida PNG, JPEG y WebP según el contrato A3, con máximo
+de 10 MiB y 20 millones de píxeles. Genera una miniatura PNG que conserva
+la proporción y no supera 320 por 320 píxeles.
+
+\paragraph{F6-E8 / P40: subida y recuperación por gateway.}
+La prueba generó una imagen de control PNG de 640 por 480 píxeles;
+no se presenta como un archivo extraído del monolito. El POST multipart
+a \texttt{/v2/media} por HTTPS devolvió HTTP 200 y el identificador:
+\begin{quote}\small\ttfamily
+823c50fe-9c9e-5ecd-996c-7f1a4f92ff22
+\end{quote}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{p{0.56\textwidth}p{0.34\textwidth}}
+\hline
+\textbf{Comprobación} & \textbf{Resultado real} \\
+\hline
+Archivo original \texttt{control.png} & 1.946 bytes; 640 por 480 \\
+GET de metadatos y original & HTTP 200; original idéntico \\
+GET de miniatura por gateway & HTTP 200; PNG de 320 por 240 \\
+Repetición con la misma clave & Mismo recurso y metadatos \\
+Evento en JetStream & \texttt{media.uploaded} confirmado \\
+\hline
+\end{tabular}
+\caption{F6-E8 / P40: resultados del servicio de medios por gateway.}
+\label{tab:F6-E8}
+\end{table}
+
+\IfFileExists{../../../cna/docs/evidencias/fase6/preparacion/F6-E8-medios-gateway.png}{%
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=5.5cm,keepaspectratio]{../../../cna/docs/evidencias/fase6/preparacion/F6-E8-medios-gateway.png}
+\caption{F6-E8: subida de imagen, miniatura recuperada y evento real confirmado.}
+\label{fig:F6-E8}
+\end{figure}
+}{}
+
+\paragraph{Evento durable y correlación.}
+El evento observado fue:
+\begin{quote}\small\ttfamily
+ce3fb78f-ebf2-5d0f-a286-c408777fc825
+\end{quote}
+Su \texttt{request\_id} coincide con X-Request-ID de la subida:
+\begin{quote}\small\ttfamily
+e1782444e1371115794226e21420d42f
+\end{quote}
+La herramienta confirmó el evento en JetStream y la marca del outbox
+posterior a PubAck. Las claves de objeto corresponden al original y la
+miniatura del mismo recurso. La salida completa se conserva como
+\texttt{F6-E8-medios-gateway.txt} en las evidencias de Fase 6.
+
+\textbf{Resultado específico de B2.4:} subida, miniatura, recuperación
+por gateway y publicación del evento verificados. La revisión conjunta
+de B2 se documenta a continuación. Las evidencias finales B3--B5
+conservan su alcance propio.
+
+\clearpage
+\subsection{Cierre de B2: requisitos comunes y datos externos}
+\label{sec:b2-cierre}
+
+Se verificaron los cinco procesos de S1, S2, S3 API/worker y S4 mediante
+el script de revisión común. Las sondas \texttt{/healthz} y
+\texttt{/readyz} devolvieron HTTP 200; \texttt{/metrics} expuso el
+contador de solicitudes por código y el histograma de duración.
+Las respuestas conservaron el X-Request-ID de la comprobación y se
+localizó, para cada proceso, su log JSON correlacionado con
+\texttt{timestamp}, \texttt{level}, \texttt{service},
+\texttt{request\_id} y \texttt{message}.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{p{0.28\textwidth}p{0.62\textwidth}}
+\hline
+\textbf{Proceso} & \textbf{Comprobación de datos conservados} \\
+\hline
+S1 búsqueda & Página 3 encontrada por el término beta. \\
+S2 auditoría & Evento original de F6-E5 consultable por entidad. \\
+S3 API & Job original de F6-E6 en done, con su tamaño original. \\
+S3 worker & Estado en Redis y objeto de 701.828 bytes en MinIO; metadato de correlación coincidente. \\
+S4 medios & Recurso original de F6-E8, imagen de 1.946 bytes y miniatura de 320 por 240. \\
+\hline
+\end{tabular}
+\caption{Revisión común de B2: datos originales de las pruebas funcionales conservados en los almacenes externos.}
+\label{tab:b2-cierre-datos}
+\end{table}
+
+La revisión se vinculó al procedimiento de recreación de S3/S4. S2 ya
+contaba con el ensayo de recreación documentado y S1 se había reemplazado
+al actualizar su imagen. Los scripts de configuración utilizan variables
+de entorno y referencias a secretos externos; los valores de credenciales
+no se incluyen en las salidas. Las imágenes conservan sus pruebas,
+ejecutables con un comando de unittest por servicio.
+
+S4 ejecutó además sus 15 pruebas Linux en un contenedor aislado sin red
+ni datos montados: resultado OK, en 6,018 segundos. La revisión común
+terminó con PASS el \texttt{2026-11-14T04:23:57.618826Z} (UTC).
+El extracto recibido conserva un ejemplo del log JSON de S4 y el resultado
+global de los cinco procesos; se guarda como:
+\begin{quote}\small\ttfamily
+B2-revision-comun-extracto.txt
+\end{quote}
+Los registros completos de revisión y de recreación se guardaron en las
+VM como \texttt{B2-revision-comun.txt} y \texttt{B2-recreacion.txt}.
+
+\textbf{Resultado de B2:} los cuatro servicios cuentan con sus funciones
+específicas, evidencias F6-E4--F6-E8 y revisión común satisfactoria.
+No se confunde este cierre con B3, B4 o B5, ni con los experimentos de
+resiliencia, escalado y observabilidad de Fase 7.

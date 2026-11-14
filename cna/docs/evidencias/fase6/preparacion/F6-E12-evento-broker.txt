@@ -1,0 +1,67 @@
+Nodo: cna-node1
+2026-11-14T05:11:31+00:00
+F6-E12: CLI oficial de NATS; lectura de mensajes existentes, sin publicar ni consumir con ACK.
+Credencial transferida por stdin; no se imprime ni se guarda en archivos.
+v0.2.4
+Comando: nats stream info BOOKSTACK_PAGES
+Information for Stream BOOKSTACK_PAGES created 2026-11-13 03:38:30
+
+                Subjects: bookstack.page.*
+                Replicas: 1
+                 Storage: File
+
+Options:
+
+               Retention: Limits
+         Acknowledgments: true
+          Discard Policy: Old
+        Duplicate Window: 2m0s
+    Allows Batch Publish: false
+         Allows Counters: false
+       Allows Msg Delete: true
+  Allows Per-Message TTL: false
+            Allows Purge: true
+          Allows Rollups: false
+
+Limits:
+
+        Maximum Messages: unlimited
+     Maximum Per Subject: unlimited
+           Maximum Bytes: 64 MiB
+             Maximum Age: 7d0h0m0s
+    Maximum Message Size: unlimited
+       Maximum Consumers: unlimited
+
+State:
+
+            Host Version: 2.11.8
+      Required API Level: 0 hosted at level 1
+                Messages: 8
+                   Bytes: 3.1 KiB
+          First Sequence: 1 @ 2026-11-13 03:48:25
+           Last Sequence: 8 @ 2026-11-14 01:07:45
+        Active Consumers: 2
+      Number of Subjects: 3
+
+Comando: nats stream get BOOKSTACK_PAGES --last-for bookstack.page.updated
+Item: BOOKSTACK_PAGES#6 received 2026-11-14 00:16:51.258625895 +0000 UTC (4h54m42s) on Subject bookstack.page.updated
+
+Headers:
+  Nats-Msg-Id: d8521090-bb3d-4d65-a4b7-728fec445414
+
+{"type": "bookstack.page.updated", "payload": {"actor": {"id": 1, "name": "Admin"}, "book_id": 2, "page_id": 3, "source_revision": 5}, "version": "1.0", "event_id": "d8521090-bb3d-4d65-a4b7-728fec445414", "request_id": "57fcb693f916427487ff019231bfe52a", "occurred_at": "2026-11-14T00:16:51.000000Z"}
+
+
+Comando: nats stream get CNA_DLQ 1
+Item: CNA_DLQ#1 received 2026-11-14 04:55:46.680160764 +0000 UTC (15m47s) on Subject dlq.audit-svc.media.uploaded
+
+Headers:
+  X-Request-ID: F6-E13-ef3ce83e813e462185420324643b6e71
+  X-Failure: ValidationError
+  X-Delivery-Attempts: 5
+
+{"event_id": "1bafec2e-b384-4d24-a618-7d2ef95cea52", "type": "media.uploaded", "occurred_at": "2026-11-14T04:55:11.484492+00:00", "request_id": "F6-E13-ef3ce83e813e462185420324643b6e71", "payload": {}}
+
+
+2026-11-14T05:11:34+00:00
+Lectura CLI terminada. Cotejar el event_id de page.updated con F6-E4 y el de DLQ con F6-E13.

@@ -1,0 +1,12 @@
+Fuente: salida aportada desde arqweb@arqwebserver.
+Comando: sudo bash ~/tp2-b2-s3/cna/deploy/b2-export/terminar-exportacion-manager.sh 3
+Token ID y Token Secret ingresados de forma oculta; sus valores no se conservan.
+
+2026-11-14T03:06:48+00:00
+Nodo: arqwebserver
+PASS: exportacion Markdown HTTP 200, administracion de usuarios HTTP 403, TLS verificado.
+Secreto creado: cna_bookstack_export_token. Cuenta de lectura de S1 conservada.
+
+Alcance: credencial especifica para exportacion validada y almacenada.
+Este extracto no contiene la creacion de servicios, readiness ni comprobacion
+del gateway de S3. Falta recibir el resto del resultado del despliegue y F6-E6/E7.

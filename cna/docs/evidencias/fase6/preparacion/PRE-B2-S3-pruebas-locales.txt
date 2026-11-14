@@ -1,0 +1,16 @@
+Pruebas ejecutadas localmente en Windows, no en las VM.
+Entorno: cna/services/.venv, Python 3.12 del runtime local.
+
+python -m unittest discover -s tests -p test_export.py -v
+Ran 16 tests in 1.248s
+OK
+
+python -m unittest discover -s tests -v
+Ran 64 tests in 5.125s
+OK
+
+Alcance S3: contrato 202 y estados, validación, autenticación, errores,
+sondas/métricas, request_id, API nativa, orden obtención/subida/confirmación,
+cancelación sin ACK, eventos válidos y claves de respuesta públicas.
+Utiliza dobles de prueba: no acredita un job real, MinIO por gateway,
+persistencia real del estado, expiración real ni X3 de Fase 7.

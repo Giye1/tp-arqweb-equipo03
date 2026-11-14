@@ -1,0 +1,16 @@
+Fuente: salida aportada desde arqweb@arqwebserver.
+Comandos: docker service ps y logs de cna_export_redis y cna_minio.
+
+Redis: tareas repetidas con non-zero exit (1).
+mkdir: can't create directory '/tmp/redis': Read-only file system
+
+MinIO: tarea ym5i9h7jijfb en cna-node1 Running 38 seconds ago.
+Version: RELEASE.2025-09-07T16-13-09Z; API/console iniciadas.
+
+Diagnostico: el servicio Redis no tiene un tmpfs escribible en /tmp.
+Correccion local: declarar tmpfs mediante la sintaxis larga de volumes,
+con target /tmp y size 8388608 para Redis y 16777216 para MinIO.
+Correccion inmediata indicada desde VM-1: docker service update
+--mount-add type=tmpfs,destination=/tmp,tmpfs-size=8388608
+--detach=false cna_export_redis.
+Aplicacion y convergencia todavia pendientes de confirmacion.

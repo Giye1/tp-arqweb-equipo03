@@ -1,0 +1,46 @@
+Nodo: cna-node1
+2026-11-14T05:04:37+00:00
+2026-11-14T05:04:39.079244+00:00
+B4: 40 consultas reales de busqueda a S1; sin modificar contenido.
+Consulta 1 HTTP 200
+Consulta 2 HTTP 200
+Consulta 3 HTTP 200
+Consulta 4 HTTP 200
+Consulta 5 HTTP 200
+Consulta 6 HTTP 200
+Consulta 7 HTTP 200
+Consulta 8 HTTP 200
+Consulta 9 HTTP 200
+Consulta 10 HTTP 200
+Consulta 11 HTTP 200
+Consulta 12 HTTP 200
+Consulta 13 HTTP 200
+Consulta 14 HTTP 200
+Consulta 15 HTTP 200
+Consulta 16 HTTP 200
+Consulta 17 HTTP 200
+Consulta 18 HTTP 200
+Consulta 19 HTTP 200
+Consulta 20 HTTP 200
+Consulta 21 HTTP 200
+Consulta 22 HTTP 200
+Consulta 23 HTTP 200
+Consulta 24 HTTP 200
+Consulta 25 HTTP 200
+Consulta 26 HTTP 200
+Consulta 27 HTTP 200
+Consulta 28 HTTP 200
+Consulta 29 HTTP 200
+Consulta 30 HTTP 200
+Consulta 31 HTTP 200
+Consulta 32 HTTP 200
+Consulta 33 HTTP 200
+Consulta 34 HTTP 200
+Consulta 35 HTTP 200
+Consulta 36 HTTP 200
+Consulta 37 HTTP 200
+Consulta 38 HTTP 200
+Consulta 39 HTTP 200
+Consulta 40 HTTP 200
+2026-11-14T05:05:23.351440+00:00
+PASS: 40 peticiones completadas. Correlacionar esta ventana con ss en VM-1.

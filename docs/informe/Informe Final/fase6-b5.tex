@@ -1,0 +1,105 @@
+% !TeX root = main.tex
+\clearpage
+\subsection{B5: API Gateway y orquestación}
+\label{sec:fase6-b5}
+
+\subsubsection{Entrada HTTPS, rutas y correlación}
+El server block de \texttt{api.bookstack.local} se ejecuta en el Nginx
+de VM-1, con TLS 1.3, el certificado de doble SAN y las cabeceras HSTS,
+nosniff, Referrer-Policy, X-Frame-Options y Content-Security-Policy.
+Nginx genera un identificador para cada petición y lo propaga como
+X-Request-ID al upstream y a la respuesta. El log de acceso es JSON; registra la ruta
+sin la query para evitar almacenar firmas de descarga.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{p{0.40\textwidth}p{0.27\textwidth}p{0.22\textwidth}}
+\hline
+\textbf{Ruta} & \textbf{Servicio} & \textbf{Puerto VM-2} \\
+\hline
+\texttt{/v2/search} & Búsqueda S1 & 8081 \\
+\texttt{/v2/audit} & Auditoría S2 & 8082 \\
+\texttt{/v2/exports} y job & Exportación S3 & 8083 \\
+\texttt{/v2/media} y recurso & Medios S4 & 8084 \\
+\texttt{/exports/} & Descarga firmada MinIO & 9000 \\
+\hline
+\end{tabular}
+\caption{Upstreams del gateway completo: entrada pública por HTTPS y destino privado en VM-2.}
+\label{tab:b5-rutas}
+\end{table}
+
+Cada upstream declara tiempo de conexión de 3 segundos y tiempo de
+lectura de 15 o 30 segundos según la operación. Los puertos publicados
+por Docker se filtran para admitir únicamente VM-1 por la interfaz
+host-only. La ruta de descarga conserva Host, URI y query, necesarios
+para validar la firma S3; no convierte el bucket en público.
+
+\subsubsection{F6-E14 y F6-E15: configuración y límite de solicitudes}
+La prueba de configuración \texttt{nginx -t} resultó satisfactoria.
+La zona de rate limiting aplica 10 solicitudes por segundo y burst de
+20 sobre las rutas \texttt{/v2/}. El ensayo envió 100 GET concurrentes,
+con 32 hilos y sin credenciales: 25 respuestas fueron HTTP 401 y 75
+fueron HTTP 429, en 0,486 segundos. Las respuestas 401 corresponden a
+solicitudes admitidas por el límite pero rechazadas por autenticación.
+
+El rechazo 429 utilizó Content-Type application/json y el código
+\texttt{rate\_limited}; su request\_id coincidió con X-Request-ID.
+La prueba terminó el 14 de noviembre de 2026 a las 05:23:51 UTC.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.29\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase6/preparacion/F6-E15-rate-limit-429.png..png}
+\caption{F6-E15: límite excedido con respuesta HTTP 429 JSON y correlación de la petición.}
+\label{fig:f6-e15-rate-limit}
+\end{figure}
+
+\subsubsection{Error uniforme 503 y continuidad del monolito}
+Se redujo temporalmente S1 a cero réplicas y se consultó su ruta en
+el gateway. Nginx devolvió HTTP 503 en JSON, con código
+\texttt{service\_unavailable} y request\_id correlacionado, en lugar
+de una página HTML de error. El login nativo de BookStack mantuvo HTTP
+200 durante la interrupción. El script restauró la réplica original y
+comprobó \texttt{/readyz} HTTP 200 y login nativo HTTP 200.
+
+El resultado recibido a las 05:27:38 UTC conserva el PASS de la prueba
+y la confirmación de restauración. Se documenta como comprobación
+funcional de B5; no sustituye las mediciones de MTTR ni los experimentos
+específicos de Fase 7.
+
+\subsubsection{F6-E16: manifiesto completo y procedencia reproducible}
+El directorio \texttt{cna/deploy/stack-completo} contiene el manifiesto
+generado para los diez servicios y un punto de entrada de despliegue.
+La preparación de VM-2 verificó las imágenes, los volúmenes existentes
+y el filtro privado, incluido el puerto de auditoría. El comando de
+VM-1 conserva secretos y volúmenes externos, aplica un solo manifiesto
+Swarm, espera la convergencia y comprueba los healthchecks reales en
+el worker antes de validar el gateway.
+
+El observador es una tarea temporal con límite de 128 MiB, eliminada
+al terminar. Utiliza únicamente consultas GET a la API local Docker;
+no imprime variables ni secretos. Su acceso al socket requiere UID 0;
+los contenedores de aplicación mantienen UID 10001. El presupuesto
+transitorio suma 2048 MiB, inferior a la RAM visible de 2599,37 MiB.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{p{0.45\textwidth}p{0.44\textwidth}}
+\hline
+\textbf{Comprobación del despliegue previo} & \textbf{Resultado recibido} \\
+\hline
+Auditoría, puente, búsqueda, exportación API y worker, medios, PostgreSQL, NATS, Redis y MinIO & Diez servicios con una réplica de una y healthchecks saludables. \\
+Rutas de los cuatro servicios & HTTP 401 sin clave: upstream accesible y autenticación vigente. \\
+Login nativo & HTTP 200 con certificado verificado. \\
+Almacenes y credenciales & Volúmenes y secretos conservados. \\
+Procedencia del paquete & Preparación previa sin commit; hashes de fuentes comprobados. \\
+\hline
+\end{tabular}
+\caption{Resultado técnico del despliegue completo previo, recibido el 14 de noviembre de 2026 a las 05:47:59 UTC.}
+\label{tab:b5-despliegue-previo}
+\end{table}
+
+\textbf{Estado de cierre:} la prueba técnica completa resultó satisfactoria.
+F6-E16 conserva pendiente su repetición desde una exportación limpia de
+Git después del commit de cierre con la identidad de Guillermo Gonzalez.
+El paquete definitivo identifica el commit y verifica SHA-256. Su
+aprobación requiere recibir la salida real de la ejecución final.

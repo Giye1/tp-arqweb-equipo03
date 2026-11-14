@@ -1,0 +1,18 @@
+Fuente: salida aportada por el integrante desde arqweb@cna-node1.
+Tras seguir el ajuste propuesto de VM-2 a 3072 MiB y reiniciarla:
+
+free -h:
+Mem total 2,5 GiB; used 924 MiB; free 1,1 GiB; shared 12 MiB;
+buff/cache 721 MiB; available 1,6 GiB. Swap 0 B.
+
+docker ps:
+cna_search.1.ifk0lklrp8esy9f37dqh0l1k8     Up 30 seconds (healthy)
+cna_bridge.1.76bg65euu4gupu0y3h5cfu04c     Up 30 seconds (health: starting)
+cna_postgres.1.qollz9yha5dbj2yod8szj4j5q   Up 31 seconds (healthy)
+cna_nats.1.d8c0j8526ujh94t5d0qna36ip       Up 31 seconds
+cna_audit.1.p4n6e044v8u7qfkptsb3k9oo0      Up 32 seconds (healthy)
+
+Alcance: memoria visible y contenedores reiniciados. La sonda del puente
+seguía iniciando en esta captura; no se declara healthy por esta salida.
+No es aún prueba de apagado X4 de Fase 7: no se midieron continuidad de
+BookStack, convergencia completa ni recuperación temporal de ese experimento.

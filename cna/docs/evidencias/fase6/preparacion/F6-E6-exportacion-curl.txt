@@ -1,0 +1,31 @@
+Fuente: salidas consecutivas aportadas desde arqweb@cna-node1.
+Comando: sudo bash ~/tp2-b2-s3/cna/deploy/b2-export/evidencia-curl-worker.sh 3 pdf
+
+2026-11-14T03:23:50+00:00
+F6-E6: ciclo real de exportacion por gateway con curl.
+curl POST /v2/exports: page_id=3 format=pdf
+HTTP 202
+job_id: 1b369be4-da20-4155-b958-a48809b97b3e
+created_at: 2026-11-14T03:23:50.968852+00:00
+state: queued
+GET job: HTTP 200; state=running
+GET job: HTTP 200; state=done
+updated_at: 2026-11-14T03:23:52.429665+00:00
+content_type: application/pdf
+size_bytes: 701828
+Archivo por URL prefirmada: HTTP 200; bytes: 701828
+SHA-256: c439fe6817efaeef8fe4fcf49d196286bfd60d1c4890b2387391d0b4c6325980
+expires_at: 2026-11-14T03:24:52.424266+00:00
+Esperando vencimiento de la URL (hasta 65 s)...
+Misma URL despues de vencer: HTTP 403.
+X-Request-ID: 797599d2db07fe11e039f1873fa0c45c
+2026-11-14T03:24:54+00:00
+PASS F6-E6: POST 202, job done, archivo real descargado con curl y URL vencida rechazada.
+Objeto conservado en bucket exports: 1b369be4-da20-4155-b958-a48809b97b3e.pdf
+F6-E7 requiere ademas la captura del objeto en la consola MinIO.
+
+La firma de la URL no se conserva en esta evidencia. URL publica sin query:
+https://api.bookstack.local/exports/1b369be4-da20-4155-b958-a48809b97b3e.pdf
+El rechazo tras vencer no implica que se haya eliminado el objeto.
+Alcance: F6-E6 verificada; pendiente F6-E7, medios S4 y comprobaciones
+finales B3/B4/B5. No se declara terminado B2 ni Fase 6.

@@ -1,0 +1,109 @@
+% !TeX root = main.tex
+\clearpage
+\subsection{B4: Integración con el monolito y el broker}
+\label{sec:fase6-b4}
+
+\subsubsection{Cuenta de servicio y Webhooks autenticados}
+La cuenta de lectura dispone de acceso a la API y lectura de contenido;
+la prueba desde VM-2 obtuvo HTTP 200 para la página de control y HTTP 403
+al consultar la administración de usuarios. Su token se entrega mediante
+Docker secrets. La exportación utiliza una credencial independiente con
+el permiso específico de exportar, sin ampliar el rol de lectura de S1.
+
+El Webhook activo selecciona \texttt{page\_create},
+\texttt{page\_update} y \texttt{page\_delete}. Su destino interno es
+\texttt{192.168.145.130:8085}, ruta
+\texttt{/internal/webhooks/bookstack}, con token compartido en la URL.
+El puente valida esa credencial: la petición sin token devolvió HTTP 401.
+Las capturas ocultan el endpoint para evitar publicar el secreto.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.32\textwidth,height=0.48\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase6/preparacion/F6-E11-webhooks.png}\hfill
+\includegraphics[width=0.63\textwidth,height=0.48\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase6/preparacion/F6-E11-endpoint-oculto.png}
+\caption{F6-E11: Webhook activo, eventos de páginas seleccionados y configuración con la dirección sensible cubierta.}
+\label{fig:f6-e11-webhooks}
+\end{figure}
+
+El puente convierte cada notificación al sobre de A3: event\_id, type,
+version, occurred\_at, request\_id y payload. Conserva inbox/outbox en su
+propia base PostgreSQL y confirma la publicación después del PubAck de
+JetStream. El código de BookStack no se modifica.
+
+\subsubsection{Durabilidad y evidencia del evento real}
+Los streams utilizan almacenamiento en archivo. Auditoría mantiene
+consumidores durables con confirmación explícita posterior al commit SQL;
+búsqueda confirma después de aplicar su proyección. F6-E12 utilizó la CLI
+oficial NATS v0.2.4 para recuperar el último evento
+\texttt{bookstack.page.updated} del stream \texttt{BOOKSTACK\_PAGES}.
+El UUID coincide con el de la edición real alfa a beta de F6-E4:
+\begin{quote}\small\ttfamily
+d8521090-bb3d-4d65-a4b7-728fec445414
+\end{quote}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase6/preparacion/F6-E12-evento-broker..png}
+\caption{F6-E12: lectura por CLI del evento real almacenado y del mensaje de control conservado en DLQ.}
+\label{fig:f6-e12-broker}
+\end{figure}
+
+\subsubsection{Mensajes fallidos: reintentos y DLQ}
+Para F6-E13 se publicó un único mensaje de control \texttt{media.uploaded}
+sin el campo obligatorio version. No representaba una subida real ni
+modificaba contenido del monolito. Auditoría rechazó el contrato y,
+tras cinco entregas, publicó el mensaje en \texttt{CNA\_DLQ}, subject
+\texttt{dlq.audit-svc.media.uploaded}. La terminación del original se
+realiza después de confirmar la publicación en DLQ.
+
+El mensaje original quedó en \texttt{PLATFORM\_EVENTS}, secuencia 4;
+la copia fallida, en \texttt{CNA\_DLQ}, secuencia 1. El UUID fue:
+\begin{quote}\small\ttfamily
+1bafec2e-b384-4d24-a618-7d2ef95cea52
+\end{quote}
+La CLI corroboró el motivo ValidationError, cinco entregas y la
+conservación de X-Request-ID en las cabeceras del mensaje.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.29\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase6/preparacion/F6-E13-dlq.png}
+\caption{F6-E13: rechazo deliberado por contrato inválido y llegada a DLQ después de cinco entregas.}
+\label{fig:f6-e13-dlq}
+\end{figure}
+
+\clearpage
+\subsubsection{Ausencia de acceso directo a MariaDB durante consultas}
+La comprobación ejecutó 40 búsquedas reales en S1, con HTTP 200 en
+todas ellas, mientras VM-1 tomó 60 muestras de \texttt{ss -tnp},
+filtradas por puerto TCP 3306. La observación comenzó a las 05:04:31 UTC
+del 14 de noviembre de 2026; las peticiones de VM-2 transcurrieron entre
+05:04:39 y 05:05:23 UTC, dentro de esa ventana.
+
+No se observaron conexiones TCP a MariaDB en las muestras. El listener
+de MariaDB estaba limitado a \texttt{127.0.0.1:3306}. El resultado se
+limita a la ventana muestreada; se complementa con la configuración de
+los servicios, que apunta a sus propias bases PostgreSQL, Redis y MinIO,
+y accede al monolito mediante REST y Webhooks.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.40\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase6/preparacion/B4-MariaDB-peticiones.png}
+\caption{Consultas reales de S1 ejecutadas durante la observación de conexiones a MariaDB en VM-1.}
+\label{fig:b4-mariadb-peticiones}
+\end{figure}
+
+Los dos registros completos de observación y peticiones permiten
+cotejar tiempos y resultados:
+\begin{quote}\small\ttfamily
+B4-mariadb-observacion.txt\\
+B4-mariadb-peticiones.txt
+\end{quote}
+Las lecturas de la CLI de F6-E12 no publicaron mensajes ni confirmaron
+entregas de consumidores. Los registros F6-E12 y F6-E13 conservan las
+identidades de los eventos para relacionar las capturas con sus ensayos.
+
+\textbf{Resultado de B4:} Webhooks autenticados, integración por eventos
+con almacenamiento durable, política de confirmación y prueba de DLQ
+verificadas; sin conexiones TCP a MariaDB observadas durante la carga
+controlada. B5 y los ensayos específicos de Fase 7 conservan su alcance
+independiente.

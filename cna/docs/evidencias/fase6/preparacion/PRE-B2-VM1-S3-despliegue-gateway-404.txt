@@ -1,0 +1,22 @@
+Fuente: salida aportada desde arqweb@arqwebserver.
+Comando: sudo bash ~/tp2-b2-s3/cna/deploy/b2-export/terminar-exportacion-manager.sh 3
+
+PASS: bucket exports privado y cuenta de S3 limitada a ese bucket.
+S3 API y worker enviados a VM-2; datos en Redis y MinIO.
+Imagen: cna-export-svc:1.0.0-a151dc4-e9c7ee889430.
+cna_export converged; cna_minio converged tras publicar 9000 y 9001.
+El script supero la espera de readyz API y health/ready de MinIO.
+nginx -t correcto, SAN api.bookstack.local coincide, TLS 1.3 verificado.
+BookStack nativo /login HTTP 200 con certificado verificado.
+Respaldo: /var/backups/cna-gateway.BJhUfp.
+2026-11-14T03:13:32+00:00
+Se esperaba 401 sin clave de API, se obtuvo 404.
+
+Alcance: inicializacion y envio de servicios completados. Pendiente
+comprobar ruta nueva /v2/exports despues de la recarga y ejecutar F6-E6/E7.
+La tabla inicial del despliegue mostraba API/worker aun 0/1; no se toma
+como estado final. No se ha recibido prueba de salud del worker ni job.
+Se agrego espera de la ruta especifica al script de gateway. La recarga
+asíncrona es una hipotesis; si el 404 persiste se requiere su cuerpo para
+distinguir error de ruta Nginx de error del servicio. No se declara causa
+confirmada ni se presenta este intento como F6-E6 aprobada.

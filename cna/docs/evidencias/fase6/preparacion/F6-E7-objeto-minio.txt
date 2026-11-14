@@ -1,0 +1,13 @@
+Fuente: captura aportada por el integrante desde la consola MinIO.
+Archivo copiado sin modificar desde el adjunto a F6-E7-objeto-minio.png.
+
+Bucket: exports.
+Acceso mostrado: PRIVATE.
+Objetos: 1.
+Nombre: 1b369be4-da20-4155-b958-a48809b97b3e.pdf
+Tamano mostrado: 685.4 KiB.
+
+Corresponde al job de F6-E6, descargado y verificado como PDF de 701828
+bytes. 701828 / 1024 = 685.37890625 KiB, redondeado por la consola a
+685.4 KiB. La captura no muestra credenciales ni URL con firma.
+F6-E7 verificada. El objeto permanece aunque haya vencido la URL temporal.

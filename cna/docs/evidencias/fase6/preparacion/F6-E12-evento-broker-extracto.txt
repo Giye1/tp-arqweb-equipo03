@@ -1,0 +1,17 @@
+Salida aportada por el equipo desde cna-node1. CLI oficial NATS v0.2.4.
+Fin de lectura: 2026-11-14T05:11:34+00:00.
+Comando: nats stream get BOOKSTACK_PAGES --last-for bookstack.page.updated
+Nats-Msg-Id: d8521090-bb3d-4d65-a4b7-728fec445414
+{"type":"bookstack.page.updated","payload":{"actor":{"id":1,"name":"Admin"},"book_id":2,"page_id":3,"source_revision":5},"version":"1.0","event_id":"d8521090-bb3d-4d65-a4b7-728fec445414","request_id":"57fcb693f916427487ff019231bfe52a","occurred_at":"2026-11-14T00:16:51.000000Z"}
+Coincide con el evento real documentado en F6-E4.
+
+Comando: nats stream get CNA_DLQ 1
+Item: CNA_DLQ#1, recibido 2026-11-14 04:55:46.680160764 +0000 UTC.
+Subject: dlq.audit-svc.media.uploaded
+X-Request-ID: F6-E13-ef3ce83e813e462185420324643b6e71
+X-Failure: ValidationError
+X-Delivery-Attempts: 5
+event_id: 1bafec2e-b384-4d24-a618-7d2ef95cea52
+Coincide con el mensaje de control de F6-E13.
+Lectura CLI terminada. Sin publicar mensajes ni consumir con ACK.
+Pendiente: copiar registro completo y guardar captura F6-E12-evento-broker.png.

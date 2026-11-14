@@ -1,0 +1,23 @@
+Fuente: ultimas lineas aportadas desde arqweb@cna-node1.
+Comando indicado: sudo python3 ~/b2-cierre/verificar-worker.py
+
+Log JSON observado de media-svc:
+timestamp: 2026-11-14T04:23:41.964994+00:00
+level: info
+service: media-svc
+request_id: B2-common-3f5ac1480ebd4e1d93e4a719b9656147
+message: http_request
+image: cna-media-svc:1.0.0-a151dc4-fc03bcebeae1
+PASS requisitos comunes y datos: cna_media
+Pruebas Linux S4 en contenedor aislado:
+Ran 15 tests in 6.018s
+OK
+2026-11-14T04:23:57.618826+00:00
+PASS revision comun B2: cinco procesos S1/S2/S3 API+worker/S4, sondas, metricas, logs, request_id y datos conservados.
+Unir este resultado a la recreacion de VM-1 y a F6-E4--E8; B3/B4/B5 y Fase 7 siguen pendientes.
+
+El script solo imprime el PASS final despues de comprobar los cinco
+procesos, los registros originales, el log JSON real correlacionado y
+las pruebas aisladas de S4. Este archivo conserva el extracto recibido,
+no sustituye las salidas completas guardadas en las VM como
+~/B2-recreacion.txt y ~/B2-revision-comun.txt, pendientes de copiar al repo.

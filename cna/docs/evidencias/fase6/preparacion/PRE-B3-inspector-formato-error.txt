@@ -1,0 +1,12 @@
+Fuente: ultimas lineas aportadas desde arqweb@cna-node1.
+Inspector: /home/arqweb/relevar-worker.py.
+Fallo: docker inspect --format con plantilla compuesta devolvio exit 1
+para el contenedor f166b837d522. CalledProcessError en lectura inicial.
+No se recibio el mensaje stderr inicial que identifica el campo exacto.
+
+Correccion local: usar JSON nativo de docker inspect y una lista blanca
+Python de campos con valores por defecto para claves opcionales.
+No se guardan ni imprimen Env, argumentos de proceso, salida de sondas
+o valores de secretos. Prueba local de campos ausentes/presentes y
+filtrado de un valor sensible ficticio: OK. Pendiente reejecucion en VM-2.
+Este intento no se presenta como F6-E9/F6-E10 aprobadas.

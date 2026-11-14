@@ -44,6 +44,11 @@ Posteriormente se redujo VM-2 a 2048 MiB para compartir el anfitrión con
 VM-1. Esta asignación permite preparar el nodo; no demuestra aún que el
 conjunto de servicios de B2 quepa bajo carga. Sus límites y presupuesto
 agregado se verificarán en B3 antes del despliegue completo.
+Durante B2 se amplió VM-2 siguiendo la asignación de 3072 MiB para
+incorporar exportación y MinIO. Ubuntu reportó entonces 2,5 GiB visibles
+y 1,6 GiB disponibles antes del nuevo despliegue. La tabla anterior
+conserva los recursos de preparación de B1; el presupuesto final de B3
+debe considerar la ampliación y el conjunto completo de contenedores.
 
 \clearpage
 \subsubsection{Clon enlazado y plataforma de contenedores}

@@ -1,0 +1,13 @@
+Fuente: salida aportada por el integrante desde arqweb@arqwebserver.
+Comando: sudo docker stack services cna
+
+cna_audit 1/1 cna-audit-svc:1.0.0-87c76ad-db4af96523a3
+cna_bridge 1/1 cna-event-bridge-svc:1.0.0-87c76ad-7135bd137bad
+cna_export_redis 1/1 redis:7.4.6-alpine
+cna_minio 1/1 cna-minio:2025.09.07
+cna_nats 1/1 nats:2.11.8-alpine
+cna_postgres 1/1 postgres:17.6-alpine
+cna_search 1/1 cna-search-svc:1.0.0-87c76ad-021cea696896
+
+Resultado: siete servicios con replica activa. La salida no muestra
+healthcheck/readyz ni acredita exportacion real o cierre de B2.3.

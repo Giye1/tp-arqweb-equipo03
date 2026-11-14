@@ -1,0 +1,30 @@
+Fuente: salida aportada desde arqweb@cna-node1.
+Comando: sudo bash ~/tp2-b2-s4/cna/deploy/b2-media/evidencia-worker.sh
+
+2026-11-14T04:06:31+00:00
+F6-E8 / B2.4: imagen de control PNG 640x480 generada para esta prueba.
+POST /v2/media: HTTP 200
+media_id: 823c50fe-9c9e-5ecd-996c-7f1a4f92ff22
+filename: control.png
+content_type: image/png
+size_bytes: 1946
+width: 640; height: 480
+created_at: 2026-11-14T04:06:32.495715+00:00
+url: https://api.bookstack.local/v2/media/823c50fe-9c9e-5ecd-996c-7f1a4f92ff22/content
+thumbnail: https://api.bookstack.local/v2/media/823c50fe-9c9e-5ecd-996c-7f1a4f92ff22/thumbnail
+thumbnail width: 320; height: 240
+GET metadatos: HTTP 200.
+GET original: HTTP 200; bytes identicos al archivo subido.
+GET miniatura via gateway: HTTP 200.
+Miniatura PNG: (320, 240); proporcion conservada.
+Idempotencia: segunda solicitud conserva media_id y metadatos.
+Evento real en JetStream: {"event_id":"ce3fb78f-ebf2-5d0f-a286-c408777fc825","occurred_at":"2026-11-14T04:06:32.495823+00:00","payload":{"actor":{"id":null,"name":"Servicio de medios CNA"},"content_type":"image/png","media_id":"823c50fe-9c9e-5ecd-996c-7f1a4f92ff22","object_key":"content/823c50fe-9c9e-5ecd-996c-7f1a4f92ff22/original.png","page_id":3,"size_bytes":1946,"thumbnail_key":"content/823c50fe-9c9e-5ecd-996c-7f1a4f92ff22/thumbnail.png"},"request_id":"e1782444e1371115794226e21420d42f","type":"media.uploaded","version":"1.0"}
+Outbox confirmado despues de PubAck; request_id conservado.
+X-Request-ID: e1782444e1371115794226e21420d42f
+2026-11-14T04:06:40+00:00
+PASS F6-E8: subida, descarga de original y miniatura por gateway, y media.uploaded real confirmado.
+B2 requiere ademas la revision final de requisitos comunes por servicio.
+
+Resultado: F6-E8 verificada. La imagen es una fixture generada para el
+ensayo, no un archivo extraido de BookStack. No se presentan aun como
+completadas la revision comun B2, B3/B4/B5 ni pruebas de Fase 7.

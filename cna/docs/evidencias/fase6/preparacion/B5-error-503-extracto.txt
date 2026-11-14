@@ -1,0 +1,8 @@
+Salida final aportada por el equipo desde arqwebserver:
+verify: Service cna_search converged
+Busqueda restaurada: /readyz HTTP 200.
+BookStack despues: HTTP 200
+2026-11-14T05:27:38+00:00
+PASS B5: 503 JSON uniforme con S1 detenido, BookStack HTTP 200 y busqueda restaurada.
+No sustituye los experimentos ni las mediciones de Fase 7.
+Pendiente: copiar el registro completo B5-error-503.txt desde VM-1.

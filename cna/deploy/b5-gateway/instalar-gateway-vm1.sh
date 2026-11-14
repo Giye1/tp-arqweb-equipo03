@@ -63,4 +63,4 @@ printf 'Nodo: %s\n' "$(hostnamectl --static)"
 printf 'Gateway API: TLS 1.3 verificado y ruta /v2/search responde HTTP 401 sin clave, como corresponde.\n'
 printf 'BookStack nativo /login: HTTP 200 con certificado verificado.\n'
 printf 'Configuracion: %s\nRespaldo y comprobacion: %s\n' "$target" "$backup"
-printf 'Pendiente: consulta autenticada y edicion real F6-E4. B5 completo aun no se declara aprobado.\n'
+printf 'Gateway instalado. El cierre de B5 requiere F6-E14/F6-E15/F6-E16 y la comprobacion del 503 JSON.\n'

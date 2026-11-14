@@ -58,6 +58,18 @@ de la imagen. Las pruebas no reemplazan las verificaciones con PostgreSQL,
 NATS y BookStack reales. Se comprueba también que una carga REST fallida
 no vacíe el índice anterior y que un evento antiguo no sobrescriba uno nuevo.
 
+## Evidencia de borrado real de B2.1
+
+Copiar `verificar-borrado-worker.sh` a VM-2 y ejecutar con sudo después
+de crear la página temporal indicada. El observador recibe su URL como
+primer argumento (por defecto, la página temporal del libro Pruebas CNA).
+Comprueba presencia inicial en API, índice y gateway; solo entonces pide
+el borrado manual desde BookStack. No vaciar la papelera. Exige evento
+`bookstack.page.deleted` nuevo de esa página, marcador en `search_events`,
+ausencia en `search_documents` y ausencia por gateway. No publica eventos
+ni modifica datos. Resultado real de página 4 registrado en
+`cna/docs/evidencias/fase6/preparacion/B2-S1-borrado-evento-real.txt`.
+
 ## Fuentes
 
 - [PostgreSQL, control de búsqueda y límites de seguridad de ts_headline](https://www.postgresql.org/docs/17/textsearch-controls.html).

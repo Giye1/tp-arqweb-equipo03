@@ -1,0 +1,12 @@
+Fuente: salida aportada desde VM-2 cna-node1.
+Comando indicado: sudo bash ~/tp2-b2-s3/cna/deploy/b2-export/preparar-worker.sh
+
+Ran 16 tests in 1.583s
+OK
+
+Imagen API/worker S3 lista en VM-2:
+cna-export-svc:1.0.0-a151dc4-e9c7ee889430
+Pruebas Linux completadas. Pendiente credencial de exportacion y despliegue desde VM-1.
+
+Alcance: imagen construida y pruebas unitarias/de contrato Linux aprobadas.
+No se acredita todavia un job real, MinIO por gateway ni F6-E6/F6-E7.

@@ -1,0 +1,158 @@
+Nodo: cna-node1
+2026-11-14T04:23:23.522022+00:00
+B2: sondas, metricas, correlacion/logs y datos externos; no se crean eventos ni recursos.
+{
+  "service": "cna_search",
+  "healthz": 200,
+  "readyz": 200,
+  "metricas_por_codigo": true,
+  "histograma": true,
+  "request_id": "B2-common-b82563a0e34842a3b162f374f63aa977",
+  "tests_en_imagen": 35,
+  "variables_archivos": [
+    "BOOKSTACK_CA_FILE",
+    "BOOKSTACK_TOKEN_FILE",
+    "NATS_TOKEN_FILE",
+    "PGPASSWORD_FILE",
+    "SERVICE_API_KEY_FILE"
+  ],
+  "datos": {
+    "pagina_3_en_busqueda_beta": true
+  },
+  "log_json": {
+    "timestamp": "2026-11-14T04:23:26.675936+00:00",
+    "level": "info",
+    "service": "search-svc",
+    "request_id": "B2-common-b82563a0e34842a3b162f374f63aa977",
+    "message": "http_request"
+  },
+  "image": "cna-search-svc:1.0.0-87c76ad-021cea696896"
+}
+PASS requisitos comunes y datos: cna_search
+{
+  "service": "cna_audit",
+  "healthz": 200,
+  "readyz": 200,
+  "metricas_por_codigo": true,
+  "histograma": true,
+  "request_id": "B2-common-3ef0980237fe4270bbb8266d1756ebfd",
+  "tests_en_imagen": 14,
+  "variables_archivos": [
+    "NATS_TOKEN_FILE",
+    "PGPASSWORD_FILE",
+    "SERVICE_API_KEY_FILE"
+  ],
+  "datos": {
+    "evento_original_F6_E5_conservado": true
+  },
+  "log_json": {
+    "timestamp": "2026-11-14T04:23:28.963618+00:00",
+    "level": "info",
+    "service": "audit-svc",
+    "request_id": "B2-common-3ef0980237fe4270bbb8266d1756ebfd",
+    "message": "http_request"
+  },
+  "image": "cna-audit-svc:1.0.0-87c76ad-db4af96523a3"
+}
+PASS requisitos comunes y datos: cna_audit
+{
+  "service": "cna_export",
+  "healthz": 200,
+  "readyz": 200,
+  "metricas_por_codigo": true,
+  "histograma": true,
+  "request_id": "B2-common-3a2d29f3bb7f48f5afcc28a618147a2c",
+  "tests_en_imagen": 16,
+  "variables_archivos": [
+    "BOOKSTACK_CA_FILE",
+    "BOOKSTACK_TOKEN_FILE",
+    "NATS_TOKEN_FILE",
+    "REDIS_PASSWORD_FILE",
+    "S3_ACCESS_KEY_FILE",
+    "S3_SECRET_KEY_FILE",
+    "SERVICE_API_KEY_FILE"
+  ],
+  "datos": {
+    "job_F6_E6_conservado": "done",
+    "bytes": 701828
+  },
+  "log_json": {
+    "timestamp": "2026-11-14T04:23:31.157615+00:00",
+    "level": "info",
+    "service": "export-svc",
+    "request_id": "B2-common-3a2d29f3bb7f48f5afcc28a618147a2c",
+    "message": "http_request"
+  },
+  "image": "cna-export-svc:1.0.0-a151dc4-e9c7ee889430"
+}
+PASS requisitos comunes y datos: cna_export
+{
+  "service": "cna_export_worker",
+  "healthz": 200,
+  "readyz": 200,
+  "metricas_por_codigo": true,
+  "histograma": true,
+  "request_id": "B2-common-b5e8332f8b5f4fd086d7d8b68c6c9c8d",
+  "tests_en_imagen": 16,
+  "variables_archivos": [
+    "BOOKSTACK_CA_FILE",
+    "BOOKSTACK_TOKEN_FILE",
+    "NATS_TOKEN_FILE",
+    "REDIS_PASSWORD_FILE",
+    "S3_ACCESS_KEY_FILE",
+    "S3_SECRET_KEY_FILE",
+    "SERVICE_API_KEY_FILE"
+  ],
+  "datos": {
+    "estado_Redis_y_objeto_MinIO_conservados": true,
+    "bytes": 701828
+  },
+  "log_json": {
+    "timestamp": "2026-11-14T04:23:34.763623+00:00",
+    "level": "info",
+    "service": "export-worker",
+    "request_id": "B2-common-b5e8332f8b5f4fd086d7d8b68c6c9c8d",
+    "message": "http_request"
+  },
+  "image": "cna-export-svc:1.0.0-a151dc4-e9c7ee889430"
+}
+PASS requisitos comunes y datos: cna_export_worker
+{
+  "service": "cna_media",
+  "healthz": 200,
+  "readyz": 200,
+  "metricas_por_codigo": true,
+  "histograma": true,
+  "request_id": "B2-common-3f5ac1480ebd4e1d93e4a719b9656147",
+  "tests_en_imagen": 15,
+  "variables_archivos": [
+    "BOOKSTACK_CA_FILE",
+    "BOOKSTACK_TOKEN_FILE",
+    "NATS_TOKEN_FILE",
+    "S3_ACCESS_KEY_FILE",
+    "S3_SECRET_KEY_FILE",
+    "SERVICE_API_KEY_FILE"
+  ],
+  "datos": {
+    "media_F6_E8_conservado": "823c50fe-9c9e-5ecd-996c-7f1a4f92ff22",
+    "miniatura": [
+      320,
+      240
+    ]
+  },
+  "log_json": {
+    "timestamp": "2026-11-14T04:23:41.964994+00:00",
+    "level": "info",
+    "service": "media-svc",
+    "request_id": "B2-common-3f5ac1480ebd4e1d93e4a719b9656147",
+    "message": "http_request"
+  },
+  "image": "cna-media-svc:1.0.0-a151dc4-fc03bcebeae1"
+}
+PASS requisitos comunes y datos: cna_media
+Pruebas Linux S4 en contenedor aislado:
+Ran 15 tests in 6.018s
+OK
+2026-11-14T04:23:57.618826+00:00
+PASS revision comun B2: cinco procesos S1/S2/S3 API+worker/S4, sondas, metricas, logs, request_id y datos conservados.
+Unir este resultado a la recreacion de VM-1 y a F6-E4--E8; B3/B4/B5 y Fase 7 siguen pendientes.

@@ -10,23 +10,99 @@ Este resumen prevalece sobre los pendientes históricos conservados más abajo.
 |---|---|---|
 | Fase 5 A1–A5 | Diseño documentado | Sin pendientes registrados de esta fase |
 | Fase 6 B1 | Dos nodos Swarm, identidad/recursos, UFW, hosts y doble SAN documentados | Mantener las restricciones efectivas al incorporar los nuevos servicios |
-| B2.1 búsqueda S1 | Carga inicial, libros/páginas, resaltado, enlace, sondas, métricas, correlación y pruebas; F6-E4 y CA-3 verificados con cota conservadora de 4 s | Comprobar eliminación del índice ante `page.deleted` con una página temporal; completar revisión de requisitos comunes |
+| B2.1 búsqueda S1 | Carga inicial, resaltado, enlace, sondas, métricas y pruebas; F6-E4/CA-3 con cota de 4 s; borrado real; revisión común y B3 PASS | Sin pendientes específicos registrados de S1 |
 | B2.2 auditoría S2 | F6-E5: duplicados producen un registro; persistencia tras recreación, filtros, sondas, métricas y logs | Verificar también la recepción del evento real de BookStack dentro de la integración B4 |
-| B2.3 exportación S3 | Contrato y diseño de Fase 5 | Implementar API y worker separado, estados del job, MinIO y URL prefirmada; F6-E6/F6-E7 |
-| B2.4 medios S4 | Contrato y diseño de Fase 5 | Implementar subida, miniatura y evento; F6-E8 por gateway |
-| B3 imágenes | Dockerfiles y límites presentes para lo implementado | Revisión y evidencias F6-E9/F6-E10 de todos los servicios, incluido el presupuesto agregado final |
-| B4 integración | Usuario API y secreto, Webhooks configurados, puente desplegado, actualización real de S1 por JetStream | Completar F6-E11/F6-E12 según el formato docente, forzar DLQ F6-E13 y comprobar ausencia de conexiones a MariaDB durante carga |
-| B5 gateway | Búsqueda autenticada, TLS 1.3, cabeceras y configuración inicial | Rutas de servicios restantes, 429 real, 503 uniforme comprobado y despliegue completo desde repositorio limpio con un comando; F6-E14–E16 |
+| B2.3 exportación S3 | F6-E6/F6-E7, revisión común y B3 PASS: API/worker separados, PDF por gateway, URL rechazada al vencer y objeto privado conservado | Recuperación del worker X3 corresponde a Fase 7 |
+| B2.4 medios S4 | F6-E8, revisión común y B3 PASS: original PNG 640x480, miniatura 320x240, idempotencia y evento real; registro TXT recibido | Captura PNG F6-E8 no localizada; registro funcional completo disponible |
+| B3 imágenes | Inspección completa F6-E9/E10 recibida y cotejada con Dockerfiles; perfiles PASS; diez contenedores healthy; límites 1920 MiB frente a 2599,37 MiB visibles; sección LaTeX agregada | Sin pendientes específicos registrados de B3 |
+| B4 integración | Usuario API y secreto, Webhooks configurados (F6-E11); puente y evento real de S1 por JetStream; F6-E13 PASS tras cinco entregas; 40 consultas HTTP 200 durante 60 muestras ss sin TCP MariaDB; F6-E12 CLI y registro/captura recibidos; sección LaTeX agregada | Sin pendientes específicos registrados de B4; ventanas de observación y alcance quedan explícitos en el informe |
+| B5 gateway | Cuatro rutas por gateway; TLS 1.3, cabeceras y timeouts; F6-E14/E15 PASS (25 HTTP 401, 75 HTTP 429); 503 JSON y recuperación; despliegue previo 05:47:59 UTC con diez contenedores healthy y login 200; LaTeX B5 agregado | Commit de Guillermo, repetición desde exportación limpia de Git y evidencia final F6-E16; verificar registro real S2 por su nueva ruta |
 | Fase 7 | No iniciada | Experimentos y mediciones requieren los servicios de Fase 6; no se declaran logros anticipados |
 
-Última operación confirmada: `RECONCILE_SECONDS=60` restaurado en S1,
-con `Service cna_search converged`. Siguiente paso: crear una página
-temporal en el libro Pruebas CNA y comprobar su eliminación del índice.
-La página original 3 con beta se conserva. Aún no se recibió confirmación
-de creación de esa página temporal ni de su borrado.
+Último resultado: exportación real de página 3 a PDF, job
+`1b369be4-da20-4155-b958-a48809b97b3e`, F6-E6 y F6-E7 verificadas.
+POST 202, estados running/done, descarga HTTP 200 de 701828 bytes y
+misma URL HTTP 403 tras vencer. Captura de MinIO: bucket exports PRIVATE,
+objeto del mismo UUID, 685,4 KiB. Fuentes: archivos F6-E6/F6-E7 en
+`evidencias/fase6/preparacion/`. El token de exportación es independiente
+de la cuenta de lectura y se guarda como secreto Swarm. VM-2 fue ampliada
+durante B2 a la asignación propuesta de 3072 MiB; reporta 2,5 GiB visibles.
+S1 conserva su intervalo normal de 60 s y la página 3 con beta.
+Actualización posterior: S4 desplegado y F6-E8 verificada para media_id
+`823c50fe-9c9e-5ecd-996c-7f1a4f92ff22`, evento
+`ce3fb78f-ebf2-5d0f-a286-c408777fc825`, request_id
+`e1782444e1371115794226e21420d42f`. Original PNG 1946 bytes, 640x480;
+miniatura 320x240; descarga e idempotencia correctas. Registro F6-E8
+en la carpeta de preparación. Próximo paso: revisión común B2 de sondas,
+métricas, correlación/logs y conservación de los datos al recrear S3/S4.
+No repetir los ensayos funcionales ya aprobados ni declarar B2 cerrado
+antes de recibir esa revisión. B3–B5 siguen pendientes.
 
-El informe compilado incluye B1, pruebas de S2 y F6-E4/CA-3 de S1
-(página 104, Figura 75). B2–B5 permanecen abiertos donde se indica.
+El informe compilado incluye B1, pruebas de S2, F6-E4/CA-3 y borrado
+de S1, y S3 con F6-E6/F6-E7 (páginas 106–107, Figuras 76–77).
+B2 funcional y revisión común verificados. Las salidas completas ya
+fueron copiadas y revisadas en el repositorio.
+B3–B5 y Fase 7 todavía no se declaran completos.
+
+### Cierre B2 confirmado por revisión común
+
+El equipo aportó el PASS final del verificador en VM-2, fechado
+2026-11-14T04:23:57.618826Z. El script comprobó S1/S2/S3 API/worker/S4:
+healthz/readyz 200, contador HTTP por código, histograma, X-Request-ID,
+log JSON real con los cinco campos y datos originales conservados.
+S4 ejecutó además 15 tests Linux en un contenedor aislado: OK, 6,018 s.
+Registro recibido: `evidencias/fase6/preparacion/B2-revision-comun-extracto.txt`.
+Actualización: B2-recreacion.txt y B2-revision-comun.txt ya fueron
+copiados al repositorio y revisados. Se confirmaron reemplazos de tareas:
+S3 API dmmxvhln5ov5 → e1kaz5jx1q06; worker yjxcd3gcurtg → xzgwonizcykl;
+S4 ihenpt4er0xf → ouent0su41bi, con convergencia. La salida completa de
+VM-2 confirma después los cinco procesos y datos originales conservados.
+Se cierra el alcance funcional de B2 con F6-E4–E8 y esta revisión;
+las pruebas de fallo y mediciones de Fase 7 conservan su alcance propio.
+
+### Recursos de VM-2 y preparación de almacenamiento para S3
+
+El equipo amplió VM-2 siguiendo la asignación propuesta de 3072 MiB.
+El invitado reportó 2,5 GiB visibles y 1,6 GiB disponibles. Tras arrancar,
+S1, S2 y PostgreSQL estaban healthy; puente en health starting y NATS Up.
+Se conserva `evidencias/fase6/preparacion/PRE-B2-VM2-recursos-ampliados.txt`.
+Esto actualiza la memoria inicial de 2048 MiB del registro histórico, sin
+considerar esta comprobación de arranque como experimento X4 de Fase 7.
+
+Se preparó `cna/deploy/b2-export/` con imágenes fijadas, preparación de
+volúmenes, secretos y despliegue incremental de Redis/MinIO sin puertos
+publicados. El paquete no contiene todavía API ni worker de exportación.
+Actualización: Quay devolvió 401; se preparó la construcción con binarios
+oficiales publicados en GitHub y SHA-256 fijados. El equipo confirmó en
+VM-2 las versiones ejecutables de MinIO/mc, los volúmenes preparados y
+las imágenes cna-minio:2025.09.07 (285 MB), cna-minio-client:2025.08.13
+(176 MB) y redis:7.4.6-alpine (61,2 MB). Registro:
+`evidencias/fase6/preparacion/PRE-B2-VM2-S3-almacenamiento-preparado.txt`.
+Pendiente inmediato: despliegue de almacenamiento desde VM-1. La API y
+el worker de S3 todavía no están implementados; S4 también está pendiente.
+No se aprueban F6-E6/F6-E7 por preparar los archivos.
+
+### Actualización S3: almacenamiento activo y código preparado
+
+El equipo confirmó siete servicios 1/1, incluidos cna_export_redis y
+cna_minio. Registro `PRE-B2-VM1-S3-almacenamiento-activo.txt`. Se escribió
+`cna/services/export_svc/`, Dockerfile multi-stage, pruebas, empaquetado y
+scripts de construcción, credencial e inicialización/despliegue.
+16 pruebas propias de S3 pasaron en Windows; suite local completa de
+64 pruebas aprobada. Después el equipo confirmó 16 pruebas Linux OK en
+1,583 s e imagen `cna-export-svc:1.0.0-a151dc4-e9c7ee889430` construida
+en VM-2. Registro `PRE-B2-VM2-S3-pruebas-Linux.txt`. API y worker aún
+no están desplegados; F6-E6/E7 pendientes.
+
+La sección 3.4 exige exportación desde API nativa de BookStack. Se prevé
+cuenta separada con lectura/API/ContentExport, manteniendo el usuario de
+B4/S1 de solo lectura. La interfaz HTTP de API no necesita permiso de
+exportación: el despliegue asigna la credencial específica solo al worker.
+Próximo paso: cuenta/credencial específica, filtro de S3 en VM-2 y
+`terminar-exportacion-manager.sh` en VM-1; después ciclo curl real en
+VM-2 y objeto en consola. Se prepararon scripts de cierre, gateway y
+evidencia F6-E6 con verificación real de vencimiento; no están ejecutados
+todavía. S4/medios sigue sin implementar.
 
 ## Método de trabajo
 
@@ -38,8 +114,9 @@ ADR/contratos (motor, nombres de puertos, scripts, inbox/outbox, frecuencia
 de reconciliación y cantidad de pruebas superior al mínimo).
 Estas elecciones no se presentan como obligaciones literales del PDF.
 No sumar pruebas opcionales ni declarar logros sin sus resultados.
-Paso vigente: B2.1, eliminación del índice ante `page.deleted`.
-F6-E4/P36 y CA-3 ya se verificaron con edición real por gateway.
+Paso vigente: B2.3, implementación y despliegue de exportación.
+F6-E4/P36 y CA-3 se verificaron con edición real por gateway;
+el borrado por evento de S1 también se verificó.
 El puente y el gateway se implementaron anticipadamente como dependencias
 de esa interacción (3.2, 3.4, B4 y B5); no cuentan como servicios extraídos
 adicionales ni implican cerrar íntegramente B4/B5.

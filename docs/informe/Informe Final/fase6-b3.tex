@@ -1,0 +1,91 @@
+% !TeX root = main.tex
+\clearpage
+\subsection{B3: Contenerización con buenas prácticas}
+\label{sec:fase6-b3}
+
+Los Dockerfiles de búsqueda, auditoría, exportación, medios y el puente
+utilizan dos etapas: construcción de dependencias y ejecución sobre
+\texttt{python:3.13-slim-bookworm}. El entorno de ejecución utiliza el
+usuario \texttt{10001:10001}, incluye un HEALTHCHECK HTTP y etiquetas OCI
+de versión y revisión. La API y el worker de exportación comparten imagen
+y se ejecutan como procesos independientes.
+
+La evidencia F6-E9 registra imágenes con versión explícita. Las imágenes
+propias agregan el hash corto del commit y una huella de las fuentes; no
+se utiliza \texttt{:latest}. Se diferencia el tamaño de imagen en disco
+de la memoria máxima del contenedor: son magnitudes distintas.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{p{0.31\textwidth}p{0.42\textwidth}r}
+\hline
+\textbf{Imagen propia} & \textbf{Etiqueta desplegada} & \textbf{Tamaño} \\
+\hline
+\texttt{cna-search-svc} & \texttt{1.0.0-87c76ad-021cea696896} & 257 MB \\
+\texttt{cna-audit-svc} & \texttt{1.0.0-87c76ad-db4af96523a3} & 257 MB \\
+\texttt{cna-event-bridge-svc} & \texttt{1.0.0-87c76ad-7135bd137bad} & 257 MB \\
+\texttt{cna-export-svc} & \texttt{1.0.0-a151dc4-e9c7ee889430} & 316 MB \\
+\texttt{cna-media-svc} & \texttt{1.0.0-a151dc4-fc03bcebeae1} & 341 MB \\
+\hline
+\end{tabular}
+\caption{Imágenes propias activas: etiquetas y tamaños informados por Docker (F6-E9).}
+\label{tab:b3-imagenes}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.38\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase6/preparacion/F6-E9-imagenes.png}
+\caption{F6-E9: inventario real de imágenes, incluidas dependencias y versiones anteriores conservadas localmente.}
+\label{fig:f6-e9-imagenes}
+\end{figure}
+
+\clearpage
+\subsubsection{Usuario, sondas, límites y sistema de archivos}
+La inspección filtrada de los contenedores verificó usuario no root,
+raíz de solo lectura, healthcheck y estado healthy de las aplicaciones.
+Los directorios temporales necesarios se montan como tmpfs; la persistencia
+se mantiene en los volúmenes de los almacenes. El registro omite variables
+de entorno y contenido de secretos.
+
+NATS incorpora una sonda contra su endpoint de salud en el propio
+contenedor, en \texttt{127.0.0.1:8222/healthz}, sin publicar ese puerto.
+La inspección final no presentó advertencias de healthchecks ausentes.
+Las imágenes de plataforma se conservan con sus versiones específicas;
+el requisito de Dockerfile propio se acredita sobre los servicios desarrollados.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lrr}
+\hline
+\textbf{Contenedor} & \textbf{CPU máxima} & \textbf{Memoria máxima (MiB)} \\
+\hline
+Búsqueda & 0,50 & 192 \\
+Auditoría & 0,50 & 192 \\
+Event-bridge & 0,25 & 128 \\
+Exportación API & 0,50 & 128 \\
+Exportación worker & 0,50 & 192 \\
+Medios & 0,50 & 320 \\
+PostgreSQL & 0,50 & 256 \\
+NATS & 0,25 & 128 \\
+Redis & 0,25 & 128 \\
+MinIO & 0,50 & 256 \\
+\hline
+\textbf{Total de memoria} & & \textbf{1920} \\
+\hline
+\end{tabular}
+\caption{Presupuesto declarado de CPU y memoria de los contenedores activos en VM-2.}
+\label{tab:b3-recursos}
+\end{table}
+
+La RAM visible medida fue de 2599,37 MiB; los límites agregados dejan
+679,37 MiB para el sistema operativo y Docker. Este presupuesto no es
+una medición de rendimiento bajo carga ni incluye futuras réplicas o
+componentes de observabilidad. Los detalles completos de los diez
+contenedores se conservan en \texttt{F6-E9-E10-contenedores.txt}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.16\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase6/preparacion/f6-E10-inspeccion-contenedores.png}
+\caption{F6-E10: actualización de la sonda de NATS y comienzo de la inspección. El registro completo filtrado respalda los perfiles y límites.}
+\label{fig:f6-e10-inspect}
+\end{figure}

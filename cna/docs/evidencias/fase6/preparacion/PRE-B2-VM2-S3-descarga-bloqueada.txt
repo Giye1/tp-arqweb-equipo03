@@ -1,0 +1,15 @@
+Fuente: salida aportada por el integrante desde arqweb@cna-node1.
+Comando: sudo bash ~/tp2-b2-s3/b2-export/preparar-almacenamiento-worker.sh
+
+Redis 7.4.6-alpine descargado.
+Digest: sha256:3b73847e72874be07e6657b129a94761662b79bc0f679273757d4218573b2a98
+
+MinIO: fallo al resolver quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z
+HEAD /v2/minio/minio/manifests/RELEASE.2025-09-07T16-13-09Z: 401 UNAUTHORIZED.
+
+El script usa set -e; no llego a preparar volumenes ni desplegar servicios.
+Correccion local preparada: construir imagenes a partir de binarios oficiales
+de las publicaciones GitHub, con SHA-256 publicado fijado en binarios.env.
+Desde Windows ambas URL de binarios devolvieron HTTP 200 y se obtuvieron
+sus SHA-256 oficiales. Falta ejecutar la preparacion corregida en VM-2.
+No se declara S3 implementado ni se aprueban F6-E6/F6-E7.

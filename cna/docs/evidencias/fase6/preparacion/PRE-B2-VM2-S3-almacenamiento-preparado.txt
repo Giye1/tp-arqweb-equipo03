@@ -1,0 +1,22 @@
+Fuente: salida aportada por el integrante desde VM-2 cna-node1.
+Comando indicado: sudo bash ~/tp2-b2-s3/b2-export/preparar-almacenamiento-worker.sh
+
+minio version RELEASE.2025-09-07T16-13-09Z
+commit-id=07c3a429bfed433e49018cb0f78a52145d4bedeb
+Runtime: go1.24.6 linux/amd64
+License: GNU AGPLv3
+
+mc version RELEASE.2025-08-13T08-35-41Z
+commit-id=7394ce0dd2a80935aded936b09fa12cbb3cb8096
+Runtime: go1.24.6 linux/amd64
+License: GNU AGPLv3
+
+Imagenes y volumenes preparados en VM-2.
+No hay servicios nuevos publicados. S3 todavia no se declara implementado.
+cna-minio-client:2025.08.13 176MB
+cna-minio:2025.09.07 285MB
+redis:7.4.6-alpine 61.2MB
+
+Resultado: preparación de dependencias completada; pendiente iniciar
+Redis/MinIO desde el manager, implementar API y worker de exportación y
+comprobar F6-E6/F6-E7. No se declara completado B2.

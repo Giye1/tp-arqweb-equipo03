@@ -1,0 +1,16 @@
+Nodo: cna-node1
+2026-11-14T04:55:11.484515+00:00
+F6-E13: un mensaje de control invalido; no modifica BookStack.
+Causa provocada: sobre incompleto, sin version; rechazo del contrato A3.
+event_id: 1bafec2e-b384-4d24-a618-7d2ef95cea52
+request_id: F6-E13-ef3ce83e813e462185420324643b6e71
+PubAck original: PLATFORM_EVENTS secuencia: 4
+Esperando reintentos del consumidor y publicacion en DLQ (hasta 150 s)...
+Stream DLQ: CNA_DLQ; subject: dlq.audit-svc.media.uploaded
+Secuencia DLQ: 1
+Entregas del original: 5
+Limite configurado: 5
+Motivo: ValidationError
+Mensaje conservado: {"event_id": "1bafec2e-b384-4d24-a618-7d2ef95cea52", "type": "media.uploaded", "occurred_at": "2026-11-14T04:55:11.484492+00:00", "request_id": "F6-E13-ef3ce83e813e462185420324643b6e71", "payload": {}}
+2026-11-14T04:55:47.674402+00:00
+PASS F6-E13: mensaje original recibido en DLQ tras agotar reintentos; request_id conservado.

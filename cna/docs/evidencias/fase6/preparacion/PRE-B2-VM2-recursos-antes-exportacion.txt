@@ -1,0 +1,20 @@
+Fuente VM-2: salida aportada por el integrante desde arqweb@cna-node1.
+Comandos: free -h ; df -h /
+
+Mem: total 1,6 GiB; used 954 MiB; free 128 MiB;
+shared 33 MiB; buff/cache 719 MiB; available 640 MiB.
+Swap: 0 B.
+Raíz: /dev/mapper/ubuntu--vg-ubuntu--lv
+Size 9,8 G; Used 6,1 G; Avail 3,2 G; Use 67%.
+
+Anfitrión Windows, consulta local Get-CimInstance Win32_OperatingSystem:
+RAM_total_GiB=15,31; RAM_libre_GiB=2,36.
+
+Plan siguiente, aún NO aplicado: ampliar VM-2 de 2048 a 3072 MiB sin
+modificar VM-1, apagar VM-2 de forma normal antes de cambiar su memoria,
+arrancarla y verificar memoria y recuperación de contenedores. El aumento
+neto previsto de asignación es 1 GiB; la RAM libre del anfitrión varía.
+ADR-008 prevé 4 GB en VM-2, pero el ajuste inicial a 3 GB se propone por
+el margen actual del anfitrión. No se presenta este plan como recurso ya
+asignado ni como despliegue realizado de S3. El presupuesto final de B3
+se actualizará con la RAM visible y todos los contenedores desplegados.

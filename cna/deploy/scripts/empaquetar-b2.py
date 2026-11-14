@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parents[3]
 CNA = ROOT / 'cna'
 selected = [CNA / '.dockerignore', CNA / 'services/requirements.lock']
 mode = sys.argv[1] if len(sys.argv) > 1 else 'audit'
-if mode not in ('audit','search','bridge'):
-    raise SystemExit('Usar: empaquetar-b2.py [audit|search|bridge]')
+if mode not in ('audit','search','bridge','export','media'):
+    raise SystemExit('Usar: empaquetar-b2.py [audit|search|bridge|export|media]')
 search = mode == 'search'
 for folder, pattern in [('services/audit_svc', '*.py'), ('services/tests', '*.py'),
                          ('services/tools', '*.py'), ('services/audit-svc', 'Dockerfile'),
@@ -24,6 +24,15 @@ if search:
 if mode == 'bridge':
     for folder,pattern in [('services/event_bridge','*.py'),('services/event-bridge','Dockerfile'),('deploy/b4-integration','*')]:
         selected.extend(p for p in (CNA/folder).glob(pattern) if p.is_file() and p.name != 'build.env')
+if mode == 'export':
+    selected.append(CNA/'services/export-requirements.lock')
+    for folder,pattern in [('services/export_svc','*.py'),('services/export-svc','Dockerfile'),('deploy/b2-export','*')]:
+        selected.extend(p for p in (CNA/folder).glob(pattern) if p.is_file() and p.name != 'build.env')
+if mode == 'media':
+    selected.append(CNA/'services/media-requirements.lock')
+    for folder,pattern in [('services/media_svc','*.py'),('services/media-svc','Dockerfile'),('deploy/b2-media','*')]:
+        selected.extend(p for p in (CNA/folder).glob(pattern) if p.is_file() and p.name!='build.env')
+    selected.extend([CNA/'deploy/b5-gateway/cna-api.conf',CNA/'deploy/b5-gateway/instalar-gateway-vm1.sh'])
 selected = sorted(set(selected))
 digest = hashlib.sha256()
 for path in selected:
@@ -31,12 +40,12 @@ for path in selected:
     digest.update(path.read_bytes())
 source_hash = digest.hexdigest()[:12]
 commit = subprocess.check_output(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT, text=True).strip()
-service = {'audit':'audit','search':'search','bridge':'event-bridge'}[mode]
+service = {'audit':'audit','search':'search','bridge':'event-bridge','export':'export','media':'media'}[mode]
 image = f'cna-{service}-svc:1.0.0-{commit}-{source_hash}'
-prefix = {'audit':'AUDIT','search':'SEARCH','bridge':'BRIDGE'}[mode]
-deploy_folder = {'audit':'b2-audit','search':'b2-search','bridge':'b4-integration'}[mode]
+prefix = {'audit':'AUDIT','search':'SEARCH','bridge':'BRIDGE','export':'EXPORT','media':'MEDIA'}[mode]
+deploy_folder = {'audit':'b2-audit','search':'b2-search','bridge':'b4-integration','export':'b2-export','media':'b2-media'}[mode]
 manifest = f'BUILD_COMMIT={commit}\n{prefix}_IMAGE={image}\n'
-output = ROOT / {'audit':'tmp/b2-auditoria.tar.gz','search':'tmp/b2-busqueda.tar.gz','bridge':'tmp/b4-integracion.tar.gz'}[mode]
+output = ROOT / {'audit':'tmp/b2-auditoria.tar.gz','search':'tmp/b2-busqueda.tar.gz','bridge':'tmp/b4-integracion.tar.gz','export':'tmp/b2-exportacion.tar.gz','media':'tmp/b2-medios.tar.gz'}[mode]
 output.parent.mkdir(exist_ok=True)
 with tarfile.open(output, 'w:gz') as archive:
     for path in selected:

@@ -38,6 +38,12 @@ services:
     volumes: [nats_data:/data]
     networks: [backend]
     read_only: true
+    healthcheck:
+      test: ['CMD', '/bin/busybox', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8222/healthz']
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 20s
     deploy:
       placement:
         constraints: [node.hostname == cna-node1]

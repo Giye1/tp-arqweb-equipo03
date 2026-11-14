@@ -1,0 +1,23 @@
+Fuente: salida aportada por el integrante Alba Martínez, ejecución en VM-2.
+Comando indicado: sudo bash ~/verificar-borrado-worker.sh
+Se conserva el extracto recibido; no se inventa la salida ANTES ni una captura.
+
+AHORA: en BookStack, eliminar SOLO la pagina temporal y confirmar. No vaciar la papelera.
+Esperando hasta 180 segundos el evento real y su procesamiento...
+Evento real: {"type": "bookstack.page.deleted", "payload": {"actor": {"id": 4, "name": "Sofia"}, "book_id": 2, "page_id": 4}, "version": "1.0", "event_id": "00bddb2d-9d38-4695-805e-05dc01fe9145", "request_id": "e42f5fbf53274e34b8c191ab62ab0c92", "occurred_at": "2026-11-14T01:07:45.000000Z"}
+Evento confirmado en search_events: 00bddb2d-9d38-4695-805e-05dc01fe9145
+DESPUES: filas de esta pagina en search_documents: 0
+Consulta gateway: {"query": "verificacionborradocna", "total": 0, "limit": 20, "offset": 0, "items": []}
+X-Request-ID: 8982eb50dacd27311510f3726e70f7f0
+2026-11-14T01:07:45.805335+00:00
+PASS B2.1: evento page.deleted nuevo procesado por S1; pagina eliminada del indice y ausente en gateway.
+No se mide CA-3 en este ensayo. La pagina de prueba alfa/beta no se modifico.
+
+Alcance: ensayo real de borrado de página 4 del libro 2, con evento nuevo,
+marcador de consumo en search_events y cero filas de página en el índice.
+El observador exige presencia inicial en API, índice y búsqueda antes de
+solicitar el borrado. El PASS incluye esa precondición; el extracto aportado
+no contiene el bloque inicial. La cuenta registrada en el evento es Sofia,
+ID 4; no se equipara ese nombre de cuenta con la identidad de quien aporta
+la salida. Hora del evento expresada en UTC. No se vació la papelera según
+el procedimiento; no se solicita repetir el borrado de esta página.

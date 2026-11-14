@@ -1,0 +1,129 @@
+Nodo: arqwebserver
+2026-11-14T05:04:31+00:00
+B4: ss -tnp durante peticiones reales a S1 en VM-2. Ventana: 60 s.
+Listeners TCP de MariaDB:
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                              
+LISTEN 0      80         127.0.0.1:3306      0.0.0.0:*    users:(("mariadbd",pid=36896,fd=69))
+INICIAR AHORA el mismo script en VM-2. Se conservan todas las muestras.
+2026-11-14T05:04:31+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:32+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:33+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:34+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:35+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:36+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:37+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:38+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:39+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:41+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:42+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:43+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:44+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:45+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:46+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:47+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:48+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:49+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:50+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:51+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:52+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:53+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:54+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:56+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:57+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:58+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:04:59+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:00+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:01+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:02+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:03+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:04+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:05+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:06+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:07+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:08+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:09+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:11+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:12+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:13+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:14+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:15+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:16+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:17+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:18+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:19+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:20+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:21+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:22+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:23+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:24+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:26+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:27+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:28+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:29+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:30+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:31+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:32+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:33+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+2026-11-14T05:05:34+00:00
+Sin conexiones TCP a/desde 3306 en esta muestra.
+RESULTADO: no se observaron conexiones TCP con MariaDB en las 60 muestras.
+La conclusion se limita a la ventana observada; cotejar con la salida simultanea de VM-2.

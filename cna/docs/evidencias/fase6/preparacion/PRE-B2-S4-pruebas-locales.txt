@@ -1,0 +1,9 @@
+Entorno: Windows local, cna/services/.venv. No accede a las VM.
+python -m unittest discover -s tests -p test_media.py -v
+Ran 15 tests in 1.736s
+OK
+
+Alcance: pruebas con dobles de MinIO; validacion de formatos y firma,
+limites de tamano/pixeles, miniatura, multipart y contrato A3, estado
+externo simulado, reanudacion, idempotencia, outbox, sondas y metricas.
+La verificacion real F6-E8 y el despliegue de S4 siguen pendientes.

@@ -111,7 +111,7 @@
         \centering \small
         \textbf{Autores:} Sofia Mereles \quad|\quad Alba Martinez \quad|\quad Guillermo Gonzalez\\
         \textbf{Institución:} Facultad Politécnica -- Universidad Nacional de Asunción (FP-UNA)\\
-        \textbf{Fecha:} Noviembre 2026 -- Fase 5 y Fase 6 B1 / avance B2-S2
+        \textbf{Fecha:} Noviembre 2026 -- Fases 5 y 6 / validación final B5
     \end{tcolorbox}
 \end{center}
 
@@ -134,9 +134,18 @@ A5 completa el diseño con el plan de migración, los criterios de hecho,
 la reversión planificada y la matriz de riesgos.
 La Fase 6 incorpora B1: infraestructura de dos nodos Swarm, recursos,
 políticas UFW, resolución local y certificado con doble SAN, con evidencias
-F6-E1 a F6-E3. Los microservicios y el gateway se documentarán al implementarse.
+F6-E1 a F6-E3. El gateway y los servicios se documentan según los resultados
+efectivamente verificados, sin declarar cerrado el despliegue completo.
 Se incorpora también el servicio de auditoría S2 de B2, con pruebas
 automatizadas, idempotencia F6-E5 y persistencia tras recrear su tarea.
+Se agregan búsqueda S1, edición y borrado por eventos, y exportación S3
+con API y worker separados, Redis y MinIO. Las evidencias F6-E6 y F6-E7
+documentan el ciclo real del trabajo, el archivo y el vencimiento de su URL.
+Se incorpora medios S4 con subida, miniatura y publicación del evento,
+la revisión común de B2, las imágenes y recursos de B3 y la integración
+durable y DLQ de B4. B5 documenta el gateway, las respuestas 429 y 503,
+y el despliegue técnico completo; se distingue su repetición final desde
+una exportación limpia de Git, todavía pendiente de evidencia.
 
 \vspace{0.2cm}
 \tableofcontents
@@ -818,5 +827,8 @@ El entorno resultante constituye una solución robusta, segura, resiliente y obs
 \input{fase5-a5.tex}
 \input{fase6-b1.tex}
 \input{fase6-b2.tex}
+\input{fase6-b3.tex}
+\input{fase6-b4.tex}
+\input{fase6-b5.tex}
 
 \end{document}

@@ -1,0 +1,9 @@
+Salida aportada por el equipo desde cna-node1:
+Presupuesto de contenedores activos MiB: 1920.0
+RAM visible MiB: 2599.37
+Margen teorico para SO/Docker MiB: 679.37
+PASS perfiles de imagen/aplicacion y presupuesto de RAM.
+REVISAR plataforma: cna_nats: no declara healthcheck individual
+
+Pendiente: aplicar el healthcheck NATS y repetir la inspeccion para F6-E9/E10.
+Estas cifras son limites declarados, no mediciones de consumo bajo carga.
