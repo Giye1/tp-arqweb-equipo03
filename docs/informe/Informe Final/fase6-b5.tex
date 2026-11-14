@@ -85,21 +85,35 @@ transitorio suma 2048 MiB, inferior a la RAM visible de 2599,37 MiB.
 \centering\small
 \begin{tabular}{p{0.45\textwidth}p{0.44\textwidth}}
 \hline
-\textbf{Comprobación del despliegue previo} & \textbf{Resultado recibido} \\
+\textbf{Comprobación del despliegue final} & \textbf{Resultado recibido} \\
 \hline
 Auditoría, puente, búsqueda, exportación API y worker, medios, PostgreSQL, NATS, Redis y MinIO & Diez servicios con una réplica de una y healthchecks saludables. \\
 Rutas de los cuatro servicios & HTTP 401 sin clave: upstream accesible y autenticación vigente. \\
 Login nativo & HTTP 200 con certificado verificado. \\
 Almacenes y credenciales & Volúmenes y secretos conservados. \\
-Procedencia del paquete & Preparación previa sin commit; hashes de fuentes comprobados. \\
+Procedencia del paquete & Exportación limpia del commit \texttt{65b1173}; hashes de fuentes comprobados. \\
 \hline
 \end{tabular}
-\caption{Resultado técnico del despliegue completo previo, recibido el 14 de noviembre de 2026 a las 05:47:59 UTC.}
+\caption{F6-E16: despliegue completo desde Git, recibido el 14 de noviembre de 2026 a las 05:58:47 UTC.}
 \label{tab:b5-despliegue-previo}
 \end{table}
 
-\textbf{Estado de cierre:} la prueba técnica completa resultó satisfactoria.
-F6-E16 conserva pendiente su repetición desde una exportación limpia de
-Git después del commit de cierre con la identidad de Guillermo Gonzalez.
-El paquete definitivo identifica el commit y verifica SHA-256. Su
-aprobación requiere recibir la salida real de la ejecución final.
+La ejecución final utilizó una exportación del commit de Guillermo
+Gonzalez, verificó los hashes de las fuentes y terminó con PASS F6-E16.
+La consulta autenticada de auditoría por el gateway recuperó el mismo
+evento real de edición de F6-E4. El identificador de esa consulta fue:
+\begin{quote}\small\ttfamily
+e56dde0827de3ddd6a900de8d346ac92
+\end{quote}
+El registro vincula así la edición real, el evento almacenado, su
+procesamiento por búsqueda y la auditoría consultable por HTTPS.
+El extracto final recibido se conserva en las evidencias de Fase 6.
+La salida completa se generó en VM-1 con el nombre:
+\begin{quote}\small\ttfamily
+F6-E16-despliegue-final.txt
+\end{quote}
+
+\textbf{Cierre de Fase 6:} B1--B5 cuentan con resultados verificados y
+documentados, incluido el despliegue de los diez contenedores saludables
+desde una fuente limpia de Git mediante un comando. Las pruebas de
+resiliencia, escalado y observabilidad de Fase 7 se realizarán por separado.

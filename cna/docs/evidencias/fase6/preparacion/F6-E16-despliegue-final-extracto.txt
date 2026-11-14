@@ -1,0 +1,20 @@
+Extracto final aportado por Guillermo desde arqwebserver.
+Fuente del paquete: exportacion Git del commit 65b11733e5dbaddbebef014636586168b97db16a.
+X-Request-ID de consulta gateway: e56dde0827de3ddd6a900de8d346ac92
+PASS integracion S2: el evento real de BookStack de F6-E4 esta registrado y consultable por gateway.
+cna_audit 1/1 cna-audit-svc:1.0.0-87c76ad-db4af96523a3
+cna_bridge 1/1 cna-event-bridge-svc:1.0.0-87c76ad-7135bd137bad
+cna_export 1/1 cna-export-svc:1.0.0-a151dc4-e9c7ee889430
+cna_export_redis 1/1 redis:7.4.6-alpine
+cna_export_worker 1/1 cna-export-svc:1.0.0-a151dc4-e9c7ee889430
+cna_media 1/1 cna-media-svc:1.0.0-a151dc4-fc03bcebeae1
+cna_minio 1/1 cna-minio:2025.09.07
+cna_nats 1/1 nats:2.11.8-alpine
+cna_postgres 1/1 postgres:17.6-alpine
+cna_search 1/1 cna-search-svc:1.0.0-87c76ad-021cea696896
+2026-11-14T05:58:47+00:00
+PASS F6-E16: despliegue completo desde fuente Git, diez contenedores healthy y cuatro rutas por gateway.
+No se borraron volumenes ni se recrearon secretos; BookStack nativo conserva HTTP 200.
+
+La salida completa esta en VM-1: /home/arqweb/F6-E16-despliegue-final.txt.
+Pendiente de archivo: copiar ese registro y guardar la captura del resultado final.

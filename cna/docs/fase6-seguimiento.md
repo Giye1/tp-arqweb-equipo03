@@ -11,13 +11,21 @@ Este resumen prevalece sobre los pendientes históricos conservados más abajo.
 | Fase 5 A1–A5 | Diseño documentado | Sin pendientes registrados de esta fase |
 | Fase 6 B1 | Dos nodos Swarm, identidad/recursos, UFW, hosts y doble SAN documentados | Mantener las restricciones efectivas al incorporar los nuevos servicios |
 | B2.1 búsqueda S1 | Carga inicial, resaltado, enlace, sondas, métricas y pruebas; F6-E4/CA-3 con cota de 4 s; borrado real; revisión común y B3 PASS | Sin pendientes específicos registrados de S1 |
-| B2.2 auditoría S2 | F6-E5: duplicados producen un registro; persistencia tras recreación, filtros, sondas, métricas y logs | Verificar también la recepción del evento real de BookStack dentro de la integración B4 |
+| B2.2 auditoría S2 | F6-E5 y revisión común PASS; persistencia, filtros y métricas; evento real F6-E4 recuperado por gateway en validación final F6-E16 | Sin pendientes específicos registrados de S2 |
 | B2.3 exportación S3 | F6-E6/F6-E7, revisión común y B3 PASS: API/worker separados, PDF por gateway, URL rechazada al vencer y objeto privado conservado | Recuperación del worker X3 corresponde a Fase 7 |
 | B2.4 medios S4 | F6-E8, revisión común y B3 PASS: original PNG 640x480, miniatura 320x240, idempotencia y evento real; registro TXT recibido | Captura PNG F6-E8 no localizada; registro funcional completo disponible |
 | B3 imágenes | Inspección completa F6-E9/E10 recibida y cotejada con Dockerfiles; perfiles PASS; diez contenedores healthy; límites 1920 MiB frente a 2599,37 MiB visibles; sección LaTeX agregada | Sin pendientes específicos registrados de B3 |
 | B4 integración | Usuario API y secreto, Webhooks configurados (F6-E11); puente y evento real de S1 por JetStream; F6-E13 PASS tras cinco entregas; 40 consultas HTTP 200 durante 60 muestras ss sin TCP MariaDB; F6-E12 CLI y registro/captura recibidos; sección LaTeX agregada | Sin pendientes específicos registrados de B4; ventanas de observación y alcance quedan explícitos en el informe |
-| B5 gateway | Cuatro rutas por gateway; TLS 1.3, cabeceras y timeouts; F6-E14/E15 PASS (25 HTTP 401, 75 HTTP 429); 503 JSON y recuperación; despliegue previo 05:47:59 UTC con diez contenedores healthy y login 200; LaTeX B5 agregado | Commit de Guillermo, repetición desde exportación limpia de Git y evidencia final F6-E16; verificar registro real S2 por su nueva ruta |
+| B5 gateway | F6-E14/E15 y 503 JSON PASS; F6-E16 final desde commit 65b1173, diez contenedores healthy, cuatro rutas y login 200; S2 confirma evento real por gateway; LaTeX B5 actualizado | Archivar salida completa y captura F6-E16 del resultado ya recibido |
 | Fase 7 | No iniciada | Experimentos y mediciones requieren los servicios de Fase 6; no se declaran logros anticipados |
+
+Cierre técnico de Fase 6 confirmado: 14/11/2026 05:58:47 UTC.
+Paquete exportado del commit `65b11733e5dbaddbebef014636586168b97db16a`,
+autor Guillermo Gonzalez <ggg980240@fpuna.edu.py>.
+La prueba final recuperó en auditoría el evento real de F6-E4;
+request_id de consulta: `e56dde0827de3ddd6a900de8d346ac92`.
+Los pendientes de archivo son copiar logs completos de VM-1 y guardar
+la captura final; no requieren repetir las pruebas satisfactorias.
 
 Último resultado: exportación real de página 3 a PDF, job
 `1b369be4-da20-4155-b958-a48809b97b3e`, F6-E6 y F6-E7 verificadas.

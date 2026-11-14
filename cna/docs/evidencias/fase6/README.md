@@ -21,7 +21,7 @@ Preparación de VM-2: [`PRE-B1-VM2-primer-arranque-aislado.png`](preparacion/PRE
 | P45 | F6-E13 | `preparacion/F6-E13-dlq.png` y `F6-E13-dlq.txt` | PASS: ValidationError por falta de version, cinco entregas, PubAck original PLATFORM_EVENTS/4 y llegada a CNA_DLQ/1; event_id y request_id conservados |
 | P46 | F6-E14 | Script `evidencia-rate-limit-vm1.py`; registro `F6-E14-E15-gateway.txt` en VM-1 por copiar | nginx -t satisfactorio según PASS recibido; configuración completa impresa por el script y conservada en el repositorio |
 | P47 | F6-E15 | `preparacion/F6-E15-rate-limit-429.png..png` y extracto TXT | PASS: 75 respuestas 429 JSON y 25 respuestas 401, 100 solicitudes concurrentes; correlación verificada |
-| P48 | F6-E16 | `preparacion/F6-E16-despliegue-previo-extracto.txt`; captura y registro completo por copiar | Despliegue previo PASS técnico: diez contenedores healthy, cuatro rutas y login 200. Pendiente repetición desde exportación limpia de Git |
+| P48 | F6-E16 | `preparacion/F6-E16-despliegue-final-extracto.txt`; registro completo y captura final por copiar desde VM-1 | PASS final 05:58:47 UTC: exportación Git 65b1173, diez contenedores healthy, cuatro rutas, login 200 y evento real recuperado en auditoría por gateway |
 
 En terminal, capturar usuario/hostname, comando y resultado real. Acompañar capturas extensas con texto/JSON. No guardar claves privadas, secretos, cookies, tokens de API ni el token de unión a Swarm. `docker inspect` completo puede contener variables sensibles: guardar solo los campos necesarios.
 
