@@ -1,4 +1,7 @@
-# F6-E16: stack completo desde una exportación limpia de Git
+# Despliegue completo CNA desde fuente Git
+
+**Estado actual:** F6-E16 original verificada. El manifiesto incorpora los pines 1.1.0 de S1/S2/puente y su endpoint OTLP tras la actualización incremental C3; esa actualización no se presenta como una nueva ejecución F6-E16. Procedimiento y prerrequisitos actuales: [cna/README.md](../../README.md).
+
 
 El equipo pidió posponer el commit hasta terminar la implementación de
 Fase 6. `preparar-paquete.py` permite probar previamente los cambios
@@ -41,7 +44,7 @@ El observador temporal utiliza la imagen existente de auditoría y ejecuta
 solo GET contra la API local de Docker para inspeccionar salud y límites.
 Requiere UID 0 para acceder al socket; no es un microservicio, no imprime
 variables/secretos y se elimina al terminar. Su límite adicional es 128
-MiB: 1920 + 128 = 2048 MiB durante la revisión, por debajo de los 2599,37
+MiB: 1920 + 96 (recolector C3, si está activo) + 128 = 2144 MiB durante la revisión, por debajo de los 2599,37
 MiB visibles del nodo. Los servicios de aplicación conservan UID 10001.
 
 Guardar la salida completa y la captura de los diez contenedores healthy

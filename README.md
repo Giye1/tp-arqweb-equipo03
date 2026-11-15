@@ -1,41 +1,29 @@
-# Proyecto Integrador ARQ-WEB 2026 - Equipo 03
+# ARQ-WEB 2026 · Equipo 03 · BookStack Cloud Native
 
-Despliegue, conectividad, seguridad TLS 1.3, resiliencia y observabilidad de una aplicación web (BookStack) sobre LNMP.
+**[Abrir informe integrado en PDF](cna/INFORME.pdf)** · **[Desplegar y reproducir el TP II](cna/README.md)** · [Fuentes LaTeX](cna/docs/informe/README.md)
 
-**Integrantes**
-- Sofia Mereles
-- Alba Martinez
-- Guillermo Gonzalez
+Integrantes: **Sofia Mereles, Alba Martinez y Guillermo Gonzalez**.
 
-**Especificaciones del Entorno**
-- **Sistema Operativo:** Ubuntu Server 26.04.1 LTS (VMware Workstation - Modo Bridged)
-- **Servidor Web:** Nginx 1.28.3 (Proxy Inverso con Terminación TLS 1.3)
-- **Backend:** PHP 8.5-FPM (Unix Domain Socket)
-- **Base de Datos:** MariaDB 11.8+ (Restringido a 127.0.0.1)
-- **Dominio Local (FQDN):** `https://bookstack.local`
+Repositorio oficial: [SofiaMereles/tp-arqweb-equipo03](https://github.com/SofiaMereles/tp-arqweb-equipo03). Rama de trabajo: [`tp2-cloud-native`](https://github.com/SofiaMereles/tp-arqweb-equipo03/tree/tp2-cloud-native); [todas las ramas](https://github.com/SofiaMereles/tp-arqweb-equipo03/branches).
 
+| Etapa | Estado |
+|---|---|
+| TP I, Fases 1–4 | LNMP, TLS, seguridad y línea base documentados |
+| TP II, Fase 5 | A1–A5 documentados |
+| TP II, Fase 6 | B1–B5 verificados; F6-E16 desde fuente Git |
+| Fase 7 C1/C2 | Experimentos y mediciones documentados, con limitaciones explícitas |
+| Fase 7 C3 | F7-E9/F7-E10 verificadas; SDK/Jaeger desplegados, traza real y alerta pendientes |
+| Fase 7 C4/C5 | Pendientes; no se declara entrega final |
 
-**Estructura del Repositorio**
-.
-├── config/                  # Configuraciones de Nginx y exportación de reglas UFW
-├── scripts/                 # Scripts de prueba (curl HTTPS, Apache Benchmark, tcpdump)
-├── docs/                    # Informe integrador en PDF y diagramas de arquitectura
-├── .env.example             # Plantilla de variables de entorno de la aplicación
-├── .gitignore               # Exclusión de claves privadas, certs y archivos pesados
-└── README.md                # Documentación principal del repositorio
+```text
+cna/
+├── INFORME.pdf        # Documento que debe abrir el profesor
+├── README.md          # Entorno, preparación y despliegue
+├── services/          # Código, Dockerfiles y pruebas
+├── contracts/         # OpenAPI y AsyncAPI
+├── deploy/            # Manifiestos y scripts operativos
+├── observability/     # Tableros, fuentes, colectores y estado de reglas
+└── docs/              # Informe fuente, ADR, C4, secuencias, matriz y evidencias
+```
 
-**Ejecución de Pruebas Experimentales**
-Para validar el comportamiento del sistema, ejecute los scripts automáticos desde la raíz del proyecto:
-
-```bash
-# 1. Medir rendimiento y latencia HTTPS (10 iteraciones)
-./scripts/medir_latencia_https.sh
-
-# 2. Prueba de carga concurrente (1,000 peticiones / 10 clientes)
-./scripts/prueba_estres_ab.sh
-
-# 3. Captura de tráfico de red en puertos 80 y 443
-./scripts/captura_tcpdump.sh
-
-**Documentación Completa**
-El informe en PDF con las evidencias experimentales, la matriz de pruebas, las pruebas de tolerancia a fallos y los Registros de Decisiones de Arquitectura (ADR) se encuentra disponible en la carpeta docs/.
+`config/`, `scripts/` y las imágenes en `docs/informe/` conservan el TP I. La guía y la aplicación evolucionada del TP II están en `cna/`. La etiqueta **v2.0.0** se reserva al commit de entrega final; no se creó para este avance parcial.

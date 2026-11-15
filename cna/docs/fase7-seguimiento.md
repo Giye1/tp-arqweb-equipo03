@@ -8,7 +8,7 @@ solo porque su script exista o por reutilizar una prueba distinta de B5.
 |---|---|---|---|
 | C1 | X1 matar S1; X2 detener S2 dos minutos y editar 20 páginas; X3 matar worker durante job; X4 apagar VM-2; X5 tc netem 2 s, timeout/backoff/circuit breaker. Cada uno con hipótesis, procedimiento, esperado, obtenido y recuperación medida | F7-E1–E5 / P49–P53 | Cinco ensayos ejecutados y documentados, cinco TXT completos y cinco PNG archivados. X4 conserva la salvedad del 503 transitorio y comprobación posterior. Alerta durante C1 de C3 aún no acreditada |
 | C2 | Búsqueda monolito frente a S1 por HTTPS, c=10/c=50; workers de 1 a 3, ráfaga 50 exportaciones; docker stats y htop por nodo; comparación con línea base Fase 4 | F7-E6–E8 / P54–P56 | Completo: cuatro escenarios, 50 jobs con 1/3 workers, JSONL de ambos nodos, seis PNG y análisis reproducible incorporado al LaTeX. S1 bajo carga conserva 429/503, sin afirmar mejora de rendimiento |
-| C3 | Grafana RED p50/p95/p99 y profundidad de colas; logs por request_id en gateway/bridge/S1/S2; traza edición→indexación Jaeger/OTel; alerta disparada durante C1 | F7-E9–E12 / P57–P60 | No iniciado |
+| C3 | Grafana RED p50/p95/p99 y profundidad de colas; logs por request_id en gateway/bridge/S1/S2; traza edición→indexación Jaeger/OTel; alerta disparada durante C1 | F7-E9–E12 / P57–P60 | F7-E9 recibida: siete targets up, RED/percentiles, worker y colas reales; tres PNG archivados. F7-E10: edición real correlacionada con request_id 11f451975baf022b0fc666c2c78dd66e en los cuatro componentes; extracto, PNG BookStack y dos PNG Explore archivados; TXT completo ya copiado. S1/S2/puente con SDK ya desplegados y readyz 200; pendientes F7-E11 traza real y F7-E12 alerta. C3 no está completo |
 | C4 | Trivy en todas las imágenes con críticos corregidos/justificados; SBOM por imagen versionado; rotación token BookStack sin reconstruir/perder servicio; dos hallazgos nuevos | F7-E13–E14 / P61–P62 | No iniciado |
 | C5 | Matriz P26 en adelante; demo de 15 minutos y preparación individual para explicar todos los servicios | Matriz, demo y defensa | No iniciado |
 
@@ -311,3 +311,7 @@ Se sustituye esa dependencia por consultas actuales de docker service ps:
 esperar hasta que no haya tareas activas ni estados desconocidos. El
 error se conserva en PRE-F7-X2-error-verificacion-tarea.txt. No se acredita
 una pausa de 120 s ni recuperación de 20 eventos con esta salida.
+
+## Consolidación de entregables
+
+Informe publicado en cna/INFORME.pdf, fuentes cna/docs/informe. Configuraciones canónicas C3 en cna/observability; scripts permanecen en deploy/fase7. Matriz P26–P62 editable en docs/matriz-pruebas.csv con pendientes P59–P62. La actualización SDK se verificó incrementalmente; no equivale a otra ejecución F6-E16 limpia. v2.0.0 se reserva al cierre final.

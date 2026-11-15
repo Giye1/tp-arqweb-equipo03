@@ -28,3 +28,6 @@ __pycache__/
 
 # Paquete original de relevamiento; se versionan los resultados seleccionados
 /cna/docs/evidencias/fase5/a1-relevamiento.*.tar.gz
+
+# Solo cna/INFORME.pdf es la publicación del informe; salida local de compilación.
+/cna/docs/informe/Informe_TP_I_II.pdf

@@ -25,6 +25,7 @@ fi
 }
 docker network inspect cna_backend >/dev/null
 python3 render-stack.py > stack.json
+observer_image=$(python3 -c 'import json; print(json.load(open("stack.json"))["services"]["audit"]["image"])')
 python3 - <<'PY'
 import json,subprocess
 manifest=json.load(open('stack.json'))
@@ -72,7 +73,7 @@ observer() {
     --mount type=bind,source=/var/lib/cna-port-filter,target=/filter,readonly \
     --config "source=$observer_config,target=/observe.py,mode=0444" \
     "${extra[@]}" \
-    --entrypoint python cna-audit-svc:1.0.0-87c76ad-db4af96523a3 -u /observe.py)
+    --entrypoint python "$observer_image" -u /observe.py)
   local complete=false task state
   for ((attempt=0;attempt<270;attempt++)); do
     task=$(docker service ps "$job_id" --no-trunc --format '{{.ID}}' | head -n1)

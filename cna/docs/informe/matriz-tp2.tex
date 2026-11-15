@@ -1,0 +1,55 @@
+% Generado por cna/docs/generar-matriz-pruebas.py
+\clearpage
+\subsection{Matriz consolidada TP II: P26 a P62 (avance)}
+La numeración sigue la Tabla 11 de la guía. Se conservan los resultados
+históricos y sus salvedades; las cuatro últimas pruebas siguen pendientes.
+P59 tiene instrumentación desplegada, pero no se acredita sin traza real.
+El cierre de la matriz, la demo y la defensa de C5 todavía no se declaran completos.
+El CSV editable y las ubicaciones de evidencias están en \path{cna/docs/matriz-pruebas.csv}.
+\begingroup\small\sloppy
+\begin{xltabular}{\textwidth}{p{0.7cm}p{1.5cm}Xp{3.2cm}}
+\caption{Matriz TP II. Verificado indica resultado documentado; Medido no implica rendimiento exitoso.}\\
+\toprule Prueba & Evidencia & Ítem y comprobación & Estado\\\midrule
+\endfirsthead
+\toprule Prueba & Evidencia & Ítem y comprobación & Estado\\\midrule
+\endhead
+\bottomrule\endfoot
+P26 & F5-E1 & A1: Tablas por módulo vía information\_schema & Verificado \\
+P27 & F5-E2 & A1: Matriz módulo $\times$ tabla & Verificado \\
+P28 & F5-E3 & A1: Mapa de contextos DDD & Verificado \\
+P29 & F5-E4 & A3: Validación OpenAPI/AsyncAPI & Verificado \\
+P30 & F5-E5 & A4: C4 nivel 1 & Verificado \\
+P31 & F5-E6 & A4: C4 nivel 2 & Verificado \\
+P32 & F5-E7 & A4: Secuencias con caminos de error & Verificado \\
+P33 & F6-E1 & B1: Nodos activos Docker/Swarm & Verificado \\
+P34 & F6-E2 & B1: UFW por nodo & Verificado \\
+P35 & F6-E3 & B1: Certificado con doble SAN & Verificado \\
+P36 & F6-E4 & B2.1: Búsqueda antes/después de edición & Verificado \\
+P37 & F6-E5 & B2.2: Idempotencia de auditoría & Verificado \\
+P38 & F6-E6 & B2.3: Ciclo de job y URL vencida & Verificado \\
+P39 & F6-E7 & B2.3: Objeto en consola MinIO & Verificado \\
+P40 & F6-E8 & B2.4: Subida y miniatura por gateway & Verificado \\
+P41 & F6-E9 & B3: Etiquetas/tamaños de imágenes & Verificado \\
+P42 & F6-E10 & B3: Usuario, límites y healthcheck & Verificado \\
+P43 & F6-E11 & B4: Webhook configurado & Verificado \\
+P44 & F6-E12 & B4: Evento recibido en broker & Verificado \\
+P45 & F6-E13 & B4: Mensaje enviado a DLQ & Verificado \\
+P46 & F6-E14 & B5: Nginx válido y server block & Verificado \\
+P47 & F6-E15 & B5: Respuesta 429 real & Verificado \\
+P48 & F6-E16 & B5: Despliegue Git en un comando & Verificado \\
+P49 & F7-E1 & C1: X1: caída S1 y MTTR & Verificado \\
+P50 & F7-E2 & C1: X2: recuperación de 20 eventos & Verificado \\
+P51 & F7-E3 & C1: X3: job recuperado por otro worker & Verificado \\
+P52 & F7-E4 & C1: X4: reinicio VM-2 y convergencia & Con salvedad documentada \\
+P53 & F7-E5 & C1: X5: netem, backoff y circuito & Verificado \\
+P54 & F7-E6 & C2: Búsquedas c10/c50 con ab & Medido; S1 con rechazos \\
+P55 & F7-E7 & C2: 50 exportaciones con 1 y 3 workers & Verificado \\
+P56 & F7-E8 & C2: Recursos de ambos nodos & Verificado \\
+P57 & F7-E9 & C3: Tablero RED y colas Grafana & Verificado \\
+P58 & F7-E10 & C3: Logs de una edición por request\_id & Verificado \\
+P59 & F7-E11 & C3: Traza real en Jaeger & Pendiente; SDK desplegado \\
+P60 & F7-E12 & C3: Alerta disparada durante C1 & Pendiente \\
+P61 & F7-E13 & C4: Informe Trivy y SBOM & Pendiente \\
+P62 & F7-E14 & C4: Rotación token API & Pendiente \\
+\end{xltabular}
+\endgroup

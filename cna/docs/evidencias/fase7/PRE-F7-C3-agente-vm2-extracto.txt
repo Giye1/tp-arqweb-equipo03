@@ -1,0 +1,5 @@
+Salida aportada por Sofía en VM-2 cna-node1, sin marca UTC propia.
+Timer cna-c3-logs.timer: active
+{"service": "c3-logs-agent", "node": "cna-node1", "message": "batch_confirmed", "records": 7}
+Proceso finalizó correctamente. CPU 1,343 s sobre 7,033 s; pico de memoria 21,4 MiB.
+Pendiente edición real correlacionada F7-E10.

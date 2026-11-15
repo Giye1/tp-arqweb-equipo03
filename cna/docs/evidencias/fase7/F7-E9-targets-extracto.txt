@@ -1,0 +1,10 @@
+Salida aportada por Sofía, VM-1 arqwebserver. Sin marca UTC propia del comando.
+export-svc estado=up error=
+media-svc estado=up error=
+event-bridge estado=up error=
+search-svc estado=up error=
+audit-svc estado=up error=
+export-worker estado=up error=
+c3-collector estado=up error=
+
+Tres capturas recibidas: RED HTTP por servicio, p50/p95/p99, profundidad por durable NATS, grupos Redis, DLQ y archivo retenido separado del backlog. Contadores incluyen sondas y scrapes; worker muestra HTTP y no duración de jobs. DLQ=1 es archivo histórico, no evidencia F7-E12. C3 completo aún pendiente de E10/E11/E12.

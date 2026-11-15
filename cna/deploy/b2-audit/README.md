@@ -44,7 +44,7 @@ Se prueban contratos, autenticación, filtros inválidos, correlación, métrica
 - F6-E5: dos mensajes confirmados (secuencias 1 y 2) y un registro con event_id 38213507-ee9d-4c9b-8ed8-e901cd1b62e6.
 - Recreación: tarea ua2izsnx8k8i reemplazada por 0nriqr2z2q25; consulta posterior conserva el mismo event_id y recorded_at sin republicación. Healthz/readyz=200; filtros, métricas y X-Request-ID verificados.
 - Evidencias originales: `cna/docs/evidencias/fase6/preparacion/PRE-B2-VM2-*`.
-- LaTeX: `docs/informe/Informe Final/fase6-b2.tex`.
+- LaTeX: `cna/docs/informe/fase6-b2.tex`.
 - Pendiente: integración con eventos reales del monolito y prueba de DLQ en el despliegue (B4), y gateway (B5).
 
 ## Referencias de implementación

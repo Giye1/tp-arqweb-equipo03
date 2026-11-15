@@ -1,0 +1,10 @@
+Extracto de salida aportada por Sofía, ejecutada en VM-1. Pendiente copiar TXT completo del tee.
+Inicio: 2026-11-15T14:10:40.956262+00:00
+LogQL: {project="cna"} | json | request_id="11f451975baf022b0fc666c2c78dd66e"
+{"timestamp": "2026-11-15T14:12:23+00:00", "service": "gateway", "level": "info", "request_id": "11f451975baf022b0fc666c2c78dd66e", "message": "http_request", "status": 202, "latency": 2.764, "method": "POST", "path": "/internal/webhooks/bookstack"}
+{"timestamp": "2026-11-15T14:12:26.399514+00:00", "service": "event-bridge", "level": "info", "request_id": "11f451975baf022b0fc666c2c78dd66e", "message": "event_published"}
+{"timestamp": "2026-11-15T14:12:28.621955+00:00", "service": "search-svc", "level": "info", "request_id": "11f451975baf022b0fc666c2c78dd66e", "message": "event_applied"}
+{"timestamp": "2026-11-15T14:12:27.375794+00:00", "service": "audit-svc", "level": "info", "request_id": "11f451975baf022b0fc666c2c78dd66e", "message": "event_recorded"}
+2026-11-15T14:12:44.557202+00:00
+PASS F7-E10: mismo request_id en gateway, event-bridge, S1 y S2; publicación y procesamiento registrados.
+Edición manual de página 3: línea Prueba de logs C3 agregada, beta conservada. Captura de BookStack muestra revisión 6 por Admin. Pendiente captura Grafana Explore y archivo TXT completo. No acredita F7-E11 ni F7-E12.

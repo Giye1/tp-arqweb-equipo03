@@ -5,6 +5,7 @@ import random
 import nats
 from nats.js.api import ConsumerConfig, AckPolicy, StorageType
 from nats.js.errors import NotFoundError
+from . import telemetry
 
 LOG = logging.getLogger('audit-svc')
 STREAMS = {'BOOKSTACK_PAGES': ['bookstack.page.*'],
@@ -22,13 +23,21 @@ async def ensure_streams(js):
 
 
 async def handle(message, store, events, js, max_attempts):
+    with telemetry.operation('audit-svc', 'nats.consume', attributes=telemetry.event_attributes(message),
+                             remote=telemetry.headers(message), kind=telemetry.SpanKind.CONSUMER):
+        await _handle(message, store, events, js, max_attempts)
+
+
+async def _handle(message, store, events, js, max_attempts):
     event = None
     try:
         event = json.loads(message.data)
         events.validate(event)
         if message.subject != event['type']:
             raise ValueError('El subject no coincide con type')
-        inserted = await asyncio.to_thread(store.record, event)
+        with telemetry.operation('audit-svc', 'audit.transaction',
+                attributes={'db.system': 'postgresql', 'db.namespace': 'audit_db', 'request_id': event['request_id']}):
+            inserted = await asyncio.to_thread(store.record, event)
     except asyncio.CancelledError:
         raise
     except Exception as exc:
@@ -46,7 +55,8 @@ async def handle(message, store, events, js, max_attempts):
         return
     # Un fallo de confirmación no convierte en inválido un evento ya confirmado en PostgreSQL.
     # Se deja pendiente para una redelivery idempotente; no se manda a DLQ por perder el ACK.
-    await message.ack_sync(timeout=3)
+    with telemetry.operation('audit-svc', 'nats.ack'):
+        await message.ack_sync(timeout=3)
     LOG.info('event_recorded' if inserted else 'event_duplicate', extra={'request_id': event['request_id']})
 
 

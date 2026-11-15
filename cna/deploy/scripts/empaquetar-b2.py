@@ -15,6 +15,7 @@ if mode not in ('audit','search','bridge','export','media'):
     raise SystemExit('Usar: empaquetar-b2.py [audit|search|bridge|export|media]')
 search = mode == 'search'
 for folder, pattern in [('services/audit_svc', '*.py'), ('services/tests', '*.py'),
+                         ('services/search_svc', '*.py'), ('services/event_bridge', '*.py'),
                          ('services/tools', '*.py'), ('services/audit-svc', 'Dockerfile'),
                          ('contracts', '*.yaml'), ('deploy/b2-audit', '*')]:
     selected.extend(p for p in (CNA / folder).glob(pattern) if p.is_file() and p.name != 'build.env')
@@ -41,7 +42,8 @@ for path in selected:
 source_hash = digest.hexdigest()[:12]
 commit = subprocess.check_output(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT, text=True).strip()
 service = {'audit':'audit','search':'search','bridge':'event-bridge','export':'export','media':'media'}[mode]
-image = f'cna-{service}-svc:1.0.0-{commit}-{source_hash}'
+version = '1.1.0' if mode in ('audit', 'search', 'bridge') else '1.0.0'
+image = f'cna-{service}-svc:{version}-{commit}-{source_hash}'
 prefix = {'audit':'AUDIT','search':'SEARCH','bridge':'BRIDGE','export':'EXPORT','media':'MEDIA'}[mode]
 deploy_folder = {'audit':'b2-audit','search':'b2-search','bridge':'b4-integration','export':'b2-export','media':'b2-media'}[mode]
 manifest = f'BUILD_COMMIT={commit}\n{prefix}_IMAGE={image}\n'

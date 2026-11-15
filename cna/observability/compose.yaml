@@ -1,0 +1,156 @@
+{
+  "name": "cna-observabilidad",
+  "services": {
+    "prometheus": {
+      "image": "prom/prometheus:v3.16.0",
+      "user": "65534:65534",
+      "read_only": true,
+      "restart": "unless-stopped",
+      "mem_limit": "256m",
+      "cpus": ".5",
+      "ports": [
+        "127.0.0.1:9090:9090"
+      ],
+      "command": [
+        "--config.file=/etc/prometheus/prometheus.yml",
+        "--storage.tsdb.path=/prometheus",
+        "--storage.tsdb.retention.time=2d",
+        "--storage.tsdb.retention.size=256MB"
+      ],
+      "volumes": [
+        "./prometheus.yml:/etc/prometheus/prometheus.yml:ro",
+        "prometheus_data:/prometheus"
+      ],
+      "tmpfs": [
+        "/tmp:size=16m"
+      ],
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "5m",
+          "max-file": "2"
+        }
+      }
+    },
+    "grafana": {
+      "image": "grafana/grafana:13.3.1",
+      "user": "472:472",
+      "read_only": true,
+      "restart": "unless-stopped",
+      "mem_limit": "512m",
+      "cpus": ".5",
+      "ports": [
+        "127.0.0.1:3000:3000"
+      ],
+      "environment": {
+        "GF_SECURITY_ADMIN_USER": "sofi",
+        "GF_SECURITY_ADMIN_PASSWORD__FILE": "/run/secrets/grafana_password",
+        "GF_USERS_ALLOW_SIGN_UP": "false",
+        "GF_AUTH_ANONYMOUS_ENABLED": "false",
+        "GF_ANALYTICS_REPORTING_ENABLED": "false",
+        "GF_ANALYTICS_CHECK_FOR_UPDATES": "false",
+        "GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES": "false",
+        "GF_LOG_MODE": "console",
+        "GF_LOG_CONSOLE_FORMAT": "json"
+      },
+      "secrets": [
+        "grafana_password"
+      ],
+      "volumes": [
+        "grafana_data:/var/lib/grafana",
+        "./provisioning:/etc/grafana/provisioning:ro",
+        "./dashboards:/etc/grafana/dashboards:ro"
+      ],
+      "tmpfs": [
+        "/tmp:size=32m"
+      ],
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "5m",
+          "max-file": "2"
+        }
+      }
+    },
+    "loki": {
+      "image": "grafana/loki:3.7.0",
+      "user": "10001:10001",
+      "read_only": true,
+      "restart": "unless-stopped",
+      "mem_limit": "256m",
+      "cpus": ".5",
+      "ports": [
+        "127.0.0.1:3100:3100"
+      ],
+      "command": [
+        "-config.file=/etc/loki/config.yaml"
+      ],
+      "environment": {
+        "GOMEMLIMIT": "180MiB",
+        "GOMAXPROCS": "2"
+      },
+      "volumes": [
+        "./loki.yaml:/etc/loki/config.yaml:ro",
+        "loki_data:/loki"
+      ],
+      "tmpfs": [
+        "/tmp:size=16m"
+      ],
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "5m",
+          "max-file": "2"
+        }
+      }
+    },
+    "jaeger": {
+      "image": "cr.jaegertracing.io/jaegertracing/jaeger:2.23.0",
+      "user": "10001:10001",
+      "read_only": true,
+      "restart": "unless-stopped",
+      "mem_limit": "384m",
+      "cpus": ".5",
+      "ports": [
+        "127.0.0.1:16686:16686",
+        "127.0.0.1:4318:4318"
+      ],
+      "command": [
+        "--config",
+        "/etc/jaeger/config.yaml"
+      ],
+      "environment": {
+        "GOMEMLIMIT": "256MiB",
+        "GOMAXPROCS": "2",
+        "OTEL_TRACES_EXPORTER": "none",
+        "OTEL_TRACES_SAMPLER": "always_off"
+      },
+      "volumes": [
+        "./jaeger.yaml:/etc/jaeger/config.yaml:ro"
+      ],
+      "tmpfs": [
+        "/tmp:size=16m"
+      ],
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "5m",
+          "max-file": "2"
+        }
+      }
+    }
+  },
+  "volumes": {
+    "prometheus_data": {},
+    "grafana_data": {},
+    "loki_data": {
+      "name": "cna_observabilidad_loki_data",
+      "external": true
+    }
+  },
+  "secrets": {
+    "grafana_password": {
+      "file": "${C3_PRIVATE_DIR:?Definir ruta privada}/grafana-admin-password"
+    }
+  }
+}

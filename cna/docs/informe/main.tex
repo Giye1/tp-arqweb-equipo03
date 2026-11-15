@@ -39,7 +39,7 @@
 \usepackage{helvet}
 \renewcommand{\familydefault}{\sfdefault}
 
-\graphicspath{{Entregable 4/}{Entregable 3/}{Entregable 2/}{./}}
+\graphicspath{{../../../docs/informe/Informe Final/}{../../../docs/informe/Entregable 4/}{../../../docs/informe/Entregable 3/}{../../../docs/informe/Entregable 2/}{./}}
 
 % =======================================================================
 % ESTILO DE ENCABEZADOS Y PIE DE PÁGINA
@@ -111,9 +111,13 @@
         \centering \small
         \textbf{Autores:} Sofia Mereles \quad|\quad Alba Martinez \quad|\quad Guillermo Gonzalez\\
         \textbf{Institución:} Facultad Politécnica -- Universidad Nacional de Asunción (FP-UNA)\\
-        \textbf{Fecha:} Noviembre 2026 -- Fases 5 y 6 / Fase 7: C1 y C2
+        \textbf{Fecha:} Noviembre 2026 -- Fases 5 y 6 / Fase 7: C1, C2 y avance C3
     \end{tcolorbox}
 \end{center}
+
+\noindent\textbf{Repositorio oficial del equipo (todas las ramas):}
+\url{https://github.com/SofiaMereles/tp-arqweb-equipo03}
+\par\noindent\textbf{Rama de trabajo:} \texttt{tp2-cloud-native}. Entrega en curso; etiqueta final \texttt{v2.0.0} pendiente del cierre.
 
 \vspace{0.2cm}
 
@@ -135,7 +139,7 @@ la reversión planificada y la matriz de riesgos.
 La Fase 6 incorpora B1: infraestructura de dos nodos Swarm, recursos,
 políticas UFW, resolución local y certificado con doble SAN, con evidencias
 F6-E1 a F6-E3. El gateway y los servicios se documentan según los resultados
-efectivamente verificados, sin declarar cerrado el despliegue completo.
+efectivamente verificados. El cierre de Fase 6 se acredita con F6-E16.
 Se incorpora también el servicio de auditoría S2 de B2, con pruebas
 automatizadas, idempotencia F6-E5 y persistencia tras recrear su tarea.
 Se agregan búsqueda S1, edición y borrado por eventos, y exportación S3
@@ -147,7 +151,10 @@ durable y DLQ de B4. B5 documenta el gateway, las respuestas 429 y 503,
 y el despliegue completo desde una exportación limpia de Git. La
 ejecución final verificó diez contenedores saludables, las cuatro rutas
 del gateway y el evento real consultable en auditoría. Con ello se
-documenta el cierre de Fase 6; los ensayos de Fase 7 quedan separados.
+documenta el cierre de Fase 6. La Fase 7 agrega los cinco experimentos de C1,
+las mediciones C2 y el avance verificado de observabilidad C3.
+F7-E9 y F7-E10 están acreditadas; F7-E11 tiene instrumentación desplegada,
+pero falta observar una edición real en Jaeger. F7-E12, C4 y C5 siguen pendientes.
 
 \vspace{0.2cm}
 \tableofcontents
@@ -834,5 +841,7 @@ El entorno resultante constituye una solución robusta, segura, resiliente y obs
 \input{fase6-b5.tex}
 \input{fase7-c1.tex}
 \input{fase7-c2.tex}
+\input{fase7-c3.tex}
+\input{matriz-tp2.tex}
 
 \end{document}

@@ -13,3 +13,7 @@ cna/docs/evidencias/fase5/relevamiento/*.txt -text
 cna/docs/evidencias/fase5/relevamiento/*.tsv -text
 cna/docs/evidencias/fase5/a3/webhook-source.txt -text
 cna/docs/evidencias/fase5/a4/*.svg -text
+
+# Paquetes C3: hashes estables entre Windows y Linux.
+cna/deploy/fase7/c3-observabilidad/** text eol=lf
+cna/observability/** text eol=lf

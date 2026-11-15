@@ -1,0 +1,522 @@
+arqweb@cna-node1:~$ mkdir -p ~/tp2-c3-trazas
+
+tar -xzf ~/c3-trazas-servicios.tar.gz -C ~/tp2-c3-trazas
+
+sudo bash ~/tp2-c3-trazas/cna/deploy/fase7/c3-observabilidad/preparar-trazas-worker.sh \
+  2>&1 | tee ~/PRE-F7-C3-trazas-construccion.txt
+[sudo: authenticate] Password:
+Construyendo cna-audit-svc:1.1.0-f52dbd6-65e9ef98f880...
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 1.38kB 0.1s done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim-bookworm
+#2 DONE 2.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 59.51kB 0.1s done
+#4 DONE 0.1s
+
+#5 [build 1/4] FROM docker.io/library/python:3.13-slim-bookworm@sha256:a5a7017efc5969e00ae2b91c8eb0631049a569652aa4ffc4501769049ae45c72
+#5 resolve docker.io/library/python:3.13-slim-bookworm@sha256:a5a7017efc5969e00ae2b91c8eb0631049a569652aa4ffc4501769049ae45c72 0.1s done
+#5 CACHED
+
+#6 [build 2/4] WORKDIR /build
+#6 CACHED
+
+#7 [build 3/4] COPY services/requirements.lock ./requirements.lock
+#7 DONE 0.3s
+
+#8 [runtime  2/11] RUN groupadd --gid 10001 app && useradd --uid 10001 --gid app --no-create-home app
+#8 DONE 6.4s
+
+#9 [build 4/4] RUN python -m venv /opt/venv && /opt/venv/bin/pip install -r requirements.lock
+#9 ...
+
+#10 [runtime  3/11] WORKDIR /app
+#10 DONE 0.4s
+
+#9 [build 4/4] RUN python -m venv /opt/venv && /opt/venv/bin/pip install -r requirements.lock
+#9 28.07 Collecting PyYAML==6.0.3 (from -r requirements.lock (line 1))
+#9 33.38   Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+#9 33.42 Collecting annotated-doc==0.0.6 (from -r requirements.lock (line 2))
+#9 33.45   Downloading annotated_doc-0.0.6-py3-none-any.whl.metadata (6.5 kB)
+#9 33.50 Collecting annotated-types==0.8.0 (from -r requirements.lock (line 3))
+#9 33.53   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#9 33.61 Collecting anyio==4.16.0 (from -r requirements.lock (line 4))
+#9 33.65   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#9 33.70 Collecting attrs==26.1.0 (from -r requirements.lock (line 5))
+#9 33.73   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+#9 33.79 Collecting certifi==2026.10.23 (from -r requirements.lock (line 6))
+#9 33.82   Downloading certifi-2026.10.23-py3-none-any.whl.metadata (2.5 kB)
+#9 34.20 Collecting charset-normalizer==3.5.2 (from -r requirements.lock (line 7))
+#9 34.24   Downloading charset_normalizer-3.5.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (46 kB)
+#9 34.31 Collecting click==8.5.1 (from -r requirements.lock (line 8))
+#9 34.34   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#9 34.47 Collecting fastapi==0.162.5 (from -r requirements.lock (line 9))
+#9 34.51   Downloading fastapi-0.162.5-py3-none-any.whl.metadata (27 kB)
+#9 34.58 Collecting googleapis-common-protos==1.76.0 (from -r requirements.lock (line 10))
+#9 34.61   Downloading googleapis_common_protos-1.76.0-py3-none-any.whl.metadata (8.5 kB)
+#9 34.65 Collecting h11==0.16.0 (from -r requirements.lock (line 11))
+#9 34.68   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#9 34.74 Collecting httpcore==1.0.9 (from -r requirements.lock (line 12))
+#9 34.77   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#9 34.84 Collecting httpx==0.28.1 (from -r requirements.lock (line 13))
+#9 34.87   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+#9 34.92 Collecting idna==3.20 (from -r requirements.lock (line 14))
+#9 34.95   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#9 35.02 Collecting jsonschema==4.26.0 (from -r requirements.lock (line 15))
+#9 35.05   Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+#9 35.10 Collecting jsonschema-specifications==2025.9.1 (from -r requirements.lock (line 16))
+#9 35.14   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+#9 35.18 Collecting nats-py==2.16.0 (from -r requirements.lock (line 17))
+#9 35.21   Downloading nats_py-2.16.0-py3-none-any.whl.metadata (8.0 kB)
+#9 35.27 Collecting opentelemetry-api==1.45.2 (from -r requirements.lock (line 18))
+#9 35.30   Downloading opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+#9 35.34 Collecting opentelemetry-exporter-http-transport==0.66b2 (from -r requirements.lock (line 19))
+#9 35.37   Downloading opentelemetry_exporter_http_transport-0.66b2-py3-none-any.whl.metadata (2.3 kB)
+#9 35.41 Collecting opentelemetry-exporter-otlp-common==0.66b2 (from -r requirements.lock (line 20))
+#9 35.44   Downloading opentelemetry_exporter_otlp_common-0.66b2-py3-none-any.whl.metadata (1.9 kB)
+#9 35.49 Collecting opentelemetry-exporter-otlp-proto-common==1.45.2 (from -r requirements.lock (line 21))
+#9 35.52   Downloading opentelemetry_exporter_otlp_proto_common-1.45.2-py3-none-any.whl.metadata (1.8 kB)
+#9 35.59 Collecting opentelemetry-exporter-otlp-proto-http==1.45.2 (from -r requirements.lock (line 22))
+#9 35.62   Downloading opentelemetry_exporter_otlp_proto_http-1.45.2-py3-none-any.whl.metadata (3.0 kB)
+#9 35.68 Collecting opentelemetry-proto==1.45.2 (from -r requirements.lock (line 23))
+#9 35.72   Downloading opentelemetry_proto-1.45.2-py3-none-any.whl.metadata (2.3 kB)
+#9 35.78 Collecting opentelemetry-sdk==1.45.2 (from -r requirements.lock (line 24))
+#9 35.82   Downloading opentelemetry_sdk-1.45.2-py3-none-any.whl.metadata (1.6 kB)
+#9 35.89 Collecting opentelemetry-semantic-conventions==0.66b2 (from -r requirements.lock (line 25))
+#9 35.92   Downloading opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl.metadata (2.4 kB)
+#9 35.99 Collecting prometheus_client==0.26.0 (from -r requirements.lock (line 26))
+#9 36.02   Downloading prometheus_client-0.26.0-py3-none-any.whl.metadata (2.1 kB)
+#9 36.51 Collecting protobuf==7.36.2 (from -r requirements.lock (line 27))
+#9 36.55   Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+#9 36.60 Collecting psycopg==3.3.9 (from -r requirements.lock (line 28))
+#9 36.63   Downloading psycopg-3.3.9-py3-none-any.whl.metadata (4.4 kB)
+#9 37.19 Collecting psycopg-binary==3.3.9 (from -r requirements.lock (line 29))
+#9 37.22   Downloading psycopg_binary-3.3.9-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+#9 37.54 Collecting pydantic==2.14.3 (from -r requirements.lock (line 30))
+#9 37.59   Downloading pydantic-2.14.3-py3-none-any.whl.metadata (141 kB)
+#9 39.66 Collecting pydantic_core==2.50.4 (from -r requirements.lock (line 31))
+#9 39.69   Downloading pydantic_core-2.50.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#9 39.77 Collecting referencing==0.37.0 (from -r requirements.lock (line 32))
+#9 39.80   Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+#9 39.88 Collecting requests==2.34.2 (from -r requirements.lock (line 33))
+#9 39.91   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#9 40.82 Collecting rpds-py==2026.9.1 (from -r requirements.lock (line 34))
+#9 40.86   Downloading rpds_py-2026.9.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+#9 40.97 Collecting starlette==1.10.0 (from -r requirements.lock (line 35))
+#9 41.01   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#9 41.06 Collecting typing-inspection==0.4.5 (from -r requirements.lock (line 36))
+#9 41.09   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#9 41.17 Collecting typing_extensions==4.16.0 (from -r requirements.lock (line 37))
+#9 41.22   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#9 41.29 Collecting tzdata==2026.6 (from -r requirements.lock (line 38))
+#9 41.32   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#9 41.40 Collecting urllib3==2.8.0 (from -r requirements.lock (line 39))
+#9 41.45   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#9 41.54 Collecting uvicorn==0.54.0 (from -r requirements.lock (line 40))
+#9 41.58   Downloading uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+#9 41.85 Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (801 kB)
+#9 41.95    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 801.6/801.6 kB 12.2 MB/s  0:00:00
+#9 41.99 Downloading annotated_doc-0.0.6-py3-none-any.whl (5.3 kB)
+#9 42.02 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#9 42.06 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#9 42.11 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#9 42.15 Downloading certifi-2026.10.23-py3-none-any.whl (135 kB)
+#9 42.21 Downloading charset_normalizer-3.5.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (254 kB)
+#9 42.26 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#9 42.32 Downloading fastapi-0.162.5-py3-none-any.whl (151 kB)
+#9 42.38 Downloading googleapis_common_protos-1.76.0-py3-none-any.whl (307 kB)
+#9 42.46 Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+#9 42.51 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#9 42.54 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#9 42.58 Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+#9 42.61 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#9 42.64 Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+#9 42.68 Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+#9 42.72 Downloading nats_py-2.16.0-py3-none-any.whl (93 kB)
+#9 42.76 Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+#9 42.80 Downloading opentelemetry_exporter_http_transport-0.66b2-py3-none-any.whl (12 kB)
+#9 42.83 Downloading opentelemetry_exporter_otlp_common-0.66b2-py3-none-any.whl (12 kB)
+#9 42.87 Downloading opentelemetry_sdk-1.45.2-py3-none-any.whl (141 kB)
+#9 42.91 Downloading opentelemetry_exporter_otlp_proto_common-1.45.2-py3-none-any.whl (15 kB)
+#9 42.94 Downloading opentelemetry_exporter_otlp_proto_http-1.45.2-py3-none-any.whl (22 kB)
+#9 42.99 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#9 43.03 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#9 43.08 Downloading opentelemetry_proto-1.45.2-py3-none-any.whl (72 kB)
+#9 43.13 Downloading opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl (206 kB)
+#9 43.18 Downloading prometheus_client-0.26.0-py3-none-any.whl (64 kB)
+#9 43.22 Downloading psycopg-3.3.9-py3-none-any.whl (219 kB)
+#9 43.27 Downloading psycopg_binary-3.3.9-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+#9 43.61    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 14.2 MB/s  0:00:00
+#9 43.66 Downloading pydantic-2.14.3-py3-none-any.whl (494 kB)
+#9 43.78 Downloading pydantic_core-2.50.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#9 43.95    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 13.4 MB/s  0:00:00
+#9 43.98 Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+#9 44.02 Downloading rpds_py-2026.9.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (370 kB)
+#9 44.07 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#9 44.12 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#9 44.15 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#9 44.20 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#9 44.25 Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+#9 44.79 Installing collected packages: urllib3, tzdata, typing_extensions, rpds-py, PyYAML, psycopg-binary, psycopg, protobuf, prometheus_client, nats-py, idna, h11, click, charset-normalizer, certifi, attrs, annotated-types, annotated-doc, uvicorn, typing-inspection, requests, referencing, pydantic_core, opentelemetry-proto, opentelemetry-api, httpcore, googleapis-common-protos, anyio, starlette, pydantic, opentelemetry-semantic-conventions, opentelemetry-exporter-otlp-proto-common, opentelemetry-exporter-http-transport, jsonschema-specifications, httpx, opentelemetry-sdk, jsonschema, fastapi, opentelemetry-exporter-otlp-common, opentelemetry-exporter-otlp-proto-http
+#9 55.29
+#9 55.31 Successfully installed PyYAML-6.0.3 annotated-doc-0.0.6 annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 certifi-2026.10.23 charset-normalizer-3.5.2 click-8.5.1 fastapi-0.162.5 googleapis-common-protos-1.76.0 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.20 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 nats-py-2.16.0 opentelemetry-api-1.45.2 opentelemetry-exporter-http-transport-0.66b2 opentelemetry-exporter-otlp-common-0.66b2 opentelemetry-exporter-otlp-proto-common-1.45.2 opentelemetry-exporter-otlp-proto-http-1.45.2 opentelemetry-proto-1.45.2 opentelemetry-sdk-1.45.2 opentelemetry-semantic-conventions-0.66b2 prometheus_client-0.26.0 protobuf-7.36.2 psycopg-3.3.9 psycopg-binary-3.3.9 pydantic-2.14.3 pydantic_core-2.50.4 referencing-0.37.0 requests-2.34.2 rpds-py-2026.9.1 starlette-1.10.0 typing-inspection-0.4.5 typing_extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 uvicorn-0.54.0
+#9 DONE 56.3s
+
+#11 [runtime  4/11] COPY --from=build /opt/venv /opt/venv
+#11 DONE 3.3s
+
+#12 [runtime  5/11] COPY services/audit_svc ./audit_svc
+#12 DONE 0.3s
+
+#13 [runtime  6/11] COPY services/tests/test_audit.py ./tests/test_audit.py
+#13 DONE 0.1s
+
+#14 [runtime  7/11] COPY services/tests/test_telemetry.py ./tests/test_telemetry.py
+#14 DONE 0.3s
+
+#15 [runtime  8/11] COPY services/event_bridge ./event_bridge
+#15 DONE 0.2s
+
+#16 [runtime  9/11] COPY services/search_svc ./search_svc
+#16 DONE 0.1s
+
+#17 [runtime 10/11] COPY services/tools ./tools
+#17 DONE 0.1s
+
+#18 [runtime 11/11] COPY contracts/*.yaml ./contracts/
+#18 DONE 0.2s
+
+#19 exporting to image
+#19 exporting layers
+#19 exporting layers 9.8s done
+#19 exporting manifest sha256:459783f28da21e65cebbb86d2178165a54b282f4cee4eef37c5b8d5b6a313718 0.0s done
+#19 exporting config sha256:1993262750be44d179a706f3fa039868dac8f1e8fdbcf5ce9ece094f1b7a347a 0.0s done
+#19 exporting attestation manifest sha256:b2687d04d2463530312fd186f62cc50afe9d53153e29a1790ad3c456dc6c6d90
+#19 exporting attestation manifest sha256:b2687d04d2463530312fd186f62cc50afe9d53153e29a1790ad3c456dc6c6d90 0.0s done
+#19 exporting manifest list sha256:69ecd4d0842c03813d04d058268ede5df30f014e7b016c4e4acfaec13c3d94c7 0.0s done
+#19 naming to docker.io/library/cna-audit-svc:1.1.0-f52dbd6-65e9ef98f880 0.0s done
+#19 unpacking to docker.io/library/cna-audit-svc:1.1.0-f52dbd6-65e9ef98f880
+#19 unpacking to docker.io/library/cna-audit-svc:1.1.0-f52dbd6-65e9ef98f880 5.8s done
+#19 DONE 15.8s
+Ejecutando pruebas Linux de audit-svc (sin dependencias de producción)...
+/opt/venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+{"timestamp": "2026-11-15T14:47:37.928753+00:00", "level": "info", "service": "audit-svc", "request_id": "test-audit-01", "message": "event_recorded"}
+Executing <Task finished name='Task-2' coro=<ConsumerTests.test_ack_is_after_successful_transaction() done, defined at /app/tests/test_audit.py:105> result=None created at /usr/local/lib/python3.13/asyncio/runners.py:101> took 0.274 seconds
+{"timestamp": "2026-11-15T14:47:38.148982+00:00", "level": "warning", "service": "audit-svc", "request_id": "test-audit-01", "message": "event_retry", "error_type": "RuntimeError"}
+Executing <Task finished name='Task-7' coro=<ConsumerTests.test_failed_dlq_publish_does_not_terminate_original() done, defined at /app/tests/test_audit.py:133> result=None created at /usr/local/lib/python3.13/asyncio/runners.py:101> took 0.208 seconds
+{"timestamp": "2026-11-15T14:47:38.367965+00:00", "level": "warning", "service": "audit-svc", "request_id": "test-audit-01", "message": "event_retry", "error_type": "RuntimeError"}
+Executing <Task finished name='Task-12' coro=<ConsumerTests.test_failed_transaction_is_not_acknowledged() done, defined at /app/tests/test_audit.py:114> result=None created at /usr/local/lib/python3.13/asyncio/runners.py:101> took 0.209 seconds
+Executing <Task finished name='Task-17' coro=<ConsumerTests.test_lost_ack_does_not_dlq_an_already_committed_record() done, defined at /app/tests/test_audit.py:122> result=None created at /usr/local/lib/python3.13/asyncio/runners.py:101> took 0.207 seconds
+{"timestamp": "2026-11-15T14:47:39.352071+00:00", "level": "info", "service": "audit-svc", "request_id": "c6feb7f76b484eabae3d93faba7d66bd", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:39.372748+00:00", "level": "info", "service": "audit-svc", "request_id": "evidence-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:39.434563+00:00", "level": "info", "service": "audit-svc", "request_id": "evidence-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:39.452405+00:00", "level": "info", "service": "audit-svc", "request_id": "evidence-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:39.466862+00:00", "level": "info", "service": "audit-svc", "request_id": "evidence-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:39.531027+00:00", "level": "info", "service": "audit-svc", "request_id": "evidence-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:39.550752+00:00", "level": "info", "service": "audit-svc", "request_id": "evidence-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:39.568972+00:00", "level": "info", "service": "audit-svc", "request_id": "789fdad5832d4011ad37866e85fdf985", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:39.582770+00:00", "level": "info", "service": "audit-svc", "request_id": "1c2b43deb07c476b9d665638d2b1bd8a", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:39.646824+00:00", "level": "info", "service": "audit-svc", "request_id": "63611e3483864440a56c1ff4d871f823", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:39.659117+00:00", "level": "info", "service": "audit-svc", "request_id": "89d849dfdbe4433881f16d3103393bab", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:39.673031+00:00", "level": "info", "service": "audit-svc", "request_id": "41b88cc02c4141239623a5b161a14674", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:39.747319+00:00", "level": "info", "service": "audit-svc", "request_id": "evidence-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:40.037211+00:00", "level": "error", "service": "audit-svc", "request_id": "evidence-test", "message": "request_failed", "error_type": "RuntimeError"}
+{"timestamp": "2026-11-15T14:47:40.039139+00:00", "level": "info", "service": "audit-svc", "request_id": "evidence-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:40.058877+00:00", "level": "info", "service": "audit-svc", "request_id": "evidence-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:40.154096+00:00", "level": "info", "service": "event-bridge", "request_id": "real-operation", "message": "event_published", "trace_id": "a7669ab97dd50360343fdcade733ba8d", "span_id": "eb719bdf5146cc2d"}
+{"timestamp": "2026-11-15T14:47:40.160398+00:00", "level": "info", "service": "audit-svc", "request_id": "real-operation", "message": "event_recorded", "trace_id": "a7669ab97dd50360343fdcade733ba8d", "span_id": "4f82fb7603947e65"}
+{"timestamp": "2026-11-15T14:47:40.631730+00:00", "level": "info", "service": "event-bridge", "request_id": "http-operation", "message": "http_request", "trace_id": "7f2ea2acc7df6f31fa96bbabfcef0ba8", "span_id": "8d8acc50d2a0341e"}
+Executing <Task finished name='Task-87' coro=<TelemetryTests.test_real_http_handler_persists_context_from_its_server_span() done, defined at /app/tests/test_telemetry.py:92> result=None created at /usr/local/lib/python3.13/asyncio/runners.py:101> took 0.404 seconds
+----------------------------------------------------------------------
+Ran 19 tests in 2.995s
+
+OK
+Construyendo cna-event-bridge-svc:1.1.0-f52dbd6-65e9ef98f880...
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.39kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim-bookworm
+#2 DONE 1.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 8.09kB 0.0s done
+#4 DONE 0.1s
+
+#5 [build 1/4] FROM docker.io/library/python:3.13-slim-bookworm@sha256:a5a7017efc5969e00ae2b91c8eb0631049a569652aa4ffc4501769049ae45c72
+#5 resolve docker.io/library/python:3.13-slim-bookworm@sha256:a5a7017efc5969e00ae2b91c8eb0631049a569652aa4ffc4501769049ae45c72 0.1s done
+#5 DONE 0.1s
+
+#6 [runtime  2/11] RUN groupadd --gid 10001 app && useradd --uid 10001 --gid app --no-create-home app
+#6 CACHED
+
+#7 [build 2/4] WORKDIR /build
+#7 CACHED
+
+#8 [build 4/4] RUN python -m venv /opt/venv && /opt/venv/bin/pip install -r requirements.lock
+#8 CACHED
+
+#9 [runtime  3/11] WORKDIR /app
+#9 CACHED
+
+#10 [build 3/4] COPY services/requirements.lock ./requirements.lock
+#10 CACHED
+
+#11 [runtime  4/11] COPY --from=build /opt/venv /opt/venv
+#11 CACHED
+
+#12 [runtime  5/11] COPY services/event_bridge ./event_bridge
+#12 DONE 0.1s
+
+#13 [runtime  6/11] COPY services/audit_svc ./audit_svc
+#13 DONE 0.2s
+
+#14 [runtime  7/11] COPY services/tests/test_bridge.py ./tests/test_bridge.py
+#14 DONE 0.1s
+
+#15 [runtime  8/11] COPY services/tests/test_telemetry.py ./tests/test_telemetry.py
+#15 DONE 0.1s
+
+#16 [runtime  9/11] COPY services/search_svc ./search_svc
+#16 DONE 0.1s
+
+#17 [runtime 10/11] COPY services/tools ./tools
+#17 DONE 0.1s
+
+#18 [runtime 11/11] COPY contracts/*.yaml ./contracts/
+#18 DONE 0.1s
+
+#19 exporting to image
+#19 exporting layers
+#19 exporting layers 0.8s done
+#19 exporting manifest sha256:fda8fa6283bbcceea3f3bde5461ba7f7d85ce931461cd803b03852c9807dd455 0.0s done
+#19 exporting config sha256:db04e470535efe786aff6b14e94fef6a678abd78f0d89524efbb8262d27ec5de 0.0s done
+#19 exporting attestation manifest sha256:3a567ee86d5128cf2762138f912020806e294ab4a845cd6ab60099796fc4de10 0.0s done
+#19 exporting manifest list sha256:d1c4456697613d507264070a8c1cbb62a4539adc1436396d49c8e2d4b1310b53
+#19 exporting manifest list sha256:d1c4456697613d507264070a8c1cbb62a4539adc1436396d49c8e2d4b1310b53 0.0s done
+#19 naming to docker.io/library/cna-event-bridge-svc:1.1.0-f52dbd6-65e9ef98f880 done
+#19 unpacking to docker.io/library/cna-event-bridge-svc:1.1.0-f52dbd6-65e9ef98f880
+#19 unpacking to docker.io/library/cna-event-bridge-svc:1.1.0-f52dbd6-65e9ef98f880 0.4s done
+#19 DONE 1.4s
+Ejecutando pruebas Linux de event-bridge (sin dependencias de producción)...
+/opt/venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+{"timestamp": "2026-11-15T14:47:54.095022+00:00", "level": "info", "service": "event-bridge", "request_id": "d80ba44e64a74ea89b4cf00a4b89a3d8", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:54.759044+00:00", "level": "info", "service": "event-bridge", "request_id": "bridge-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:55.693889+00:00", "level": "error", "service": "event-bridge", "request_id": "ad3a2ddf477640a49ed535aebf3dcf09", "message": "request_failed", "error_type": "RuntimeError"}
+{"timestamp": "2026-11-15T14:47:55.694715+00:00", "level": "info", "service": "event-bridge", "request_id": "ad3a2ddf477640a49ed535aebf3dcf09", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:56.263208+00:00", "level": "info", "service": "event-bridge", "request_id": "49aa3c8d9c3c40d7b2234de3c059d239", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:56.283600+00:00", "level": "info", "service": "event-bridge", "request_id": "db5be71081f04947a5d53f310270f01a", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:56.761321+00:00", "level": "info", "service": "event-bridge", "request_id": "0b4e630b7f1f42749bd47690d2854478", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:57.294056+00:00", "level": "info", "service": "event-bridge", "request_id": "1389520bd6ca4f9ba9a96795687236ed", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:57.324685+00:00", "level": "info", "service": "event-bridge", "request_id": "04e477da670343109087f711fbfce2ea", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:57.350649+00:00", "level": "info", "service": "event-bridge", "request_id": "32e7aec5b50843b3ac2ccc1cc9af4b73", "message": "http_request"}
+{"timestamp": "2026-11-15T14:47:57.381299+00:00", "level": "info", "service": "event-bridge", "request_id": "79988579c489454e9bc7f57c2c433c6d", "message": "http_request"}
+Executing <Task finished name='Task-35' coro=<PublisherTests.test_failed_publish_leaves_outbox_pending() done, defined at /app/tests/test_bridge.py:110> result=None created at /usr/local/lib/python3.13/asyncio/runners.py:101> took 0.473 seconds
+{"timestamp": "2026-11-15T14:48:00.473103+00:00", "level": "info", "service": "event-bridge", "request_id": "request", "message": "event_published"}
+Executing <Task finished name='Task-40' coro=<PublisherTests.test_sent_marker_is_after_publish_ack() done, defined at /app/tests/test_bridge.py:100> result=None created at /usr/local/lib/python3.13/asyncio/runners.py:101> took 0.334 seconds
+{"timestamp": "2026-11-15T14:48:00.962063+00:00", "level": "info", "service": "event-bridge", "request_id": "real-operation", "message": "event_published", "trace_id": "b439a1d35218448c9a3985916fb97df5", "span_id": "8472a19b5db149c2"}
+{"timestamp": "2026-11-15T14:48:01.446422+00:00", "level": "info", "service": "event-bridge", "request_id": "http-operation", "message": "http_request", "trace_id": "2620d85b5139e4f926895f57055f107e", "span_id": "73c125b23d33d51e"}
+Executing <Task finished name='Task-65' coro=<TelemetryTests.test_real_http_handler_persists_context_from_its_server_span() done, defined at /app/tests/test_telemetry.py:92> result=None created at /usr/local/lib/python3.13/asyncio/runners.py:101> took 0.408 seconds
+----------------------------------------------------------------------
+Ran 18 tests in 8.184s
+
+OK
+Construyendo cna-search-svc:1.1.0-f52dbd6-65e9ef98f880...
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.44kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim-bookworm
+#2 DONE 0.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 27.05kB 0.0s done
+#4 DONE 0.0s
+
+#5 [build 1/4] FROM docker.io/library/python:3.13-slim-bookworm@sha256:a5a7017efc5969e00ae2b91c8eb0631049a569652aa4ffc4501769049ae45c72
+#5 resolve docker.io/library/python:3.13-slim-bookworm@sha256:a5a7017efc5969e00ae2b91c8eb0631049a569652aa4ffc4501769049ae45c72 0.1s done
+#5 DONE 0.1s
+
+#6 [build 3/4] COPY services/requirements.lock ./requirements.lock
+#6 CACHED
+
+#7 [runtime  2/11] RUN groupadd --gid 10001 app && useradd --uid 10001 --gid app --no-create-home app
+#7 CACHED
+
+#8 [runtime  3/11] WORKDIR /app
+#8 CACHED
+
+#9 [build 2/4] WORKDIR /build
+#9 CACHED
+
+#10 [build 4/4] RUN python -m venv /opt/venv && /opt/venv/bin/pip install -r requirements.lock
+#10 CACHED
+
+#11 [runtime  4/11] COPY --from=build /opt/venv /opt/venv
+#11 CACHED
+
+#12 [runtime  5/11] COPY services/search_svc ./search_svc
+#12 DONE 0.1s
+
+#13 [runtime  6/11] COPY services/audit_svc ./audit_svc
+#13 DONE 0.1s
+
+#14 [runtime  7/11] COPY services/tests/test_audit.py services/tests/test_search.py services/tests/test_search_resilience.py ./tests/
+#14 DONE 0.1s
+
+#15 [runtime  8/11] COPY services/event_bridge ./event_bridge
+#15 DONE 0.1s
+
+#16 [runtime  9/11] COPY services/tests/test_telemetry.py ./tests/test_telemetry.py
+#16 DONE 0.1s
+
+#17 [runtime 10/11] COPY services/tools ./tools
+#17 DONE 0.1s
+
+#18 [runtime 11/11] COPY contracts/*.yaml ./contracts/
+#18 DONE 0.1s
+
+#19 exporting to image
+#19 exporting layers
+#19 exporting layers 1.0s done
+#19 exporting manifest sha256:34dcfa5ac190c1ea113c075279ad7e2d5d540a8c8332bb67a136630095285196 0.0s done
+#19 exporting config sha256:80103ed67b90e0560669b39e7185a75064e4ea24866cb85485daa1ffc2091b99 0.0s done
+#19 exporting attestation manifest sha256:2d4380073a305ad421dd5ed70cf27ac137a9a485dca195544150e7d1d26f4607 0.1s done
+#19 exporting manifest list sha256:689cefe3fd7c3c92d6742c472a592b30583923f73012947a41a12e41d616f4db
+#19 exporting manifest list sha256:689cefe3fd7c3c92d6742c472a592b30583923f73012947a41a12e41d616f4db 0.0s done
+#19 naming to docker.io/library/cna-search-svc:1.1.0-f52dbd6-65e9ef98f880 done
+#19 unpacking to docker.io/library/cna-search-svc:1.1.0-f52dbd6-65e9ef98f880
+#19 unpacking to docker.io/library/cna-search-svc:1.1.0-f52dbd6-65e9ef98f880 0.4s done
+#19 DONE 1.6s
+Ejecutando pruebas Linux de search-svc (sin dependencias de producción)...
+/opt/venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+Executing <Task finished name='Task-2' coro=<ConsumerTests.test_ack_is_after_successful_transaction() done, defined at /app/tests/test_audit.py:105> result=None created at /usr/local/lib/python3.13/asyncio/runners.py:101> took 0.208 seconds
+{"timestamp": "2026-11-15T14:48:13.423865+00:00", "level": "info", "service": "audit-svc", "request_id": "test-audit-01", "message": "event_recorded"}
+{"timestamp": "2026-11-15T14:48:13.644198+00:00", "level": "warning", "service": "audit-svc", "request_id": "test-audit-01", "message": "event_retry", "error_type": "RuntimeError"}
+Executing <Task finished name='Task-7' coro=<ConsumerTests.test_failed_dlq_publish_does_not_terminate_original() done, defined at /app/tests/test_audit.py:133> result=None created at /usr/local/lib/python3.13/asyncio/runners.py:101> took 0.206 seconds
+{"timestamp": "2026-11-15T14:48:13.857945+00:00", "level": "warning", "service": "audit-svc", "request_id": "test-audit-01", "message": "event_retry", "error_type": "RuntimeError"}
+Executing <Task finished name='Task-12' coro=<ConsumerTests.test_failed_transaction_is_not_acknowledged() done, defined at /app/tests/test_audit.py:114> result=None created at /usr/local/lib/python3.13/asyncio/runners.py:101> took 0.204 seconds
+Executing <Task finished name='Task-17' coro=<ConsumerTests.test_lost_ack_does_not_dlq_an_already_committed_record() done, defined at /app/tests/test_audit.py:122> result=None created at /usr/local/lib/python3.13/asyncio/runners.py:101> took 0.212 seconds
+{"timestamp": "2026-11-15T14:48:14.810219+00:00", "level": "info", "service": "audit-svc", "request_id": "46d1b306d02a4ff29ab7848435d8bbad", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:14.834930+00:00", "level": "info", "service": "audit-svc", "request_id": "evidence-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:14.850950+00:00", "level": "info", "service": "audit-svc", "request_id": "evidence-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:14.865025+00:00", "level": "info", "service": "audit-svc", "request_id": "evidence-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:14.921518+00:00", "level": "info", "service": "audit-svc", "request_id": "evidence-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:14.938938+00:00", "level": "info", "service": "audit-svc", "request_id": "evidence-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:14.952769+00:00", "level": "info", "service": "audit-svc", "request_id": "evidence-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:15.016365+00:00", "level": "info", "service": "audit-svc", "request_id": "040ce8658edd4279b7583db97ffcdec2", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:15.037948+00:00", "level": "info", "service": "audit-svc", "request_id": "9f35179525684cfa82e1e6a44aa716bf", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:15.072969+00:00", "level": "info", "service": "audit-svc", "request_id": "be82a350ce9b4cf2b8938cf3cbe0cd5c", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:15.110233+00:00", "level": "info", "service": "audit-svc", "request_id": "036bc6fd375f45d29d34ac27f4f469c5", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:15.124188+00:00", "level": "info", "service": "audit-svc", "request_id": "bf394e2d3d8b4b729db64f68cd784af2", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:15.143559+00:00", "level": "info", "service": "audit-svc", "request_id": "evidence-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:15.446073+00:00", "level": "error", "service": "audit-svc", "request_id": "evidence-test", "message": "request_failed", "error_type": "RuntimeError"}
+{"timestamp": "2026-11-15T14:48:15.446665+00:00", "level": "info", "service": "audit-svc", "request_id": "evidence-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:15.469803+00:00", "level": "info", "service": "audit-svc", "request_id": "evidence-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:15.744705+00:00", "level": "info", "service": "search-svc", "request_id": "-", "message": "initial_index_complete"}
+Executing <Task finished name='Task-67' coro=<BrokerWaitingTests.test_idle_asyncio_timeout_keeps_subscription_and_initial_index() done, defined at /app/tests/test_search.py:173> result=None created at /usr/local/lib/python3.13/asyncio/runners.py:101> took 0.227 seconds
+Executing <Task pending name='Task-72' coro=<BrokerWaitingTests.test_idle_nats_timeout_keeps_subscription_and_initial_index() running at /app/tests/test_search.py:178> wait_for=<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384, Task.task_wakeup()] created at /usr/local/lib/python3.13/asyncio/base_events.py:460> cb=[_run_until_complete_cb() at /usr/local/lib/python3.13/asyncio/base_events.py:181] created at /usr/local/lib/python3.13/asyncio/runners.py:101> took 0.254 seconds
+{"timestamp": "2026-11-15T14:48:16.015206+00:00", "level": "info", "service": "search-svc", "request_id": "-", "message": "initial_index_complete"}
+{"timestamp": "2026-11-15T14:48:16.231622+00:00", "level": "info", "service": "search-svc", "request_id": "search-event-test", "message": "event_applied"}
+Executing <Task finished name='Task-77' coro=<ConsumerTests.test_ack_after_projection_commit() done, defined at /app/tests/test_search.py:126> result=None created at /usr/local/lib/python3.13/asyncio/runners.py:101> took 0.193 seconds
+{"timestamp": "2026-11-15T14:48:16.470247+00:00", "level": "warning", "service": "search-svc", "request_id": "search-event-test", "message": "event_retry", "error_type": "RuntimeError"}
+Executing <Task finished name='Task-82' coro=<ConsumerTests.test_failed_projection_is_retried_without_ack() done, defined at /app/tests/test_search.py:143> result=None created at /usr/local/lib/python3.13/asyncio/runners.py:101> took 0.231 seconds
+Executing <Task finished name='Task-87' coro=<ConsumerTests.test_page_deleted_event_is_passed_to_transactional_store() done, defined at /app/tests/test_search.py:135> result=None created at /usr/local/lib/python3.13/asyncio/runners.py:101> took 0.196 seconds
+{"timestamp": "2026-11-15T14:48:16.728030+00:00", "level": "info", "service": "search-svc", "request_id": "search-event-test", "message": "event_applied"}
+{"timestamp": "2026-11-15T14:48:16.748032+00:00", "level": "info", "service": "search-svc", "request_id": "f4822bd4371d4c0abc9df20c05a83c9e", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:16.764070+00:00", "level": "info", "service": "search-svc", "request_id": "search-request-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:16.825658+00:00", "level": "info", "service": "search-svc", "request_id": "search-request-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:16.841021+00:00", "level": "info", "service": "search-svc", "request_id": "search-request-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:16.857081+00:00", "level": "info", "service": "search-svc", "request_id": "search-request-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:16.910076+00:00", "level": "info", "service": "search-svc", "request_id": "search-request-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:16.926469+00:00", "level": "info", "service": "search-svc", "request_id": "search-request-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:16.944848+00:00", "level": "info", "service": "search-svc", "request_id": "search-request-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:16.964768+00:00", "level": "info", "service": "search-svc", "request_id": "search-request-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:17.041951+00:00", "level": "info", "service": "search-svc", "request_id": "9ffb25e1023c43fc85e5cbc4e6c27e8b", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:17.055926+00:00", "level": "info", "service": "search-svc", "request_id": "f9337f14dbef412680ca8aeadc4706d0", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:17.074154+00:00", "level": "info", "service": "search-svc", "request_id": "00f131a3f66a4882914b1fa7ec82a22d", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:17.128423+00:00", "level": "info", "service": "search-svc", "request_id": "search-request-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:17.349126+00:00", "level": "info", "service": "search-svc", "request_id": "search-request-test", "message": "http_request"}
+{"timestamp": "2026-11-15T14:48:17.423950+00:00", "level": "warning", "service": "search-svc", "request_id": "excess", "message": "bookstack_concurrency_rejected", "in_flight": 2, "limit": 2}
+{"timestamp": "2026-11-15T14:48:17.436023+00:00", "level": "warning", "service": "search-svc", "request_id": "new-failure", "message": "bookstack_circuit_open", "backoff_seconds": 10}
+{"timestamp": "2026-11-15T14:48:17.439370+00:00", "level": "warning", "service": "search-svc", "request_id": "fail", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 1, "elapsed_seconds": 0}
+{"timestamp": "2026-11-15T14:48:17.439940+00:00", "level": "info", "service": "search-svc", "request_id": "fail", "message": "bookstack_retry_backoff", "attempt": 1, "backoff_seconds": 0.5}
+{"timestamp": "2026-11-15T14:48:17.441291+00:00", "level": "warning", "service": "search-svc", "request_id": "fail", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 2, "elapsed_seconds": 0}
+{"timestamp": "2026-11-15T14:48:17.441693+00:00", "level": "info", "service": "search-svc", "request_id": "fail", "message": "bookstack_retry_backoff", "attempt": 2, "backoff_seconds": 1.0}
+{"timestamp": "2026-11-15T14:48:17.442629+00:00", "level": "warning", "service": "search-svc", "request_id": "fail", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 3, "elapsed_seconds": 0}
+{"timestamp": "2026-11-15T14:48:17.443082+00:00", "level": "warning", "service": "search-svc", "request_id": "fail", "message": "bookstack_circuit_open", "backoff_seconds": 10}
+{"timestamp": "2026-11-15T14:48:17.443648+00:00", "level": "warning", "service": "search-svc", "request_id": "rejected", "message": "bookstack_circuit_rejected"}
+{"timestamp": "2026-11-15T14:48:17.447862+00:00", "level": "warning", "service": "search-svc", "request_id": "fail", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 1, "elapsed_seconds": 0}
+{"timestamp": "2026-11-15T14:48:17.448783+00:00", "level": "info", "service": "search-svc", "request_id": "fail", "message": "bookstack_retry_backoff", "attempt": 1, "backoff_seconds": 0.5}
+{"timestamp": "2026-11-15T14:48:17.450098+00:00", "level": "warning", "service": "search-svc", "request_id": "fail", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 2, "elapsed_seconds": 0}
+{"timestamp": "2026-11-15T14:48:17.450455+00:00", "level": "info", "service": "search-svc", "request_id": "fail", "message": "bookstack_retry_backoff", "attempt": 2, "backoff_seconds": 1.0}
+{"timestamp": "2026-11-15T14:48:17.451446+00:00", "level": "warning", "service": "search-svc", "request_id": "fail", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 3, "elapsed_seconds": 0}
+{"timestamp": "2026-11-15T14:48:17.451570+00:00", "level": "warning", "service": "search-svc", "request_id": "fail", "message": "bookstack_circuit_open", "backoff_seconds": 10}
+{"timestamp": "2026-11-15T14:48:17.453085+00:00", "level": "info", "service": "search-svc", "request_id": "probe", "message": "bookstack_circuit_half_open"}
+{"timestamp": "2026-11-15T14:48:17.453253+00:00", "level": "warning", "service": "search-svc", "request_id": "probe", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 1, "elapsed_seconds": 0}
+{"timestamp": "2026-11-15T14:48:17.453345+00:00", "level": "warning", "service": "search-svc", "request_id": "probe", "message": "bookstack_circuit_open", "backoff_seconds": 10}
+{"timestamp": "2026-11-15T14:48:17.456551+00:00", "level": "warning", "service": "search-svc", "request_id": "fail", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 1, "elapsed_seconds": 0}
+{"timestamp": "2026-11-15T14:48:17.457395+00:00", "level": "info", "service": "search-svc", "request_id": "fail", "message": "bookstack_retry_backoff", "attempt": 1, "backoff_seconds": 0.5}
+{"timestamp": "2026-11-15T14:48:17.458209+00:00", "level": "warning", "service": "search-svc", "request_id": "fail", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 2, "elapsed_seconds": 0}
+{"timestamp": "2026-11-15T14:48:17.458838+00:00", "level": "info", "service": "search-svc", "request_id": "fail", "message": "bookstack_retry_backoff", "attempt": 2, "backoff_seconds": 1.0}
+{"timestamp": "2026-11-15T14:48:17.459891+00:00", "level": "warning", "service": "search-svc", "request_id": "fail", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 3, "elapsed_seconds": 0}
+{"timestamp": "2026-11-15T14:48:17.460610+00:00", "level": "warning", "service": "search-svc", "request_id": "fail", "message": "bookstack_circuit_open", "backoff_seconds": 10}
+{"timestamp": "2026-11-15T14:48:17.462049+00:00", "level": "info", "service": "search-svc", "request_id": "probe", "message": "bookstack_circuit_half_open"}
+{"timestamp": "2026-11-15T14:48:17.463404+00:00", "level": "info", "service": "search-svc", "request_id": "probe", "message": "bookstack_circuit_closed"}
+{"timestamp": "2026-11-15T14:48:17.466664+00:00", "level": "warning", "service": "search-svc", "request_id": "fail", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 1, "elapsed_seconds": 0}
+{"timestamp": "2026-11-15T14:48:17.467084+00:00", "level": "info", "service": "search-svc", "request_id": "fail", "message": "bookstack_retry_backoff", "attempt": 1, "backoff_seconds": 0.5}
+{"timestamp": "2026-11-15T14:48:17.467984+00:00", "level": "warning", "service": "search-svc", "request_id": "fail", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 2, "elapsed_seconds": 0}
+{"timestamp": "2026-11-15T14:48:17.468088+00:00", "level": "info", "service": "search-svc", "request_id": "fail", "message": "bookstack_retry_backoff", "attempt": 2, "backoff_seconds": 1.0}
+{"timestamp": "2026-11-15T14:48:17.469087+00:00", "level": "warning", "service": "search-svc", "request_id": "fail", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 3, "elapsed_seconds": 0}
+{"timestamp": "2026-11-15T14:48:17.469631+00:00", "level": "warning", "service": "search-svc", "request_id": "fail", "message": "bookstack_circuit_open", "backoff_seconds": 10}
+{"timestamp": "2026-11-15T14:48:17.470886+00:00", "level": "info", "service": "search-svc", "request_id": "probe", "message": "bookstack_circuit_half_open"}
+{"timestamp": "2026-11-15T14:48:17.471808+00:00", "level": "warning", "service": "search-svc", "request_id": "probe", "message": "bookstack_circuit_open", "backoff_seconds": 10}
+{"timestamp": "2026-11-15T14:48:17.489978+00:00", "level": "warning", "service": "search-svc", "request_id": "retry-test", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 1, "elapsed_seconds": 0}
+{"timestamp": "2026-11-15T14:48:17.508961+00:00", "level": "info", "service": "search-svc", "request_id": "retry-test", "message": "bookstack_retry_backoff", "attempt": 1, "backoff_seconds": 0.5}
+{"timestamp": "2026-11-15T14:48:17.509361+00:00", "level": "warning", "service": "search-svc", "request_id": "retry-test", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 2, "elapsed_seconds": 0}
+{"timestamp": "2026-11-15T14:48:17.510055+00:00", "level": "info", "service": "search-svc", "request_id": "retry-test", "message": "bookstack_retry_backoff", "attempt": 2, "backoff_seconds": 1.0}
+{"timestamp": "2026-11-15T14:48:17.516712+00:00", "level": "warning", "service": "search-svc", "request_id": "http-retry", "message": "bookstack_attempt_failed", "error_type": "HTTP503", "attempt": 1, "elapsed_seconds": 0}
+{"timestamp": "2026-11-15T14:48:17.517820+00:00", "level": "info", "service": "search-svc", "request_id": "http-retry", "message": "bookstack_retry_backoff", "attempt": 1, "backoff_seconds": 0.5}
+{"timestamp": "2026-11-15T14:48:17.574033+00:00", "level": "info", "service": "event-bridge", "request_id": "real-operation", "message": "event_published", "trace_id": "85efde5878e03d46c3d120860278e870", "span_id": "a85f8abfa2270db2"}
+{"timestamp": "2026-11-15T14:48:17.613323+00:00", "level": "info", "service": "search-svc", "request_id": "real-operation", "message": "event_applied", "trace_id": "85efde5878e03d46c3d120860278e870", "span_id": "566e9c702202815d"}
+{"timestamp": "2026-11-15T14:48:17.619045+00:00", "level": "info", "service": "audit-svc", "request_id": "real-operation", "message": "event_recorded", "trace_id": "85efde5878e03d46c3d120860278e870", "span_id": "df2f872f477fd4d5"}
+{"timestamp": "2026-11-15T14:48:18.046427+00:00", "level": "info", "service": "event-bridge", "request_id": "http-operation", "message": "http_request", "trace_id": "0de854c6f38d7ef9aa974f82ff8806a4", "span_id": "e32dcad0fd67f488"}
+Executing <Task finished name='Task-154' coro=<TelemetryTests.test_real_http_handler_persists_context_from_its_server_span() done, defined at /app/tests/test_telemetry.py:92> result=None created at /usr/local/lib/python3.13/asyncio/runners.py:101> took 0.411 seconds
+----------------------------------------------------------------------
+Ran 51 tests in 4.847s
+
+OK
+
+Imágenes con SDK OpenTelemetry listas; no se actualizó ningún servicio:
+cna-audit-svc:1.1.0-f52dbd6-65e9ef98f880
+cna-event-bridge-svc:1.1.0-f52dbd6-65e9ef98f880
+cna-search-svc:1.1.0-f52dbd6-65e9ef98f880
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  9,8G  8,2G  1,1G  89% /
+Pendiente actualización controlada desde VM-1 y edición real F7-E11.
+arqweb@cna-node1:~$

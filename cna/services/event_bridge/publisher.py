@@ -3,6 +3,7 @@ import json
 import logging
 import nats
 from audit_svc.broker import ensure_streams
+from audit_svc import telemetry
 
 LOG = logging.getLogger('event-bridge')
 
@@ -11,11 +12,15 @@ async def publish_pending(js, store):
     rows = await asyncio.to_thread(store.claim)
     for row in rows:
         event = row['event']
-        await js.publish(event['type'], json.dumps(event, ensure_ascii=False).encode(),
-                         headers={'Nats-Msg-Id': str(row['event_id'])}, timeout=5)
-        # js.publish retorna despues de recibir PubAck, no al enviar al socket.
-        await asyncio.to_thread(store.sent, row['event_id'])
-        LOG.info('event_published', extra={'request_id': event['request_id'], 'event_id': str(row['event_id'])})
+        with telemetry.operation('event-bridge', 'nats.publish',
+                attributes={'messaging.system': 'nats', 'messaging.destination.name': event['type'],
+                            'messaging.message.id': str(row['event_id']), 'request_id': event['request_id']},
+                remote={'traceparent': row.get('traceparent')}, kind=telemetry.SpanKind.PRODUCER):
+            await js.publish(event['type'], json.dumps(event, ensure_ascii=False).encode(),
+                             headers={'Nats-Msg-Id': str(row['event_id']), **telemetry.carrier()}, timeout=5)
+            # js.publish retorna despues de recibir PubAck, no al enviar al socket.
+            await asyncio.to_thread(store.sent, row['event_id'])
+            LOG.info('event_published', extra={'request_id': event['request_id'], 'event_id': str(row['event_id'])})
     return len(rows)
 
 

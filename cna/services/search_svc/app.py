@@ -10,6 +10,7 @@ from uuid import uuid4
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
+from audit_svc import telemetry
 from prometheus_client import CollectorRegistry, Counter, Gauge, Histogram, generate_latest, CONTENT_TYPE_LATEST
 from starlette.exceptions import HTTPException
 from .config import Settings
@@ -23,7 +24,7 @@ class JsonFormatter(logging.Formatter):
     def format(self, record):
         return json.dumps(dict(timestamp=datetime.now(timezone.utc).isoformat(), level=record.levelname.lower(),
                                service='search-svc', request_id=getattr(record, 'request_id', '-'),
-                               message=record.getMessage(),
+                               message=record.getMessage(), **telemetry.log_fields(),
                                **{key: getattr(record, key) for key in ('error_type', 'attempt',
                                   'backoff_seconds', 'elapsed_seconds', 'in_flight', 'limit')
                                   if hasattr(record, key)}))

@@ -7,11 +7,18 @@ import nats
 from nats.js.api import ConsumerConfig, AckPolicy
 from audit_svc.broker import ensure_streams
 from audit_svc.events import Events
+from audit_svc import telemetry
 
 LOG = logging.getLogger('search-svc')
 
 
 async def handle(message, store, events, js, attempts):
+    with telemetry.operation('search-svc', 'nats.consume', attributes=telemetry.event_attributes(message),
+                             remote=telemetry.headers(message), kind=telemetry.SpanKind.CONSUMER):
+        await _handle(message, store, events, js, attempts)
+
+
+async def _handle(message, store, events, js, attempts):
     request_id = '-'
     try:
         event = json.loads(message.data)
@@ -19,7 +26,9 @@ async def handle(message, store, events, js, attempts):
         request_id = event['request_id']
         if event['type'] != message.subject or not event['type'].startswith('bookstack.page.'):
             raise ValueError('Subject inesperado')
-        await asyncio.to_thread(store.record, event)
+        with telemetry.operation('search-svc', 'search.index.transaction',
+                attributes={'db.system': 'postgresql', 'db.namespace': 'search_db', 'request_id': request_id}):
+            await asyncio.to_thread(store.record, event)
     except asyncio.CancelledError:
         raise
     except Exception as exc:
@@ -32,7 +41,8 @@ async def handle(message, store, events, js, attempts):
         else:
             await message.nak(delay=min(30, 2 ** count) + random.random())
         return
-    await message.ack_sync(timeout=3)
+    with telemetry.operation('search-svc', 'nats.ack'):
+        await message.ack_sync(timeout=3)
     LOG.info('event_applied', extra={'request_id': request_id})
 
 

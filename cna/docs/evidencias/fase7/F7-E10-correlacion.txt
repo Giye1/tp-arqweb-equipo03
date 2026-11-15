@@ -1,0 +1,17 @@
+2026-11-15T14:10:40.956262+00:00
+F7-E10: observador de logs agregados; no publica eventos ni modifica páginas.
+AHORA: editar la página 3 en BookStack, agregar una línea "Prueba de logs C3" y guardar.
+Conservar el texto beta. Espera de hasta 180 s; puede haber varios segundos de sondeo/ingesta.
+request_id: 11f451975baf022b0fc666c2c78dd66e ; componentes observados: gateway
+request_id: 11f451975baf022b0fc666c2c78dd66e ; componentes observados: event-bridge, gateway
+request_id: 11f451975baf022b0fc666c2c78dd66e ; componentes observados: audit-svc, event-bridge, gateway, search-svc
+
+Consulta LogQL para Grafana Explore:
+{project="cna"} | json | request_id="11f451975baf022b0fc666c2c78dd66e"
+{"timestamp": "2026-11-15T14:12:23+00:00", "service": "gateway", "level": "info", "request_id": "11f451975baf022b0fc666c2c78dd66e", "message": "http_request", "status": 202, "latency": 2.764, "method": "POST", "path": "/internal/webhooks/bookstack"}
+{"timestamp": "2026-11-15T14:12:26.399514+00:00", "service": "event-bridge", "level": "info", "request_id": "11f451975baf022b0fc666c2c78dd66e", "message": "event_published"}
+{"timestamp": "2026-11-15T14:12:28.621955+00:00", "service": "search-svc", "level": "info", "request_id": "11f451975baf022b0fc666c2c78dd66e", "message": "event_applied"}
+{"timestamp": "2026-11-15T14:12:27.375794+00:00", "service": "audit-svc", "level": "info", "request_id": "11f451975baf022b0fc666c2c78dd66e", "message": "event_recorded"}
+2026-11-15T14:12:44.557202+00:00
+PASS F7-E10: mismo request_id en gateway, event-bridge, S1 y S2; publicación y procesamiento registrados.
+Guardar TXT y captura de la consulta en Grafana/Loki. Esto no acredita todavía la traza F7-E11 ni la alerta F7-E12.

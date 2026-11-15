@@ -6,9 +6,9 @@ import copy
 import json
 
 IMAGES = {
-    'audit': 'cna-audit-svc:1.0.0-87c76ad-db4af96523a3',
-    'bridge': 'cna-event-bridge-svc:1.0.0-87c76ad-7135bd137bad',
-    'search': 'cna-search-svc:1.0.1-1544840-379b3b71c79e',
+    'audit': 'cna-audit-svc:1.1.0-f52dbd6-65e9ef98f880',
+    'bridge': 'cna-event-bridge-svc:1.1.0-f52dbd6-65e9ef98f880',
+    'search': 'cna-search-svc:1.1.0-f52dbd6-65e9ef98f880',
     'export': 'cna-export-svc:1.0.0-a151dc4-e9c7ee889430',
     'export_worker': 'cna-export-svc:1.0.0-a151dc4-e9c7ee889430',
     'media': 'cna-media-svc:1.0.0-a151dc4-fc03bcebeae1',
@@ -88,7 +88,8 @@ def manifest():
         env = dict(nats_env, PGHOST='postgres', PGDATABASE=database, PGUSER=role,
                    PGPASSWORD_FILE='/run/secrets/'+password,
                    SERVICE_API_KEY_FILE='/run/secrets/'+('webhook_token' if name=='bridge' else api_key),
-                   MAX_EVENT_ATTEMPTS='5')
+                   MAX_EVENT_ATTEMPTS='5',
+                   OTEL_EXPORTER_OTLP_TRACES_ENDPOINT='http://192.168.145.129:9088/v1/traces')
         mounted = ['nats_token', password, api_key]
         configs = []
         extra = {}

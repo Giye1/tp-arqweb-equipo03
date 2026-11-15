@@ -16,13 +16,14 @@ from .config import Settings
 from .events import Events, date_filter
 from .store import Store
 from .broker import Broker
+from . import telemetry
 
 
 class JsonFormatter(logging.Formatter):
     def format(self, record):
         return json.dumps(dict(timestamp=datetime.now(timezone.utc).isoformat(), level=record.levelname.lower(),
                                service='audit-svc', request_id=getattr(record, 'request_id', '-'),
-                               message=record.getMessage(),
+                               message=record.getMessage(), **telemetry.log_fields(),
                                **({'error_type': record.error_type} if hasattr(record, 'error_type') else {})))
 
 

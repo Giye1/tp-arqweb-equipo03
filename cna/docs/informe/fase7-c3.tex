@@ -1,0 +1,208 @@
+% !TeX root = main.tex
+\clearpage
+\subsection{C3: Observabilidad: métricas, logs y trazas (avance)}
+\label{sec:fase7-c3}
+\begingroup\sloppy
+\subsubsection{Alcance y estado comprobado}
+Se agregaron Prometheus, Grafana, Loki y Jaeger como contenedores auxiliares
+en VM-1, conservando las aplicaciones CNA en VM-2 y el código del monolito
+intacto. \textbf{F7-E9/P57 y F7-E10/P58 están verificadas.} Jaeger y la
+instrumentación OpenTelemetry de S1/S2/puente están desplegados y listos;
+\textbf{F7-E11/P59 sigue pendiente} de una edición real observada y exportada.
+F7-E12/P60 requiere todavía configurar y disparar una alerta durante C1.
+Por ello no se declara completo C3 ni la Fase 7.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{llr}
+\toprule Componente VM-1 & Versión & Límite RAM (MiB)\\\midrule
+Prometheus & 3.16.0 & 256\\
+Grafana OSS & 13.3.1 & 512\\
+Loki & 3.7.0 & 256\\
+Jaeger & 2.23.0 & 384\\\midrule
+Total contenedores auxiliares & & 1408\\\bottomrule
+\end{tabular}
+\caption{Observabilidad instalada en VM-1. El agente host de logs tiene un límite separado de 96 MiB.}
+\end{table}
+VM-2 incorpora un recolector auxiliar de 96 MiB y un agente host de logs
+con máximo 96 MiB. El presupuesto de los diez contenedores CNA sigue en
+1920 MiB; junto al recolector suma 2016 MiB, por debajo de los aproximadamente
+2599 MiB visibles. Son límites declarados, no una medición de consumo bajo carga.
+La construcción de las tres imágenes instrumentadas terminó con 1,1 GiB
+libres en la raíz de VM-2 (89\% ocupado); no se borraron imágenes ni datos.
+
+Las UI y APIs locales se publican en loopback: Grafana 3000, Prometheus
+9090, Loki 3100, Jaeger 16686 y receptor OTLP HTTP 4318. Se accede a las UI
+por túnel SSH desde Windows. La entrada host-only de Nginx 9088 admite
+solo ingesta Loki/OTLP desde VM-1 y VM-2, por ACL y UFW; no expone consulta
+ni borrado. El recolector 8086 en VM-2 solo admite origen VM-1 mediante
+UFW y DOCKER-USER. Los puertos EXPOSE listados por una imagen no equivalen
+a publicaciones en el anfitrión.
+
+\subsubsection{F7-E9/P57: tablero RED y profundidad de colas}
+Prometheus recolecta cinco interfaces HTTP (S1, S2, S3 API, S4 y puente),
+las métricas del worker y las del recolector de colas: siete destinos
+confirmados \texttt{up}, sin error de recolección. Grafana muestra tasa,
+errores HTTP 5xx y duración p50/p95/p99 por servicio. Las consultas RED
+usan los contadores e histogramas Prometheus existentes; la fuente del
+worker descubre sus tareas por DNS de Swarm y conserva una etiqueta por
+réplica al reenviar sus métricas.
+
+El recolector consulta metadatos de NATS y Redis sin consumir mensajes,
+enviar ACK ni ejecutar escrituras de negocio. En NATS, la profundidad
+por durable se calcula como \texttt{num\_pending + num\_ack\_pending}; se
+muestra aparte lo entregado sin ACK. En Redis, se representa
+\texttt{lag + pending} por grupo, tanto para trabajos de exportación
+como para el outbox. Un lag desconocido o una dependencia inaccesible
+produce error de recolección, no un cero inventado.
+
+En la comprobación recibida, los tres consumidores NATS y los dos grupos
+Redis estaban sin pendientes. El archivo retenido contenía 48 mensajes
+en BOOKSTACK\_PAGES y 206 en PLATFORM\_EVENTS; esto no representa backlog.
+CNA\_DLQ retenía el mensaje histórico de F6-E13. Su presencia \textbf{no}
+se presenta como una alerta nueva de C3.
+
+\paragraph{Límites de interpretación.}
+Los contadores/histogramas HTTP incluyen sondas y scrapes en su instrumentación
+actual. La RED HTTP del worker no mide la duración del PDF en segundo plano.
+Los percentiles son estimaciones de histogramas, no duraciones exactas
+individuales. Las capturas muestran el tablero en preparación de C3,
+con datos reales y estas limitaciones visibles, sin afirmar que la alerta
+ni las trazas estén verificadas.
+
+\subsubsection{F7-E10/P58: una edición real en cuatro componentes}
+La integración anterior enviaba Webhooks directamente a VM-2 y omitía
+el gateway. Se incorporó una entrada Nginx \emph{solo local},
+\texttt{127.0.0.1:9085}, que asigna \texttt{X-Request-ID} y reenvía al
+puente privado. Sofía cambió el origen del Webhook existente, conservando
+token, ruta y los tres eventos de páginas. No se duplicó el Webhook ni
+se desactivaron controles de BookStack.
+
+Los agentes locales agregan a Loki los JSON del access log del gateway y
+stdout del puente, S1 y S2. Seleccionan campos permitidos, excluyendo
+payloads, contraseñas, cookies y query strings. Las posiciones avanzan
+tras confirmación HTTP 204 de Loki; la recolección es acotada y puede
+perder el último tramo si se elimina un contenedor o rota un archivo
+antes del sondeo. No se promete entrega durable de toda la telemetría.
+Los eventos de negocio mantienen su propia durabilidad independiente.
+
+Con el observador activo, Sofía editó manualmente la página 3,
+\emph{Prueba de búsqueda CNA}, agregó ``Prueba de logs C3'' y conservó
+la palabra beta. BookStack muestra revisión 6 por la cuenta Admin.
+El observador no publicó mensajes ni modificó contenido: consultó Loki
+y exigió registros de publicación y procesamiento, no solo sondas HTTP.
+
+\begin{quote}\small
+\textbf{Request ID común:}\\
+\texttt{11f451975baf022b0fc666c2c78dd66e}
+\end{quote}
+\begin{table}[H]\centering\small
+\begin{tabular}{lll}
+\toprule Componente & Registro & Fecha/hora UTC 15/11/2026\\\midrule
+Gateway & POST 202, http\_request & 14:12:23\\
+Puente & event\_published & 14:12:26,399514\\
+S2 & event\_recorded & 14:12:27,375794\\
+S1 & event\_applied & 14:12:28,621955\\\bottomrule
+\end{tabular}
+\caption{F7-E10: cuatro componentes de la misma operación. Las marcas de log no sustituyen spans ni una medición de latencia de edición.}
+\end{table}
+Grafana Explore/Loki mostró cinco registros: los cuatro de la tabla y
+el HTTP de recepción del puente. Consulta reproducida:
+\begin{quote}\footnotesize\ttfamily
+\{project="cna"\} | json |\\
+request\_id="11f451975baf022b0fc666c2c78dd66e"
+\end{quote}
+El observador imprimió PASS el 15/11/2026 a las 14:12:44,557202 UTC.
+Las dos capturas de Explore y el TXT completo se conservan en las evidencias,
+junto con la captura complementaria de la edición en BookStack.
+
+\subsubsection{F7-E11/P59: instrumentación desplegada, ensayo aún pendiente}
+Se instaló Jaeger con almacenamiento transitorio acotado a 1000 trazas;
+reiniciarlo elimina ese histórico. La primera comprobación usaba
+\texttt{/api/services} y obtuvo 404; se corrigió a la API v3 y se desactivó
+solo la autoexportación del proceso Jaeger hacia gRPC 4317. La recepción
+OTLP HTTP de las aplicaciones permanece habilitada. La ejecución corregida
+confirmó API disponible, Nginx válido y BookStack login 200.
+
+Las tres imágenes instrumentadas usan SDK/exportador OTLP HTTP 1.45.2,
+con etiquetas comunes \path{1.1.0-f52dbd6-65e9ef98f880}. Pasaron
+64 pruebas locales y 19/18/51 ejecuciones de pruebas Linux en auditoría,
+puente y búsqueda, respectivamente (incluyen casos compartidos repetidos).
+La actualización secuencial desde VM-1 confirmó los tres readiness en 200,
+con límites, secretos y montajes conservados. No hubo edición de páginas
+durante esa preparación; el PASS recibido acredita el despliegue,
+\textbf{no la traza final F7-E11}.
+
+La instrumentación preparada mide recepción del Webhook, transacción
+inbox/outbox, publicación NATS con PubAck, consumo, transacción de indexación,
+lecturas REST al monolito, auditoría y ACK. El contexto W3C se guarda en
+una columna nullable del outbox y se transporta en cabeceras NATS,
+sin alterar el sobre A3. Se probó su continuidad al publicar fuera del
+contexto HTTP y al ejecutar trabajo en hilos. Los logs añaden trace\_id/span\_id
+cuando existe un contexto válido; no se registran mensajes de excepción
+con secretos ni contenido de páginas en los atributos.
+
+El alcance empieza al recibir el Webhook de la edición. No se inventan
+spans internos de PHP, Nginx o del servidor NATS: las llamadas REST y la
+espera PubAck se miden desde los clientes instrumentados. Falta realizar
+una nueva edición, observarla en Jaeger con padres y duraciones reales,
+y exportar JSON/captura antes de reiniciar el almacenamiento transitorio.
+
+\subsubsection{Pendientes y reproducción}
+F7-E12 requiere una regla versionada que se dispare durante un ensayo C1;
+no basta el mensaje DLQ histórico. C4 y C5 siguen pendientes.
+Las configuraciones canónicas están en \path{cna/observability/}; los
+scripts y pruebas C3 en \path{cna/deploy/fase7/c3-observabilidad/}.
+El README general CNA distingue la preparación inicial del laboratorio,
+el despliegue de los diez servicios en un comando y la instalación
+auxiliar de observabilidad. La etiqueta Git \texttt{v2.0.0} queda pendiente
+para el commit de entrega final.
+
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase7/F7-E9-grafana-red.png}
+\caption{F7-E9: disponibilidad y RED HTTP por servicio, con el alcance de la preparación visible.}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase7/F7-E9-grafana-percentiles-colas.png}
+\caption{F7-E9: percentiles p95/p99 y profundidad de consumidores NATS y grupos Redis.}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase7/F7-E9-grafana-colas.png}
+\caption{F7-E9: colas, DLQ histórica, archivo retenido y estado del recolector.}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase7/F7-E10-loki-consulta.png}
+\caption{F7-E10: consulta por request\_id en Grafana Explore/Loki, con el ID completo y registros JSON.}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase7/F7-E10-loki-operacion.png}
+\caption{F7-E10: cinco registros de la misma operación; la vista tabular complementa la consulta y el TXT completo.}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase7/F7-E10-bookstack-edicion.png}
+\caption{F7-E10: edición manual de la página de prueba, revisión 6, conservando beta.}
+\end{figure}
+\end{landscape}
+
+\endgroup

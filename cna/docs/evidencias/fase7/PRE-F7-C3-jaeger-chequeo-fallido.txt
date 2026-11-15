@@ -1,0 +1,4 @@
+Extracto de resultado aportado por Sofía.
+Jaeger 2.23.0 inició, pero el instalador consultó /api/services y recibió HTTP 404. No se declaró PASS ni se agregó todavía la ruta OTLP de Nginx.
+Logs del 15/11/2026 14:27 UTC: telemetría interna intentó exportar por gRPC a 127.0.0.1:4317 y [::1]:4317 (connection refused). El receptor preparado utiliza HTTP:4318.
+Corrección preparada: API de consulta /api/v3/services y autoexportación del propio Jaeger desactivada. No altera instrumentación futura de los servicios. Pendiente verificar ejecución real de la corrección.

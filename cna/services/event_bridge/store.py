@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS bridge_outbox (
  sent_at timestamptz, lease_until timestamptz
 );
 CREATE INDEX IF NOT EXISTS bridge_pending ON bridge_outbox(created_at) WHERE sent_at IS NULL;
+ALTER TABLE bridge_outbox ADD COLUMN IF NOT EXISTS traceparent text;
 '''
 
 
@@ -33,14 +34,14 @@ class Store:
             if not conn.execute("SELECT to_regclass('public.bridge_outbox') AS relation").fetchone()['relation']:
                 raise RuntimeError('Inbox/outbox no inicializados')
 
-    def accept(self, fingerprint, event, raw):
+    def accept(self, fingerprint, event, raw, traceparent=None):
         with self.connect() as conn:
             inserted = conn.execute('''INSERT INTO bridge_inbox(fingerprint,event_id,raw_payload,event)
               VALUES (%s,%s,%s,%s) ON CONFLICT(fingerprint) DO NOTHING RETURNING event_id''',
               (fingerprint, event['event_id'], Jsonb(raw), Jsonb(event))).fetchone()
             if inserted:
-                conn.execute('INSERT INTO bridge_outbox(event_id,event) VALUES (%s,%s)',
-                             (event['event_id'], Jsonb(event)))
+                conn.execute('INSERT INTO bridge_outbox(event_id,event,traceparent) VALUES (%s,%s,%s)',
+                             (event['event_id'], Jsonb(event), traceparent))
                 receipt = {'event_id': event['event_id'], 'state': 'accepted'}
             else:
                 existing = conn.execute('SELECT event_id FROM bridge_inbox WHERE fingerprint=%s', (fingerprint,)).fetchone()
@@ -54,7 +55,7 @@ class Store:
               WHERE event_id IN (SELECT event_id FROM bridge_outbox
                 WHERE sent_at IS NULL AND (lease_until IS NULL OR lease_until<now())
                 ORDER BY created_at FOR UPDATE SKIP LOCKED LIMIT 10)
-              RETURNING event_id,event''').fetchall()
+              RETURNING event_id,event,traceparent''').fetchall()
 
     def sent(self, event_id):
         with self.connect() as conn:

@@ -78,3 +78,7 @@ F7-E6: cuatro escenarios de 1000 solicitudes, c10/c50. F7-E7: 50/50 done con 1 y
 Análisis: `python cna/deploy/fase7/analizar-c2.py`, desde la raíz. Produce `cna/docs/evidencias/fase7/F7-C2-analisis/resumen.json` y CSV por nodo/contenedor; SHA-256 de fuentes incluido. CPU host ponderada por intervalo previo completo dentro de la carga; memoria puntual MemTotal-MemAvailable; Docker stats por intervalo completo dentro de la carga, réplicas sumadas por servicio. CPU Docker usa un núcleo como 100%; CPU host usa el total de CPU como 100%. No comparar directamente ambas escalas.
 
 No se afirma que S1 sea más rápido: 67/32 HTTP 200 frente a 933/968 rechazos; percentiles incluyen rechazos. Fase 4 midió /login, por lo que es referencia histórica no equivalente. C3-C5 pendientes.
+
+## C3 consolidado hasta SDK desplegado
+
+F7-E9: tres capturas Grafana y siete targets up. F7-E10: TXT completo, extracto, dos capturas Explore y captura complementaria de edición; mismo request_id 11f451975baf022b0fc666c2c78dd66e. PRE-F7-C3-trazas-construccion.txt contiene las pruebas aisladas de imágenes y PRE-F7-C3-trazas-despliegue.txt el PASS de actualización con readyz/login 200. Estas salidas PRE no son la edición trazada F7-E11 ni una alerta F7-E12. Informe actual: cna/INFORME.pdf; fuente cna/docs/informe.

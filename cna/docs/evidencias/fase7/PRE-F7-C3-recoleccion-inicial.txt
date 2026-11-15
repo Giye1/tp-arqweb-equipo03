@@ -1,0 +1,4 @@
+Salida aportada por Sofía durante preparación de C3; sin marca UTC propia de captura.
+VM-1: search-svc, audit-svc, export-svc, media-svc y event-bridge: estado=up, error vacío.
+Grafana: acceso confirmado tras recrear con 512 MiB; RestartCount=0 en comprobación aportada. Antes había 10 reinicios con 256 MiB; causa histórica no demostrada por OOM=false.
+Captura PRE-F7-C3-red-inicial.png: métricas iniciales, no evidencia final F7-E9; colas/worker aún pendientes de despliegue.

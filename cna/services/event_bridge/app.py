@@ -4,12 +4,13 @@ import json
 import logging
 import re
 import time
-from contextlib import asynccontextmanager, suppress
+from contextlib import asynccontextmanager, suppress, nullcontext
 from datetime import datetime, timezone
 from uuid import uuid4
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
+from audit_svc import telemetry
 from prometheus_client import CollectorRegistry, Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
 from starlette.exceptions import HTTPException
 from .config import Settings
@@ -22,7 +23,7 @@ class JsonFormatter(logging.Formatter):
     def format(self, record):
         return json.dumps(dict(timestamp=datetime.now(timezone.utc).isoformat(), level=record.levelname.lower(),
                                service='event-bridge', request_id=getattr(record, 'request_id', '-'),
-                               message=record.getMessage(),
+                               message=record.getMessage(), **telemetry.log_fields(),
                                **({'error_type': record.error_type} if hasattr(record, 'error_type') else {})))
 
 
@@ -66,20 +67,27 @@ def create_app(settings=None, store=None, broker=None):
         started = time.perf_counter()
         supplied = request.headers.get('X-Request-ID', '')
         request.state.request_id = supplied if re.fullmatch(r'[A-Za-z0-9._-]{1,128}', supplied) else uuid4().hex
-        try:
-            if request.url.path.startswith('/v2/') and not hmac.compare_digest(
-                    request.headers.get('X-API-Key', '').encode(), settings.api_key.encode()):
-                response = error(request, 401, 'unauthorized', 'Credencial ausente o inválida.')
-            else:
-                response = await call_next(request)
-        except Exception as exc:
-            LOG.error('request_failed', extra={'request_id': request.state.request_id, 'error_type': type(exc).__name__})
-            response = error(request, 503, 'service_unavailable', 'El servicio o una dependencia no está disponible.')
-        requests.labels(str(response.status_code)).inc()
-        latency.observe(time.perf_counter() - started)
-        response.headers['X-Request-ID'] = request.state.request_id
-        LOG.info('http_request', extra={'request_id': request.state.request_id})
-        return response
+        tracing = telemetry.operation('event-bridge', 'webhook.receive',
+            attributes={'request_id': request.state.request_id, 'http.request.method': request.method,
+                        'url.path': request.url.path}, remote=dict(request.headers),
+            kind=telemetry.SpanKind.SERVER) if request.url.path == '/internal/webhooks/bookstack' else nullcontext()
+        with tracing as span:
+            try:
+                if request.url.path.startswith('/v2/') and not hmac.compare_digest(
+                        request.headers.get('X-API-Key', '').encode(), settings.api_key.encode()):
+                    response = error(request, 401, 'unauthorized', 'Credencial ausente o inválida.')
+                else:
+                    response = await call_next(request)
+            except Exception as exc:
+                LOG.error('request_failed', extra={'request_id': request.state.request_id, 'error_type': type(exc).__name__})
+                response = error(request, 503, 'service_unavailable', 'El servicio o una dependencia no está disponible.')
+            requests.labels(str(response.status_code)).inc()
+            latency.observe(time.perf_counter() - started)
+            if span is not None:
+                span.set_attribute('http.response.status_code', response.status_code)
+            response.headers['X-Request-ID'] = request.state.request_id
+            LOG.info('http_request', extra={'request_id': request.state.request_id})
+            return response
 
     @app.exception_handler(RequestValidationError)
     async def invalid(request, exc):
@@ -124,7 +132,11 @@ def create_app(settings=None, store=None, broker=None):
             fingerprint, event = normalizer.normalize(raw, request.state.request_id)
         except Exception:
             return error(request, 400, 'invalid_request', 'Webhook inválido.')
-        receipt = await asyncio.to_thread(store.accept, fingerprint, event, raw)
+        with telemetry.operation('event-bridge', 'bridge.inbox.transaction',
+                attributes={'db.system': 'postgresql', 'db.namespace': 'bridge_db',
+                            'request_id': request.state.request_id}):
+            receipt = await asyncio.to_thread(store.accept, fingerprint, event, raw,
+                                             traceparent=telemetry.carrier().get('traceparent'))
         receipt['request_id'] = request.state.request_id
         return JSONResponse(status_code=202 if receipt['state']=='accepted' else 200, content=receipt)
 

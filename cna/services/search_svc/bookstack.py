@@ -1,4 +1,5 @@
 import json
+from audit_svc import telemetry
 import logging
 import http.client
 import ssl
@@ -74,9 +75,18 @@ class Reader:
                             'backoff_seconds': self.settings.circuit_reset_seconds})
 
     def get(self, path, request_id, missing_ok=False):
+        if request_id in ('search-readiness', 'search-initial-index', 'search-reconcile'):
+            return self._get(path, request_id, missing_ok)
+        with telemetry.operation('search-svc', 'bookstack.rest.read',
+                attributes={'request_id': request_id, 'http.request.method': 'GET',
+                            'server.address': 'bookstack.local', 'url.path': path.split('?', 1)[0]},
+                kind=telemetry.SpanKind.CLIENT):
+            return self._get(path, request_id, missing_ok)
+
+    def _get(self, path, request_id, missing_ok=False):
         request = Request(self.settings.bookstack_url + path, headers={
             'Authorization': 'Token ' + self.settings.bookstack_token,
-            'Accept': 'application/json', 'X-Request-ID': request_id,
+            'Accept': 'application/json', 'X-Request-ID': request_id, **telemetry.carrier(),
         })
         epoch, probe = self._admit(request_id)
         try:

@@ -1,0 +1,38 @@
+prueba,evidencia,item,descripcion,estado,ubicacion
+P26,F5-E1,A1,Tablas por módulo vía information_schema,Verificado,cna/docs/evidencias/fase5/
+P27,F5-E2,A1,Matriz módulo × tabla,Verificado,cna/docs/evidencias/fase5/
+P28,F5-E3,A1,Mapa de contextos DDD,Verificado,cna/docs/evidencias/fase5/
+P29,F5-E4,A3,Validación OpenAPI/AsyncAPI,Verificado,cna/docs/evidencias/fase5/
+P30,F5-E5,A4,C4 nivel 1,Verificado,cna/docs/evidencias/fase5/
+P31,F5-E6,A4,C4 nivel 2,Verificado,cna/docs/evidencias/fase5/
+P32,F5-E7,A4,Secuencias con caminos de error,Verificado,cna/docs/evidencias/fase5/
+P33,F6-E1,B1,Nodos activos Docker/Swarm,Verificado,cna/docs/evidencias/fase6/
+P34,F6-E2,B1,UFW por nodo,Verificado,cna/docs/evidencias/fase6/
+P35,F6-E3,B1,Certificado con doble SAN,Verificado,cna/docs/evidencias/fase6/
+P36,F6-E4,B2.1,Búsqueda antes/después de edición,Verificado,cna/docs/evidencias/fase6/
+P37,F6-E5,B2.2,Idempotencia de auditoría,Verificado,cna/docs/evidencias/fase6/
+P38,F6-E6,B2.3,Ciclo de job y URL vencida,Verificado,cna/docs/evidencias/fase6/
+P39,F6-E7,B2.3,Objeto en consola MinIO,Verificado,cna/docs/evidencias/fase6/
+P40,F6-E8,B2.4,Subida y miniatura por gateway,Verificado,cna/docs/evidencias/fase6/
+P41,F6-E9,B3,Etiquetas/tamaños de imágenes,Verificado,cna/docs/evidencias/fase6/
+P42,F6-E10,B3,"Usuario, límites y healthcheck",Verificado,cna/docs/evidencias/fase6/
+P43,F6-E11,B4,Webhook configurado,Verificado,cna/docs/evidencias/fase6/
+P44,F6-E12,B4,Evento recibido en broker,Verificado,cna/docs/evidencias/fase6/
+P45,F6-E13,B4,Mensaje enviado a DLQ,Verificado,cna/docs/evidencias/fase6/
+P46,F6-E14,B5,Nginx válido y server block,Verificado,cna/docs/evidencias/fase6/
+P47,F6-E15,B5,Respuesta 429 real,Verificado,cna/docs/evidencias/fase6/
+P48,F6-E16,B5,Despliegue Git en un comando,Verificado,cna/docs/evidencias/fase6/
+P49,F7-E1,C1,X1: caída S1 y MTTR,Verificado,cna/docs/evidencias/fase7/
+P50,F7-E2,C1,X2: recuperación de 20 eventos,Verificado,cna/docs/evidencias/fase7/
+P51,F7-E3,C1,X3: job recuperado por otro worker,Verificado,cna/docs/evidencias/fase7/
+P52,F7-E4,C1,X4: reinicio VM-2 y convergencia,Con salvedad documentada,cna/docs/evidencias/fase7/
+P53,F7-E5,C1,"X5: netem, backoff y circuito",Verificado,cna/docs/evidencias/fase7/
+P54,F7-E6,C2,Búsquedas c10/c50 con ab,Medido; S1 con rechazos,cna/docs/evidencias/fase7/
+P55,F7-E7,C2,50 exportaciones con 1 y 3 workers,Verificado,cna/docs/evidencias/fase7/
+P56,F7-E8,C2,Recursos de ambos nodos,Verificado,cna/docs/evidencias/fase7/
+P57,F7-E9,C3,Tablero RED y colas Grafana,Verificado,cna/docs/evidencias/fase7/
+P58,F7-E10,C3,Logs de una edición por request_id,Verificado,cna/docs/evidencias/fase7/
+P59,F7-E11,C3,Traza real en Jaeger,Pendiente; SDK desplegado,cna/docs/evidencias/fase7/
+P60,F7-E12,C3,Alerta disparada durante C1,Pendiente,cna/docs/evidencias/fase7/
+P61,F7-E13,C4,Informe Trivy y SBOM,Pendiente,cna/docs/evidencias/fase7/
+P62,F7-E14,C4,Rotación token API,Pendiente,cna/docs/evidencias/fase7/
