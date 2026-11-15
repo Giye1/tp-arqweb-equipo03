@@ -6,14 +6,15 @@ RUN python -m venv /opt/venv && /opt/venv/bin/pip install -r requirements.lock
 
 FROM python:3.13-slim-bookworm AS runtime
 ARG BUILD_COMMIT=unknown
-LABEL org.opencontainers.image.title="search-svc" org.opencontainers.image.version="1.0.0" org.opencontainers.image.revision=$BUILD_COMMIT
+ARG APP_VERSION=1.0.0
+LABEL org.opencontainers.image.title="search-svc" org.opencontainers.image.version=$APP_VERSION org.opencontainers.image.revision=$BUILD_COMMIT
 ENV PATH=/opt/venv/bin:$PATH PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 CONTRACT_DIR=/app/contracts
 RUN groupadd --gid 10001 app && useradd --uid 10001 --gid app --no-create-home app
 WORKDIR /app
 COPY --from=build /opt/venv /opt/venv
 COPY services/search_svc ./search_svc
 COPY services/audit_svc ./audit_svc
-COPY services/tests/test_audit.py services/tests/test_search.py ./tests/
+COPY services/tests/test_audit.py services/tests/test_search.py services/tests/test_search_resilience.py ./tests/
 COPY services/tools ./tools
 COPY contracts/*.yaml ./contracts/
 USER 10001:10001

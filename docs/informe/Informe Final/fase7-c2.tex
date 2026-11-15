@@ -1,0 +1,213 @@
+% !TeX root = main.tex
+\clearpage
+\subsection{C2: Rendimiento y escalado horizontal}
+\label{sec:fase7-c2}
+\begingroup
+\sloppy
+
+\subsubsection{Método y alcance de las mediciones}
+El 15/11/2026 se ejecutaron cuatro escenarios de búsqueda con ApacheBench
+(\texttt{ab}), herramienta admitida por la guía: 1000 solicitudes por escenario,
+concurrencias 10 y 50, sin conexiones persistentes. Se comparó la búsqueda
+nativa \texttt{/search?term=beta} con S1
+\path{/v2/search?q=beta&entity_type=page}. Ambas entraron por HTTPS
+al Nginx de VM-1, con Host/SNI correspondientes a cada dominio.
+La sesión nativa y la clave de S1 se mantuvieron privadas. Antes y después
+de cada ensayo se verificaron CA, nombre del certificado, TLS 1.3 y el
+resultado de la página 3. ApacheBench negoció HTTPS; la comprobación
+explícita de confianza del certificado se hizo en esas verificaciones,
+no se atribuye esa validación a cada solicitud interna de \texttt{ab}.
+
+El generador estuvo en VM-2, compartiendo CPU con los microservicios.
+No se alteraron el rate limiting del gateway ni las protecciones de S1.
+Se conservaron las respuestas HTTP no exitosas: completar 1000 solicitudes
+sin fallos de transporte no equivale a obtener 1000 respuestas HTTP 200.
+Los percentiles de ApacheBench incluyen \emph{todas} las respuestas,
+incluso los rechazos. Cada condición tiene una cohorte; no se estima
+variabilidad entre repeticiones ni capacidad sostenida.
+
+\subsubsection{F7-E6: Búsqueda nativa frente a S1}
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Escenario & HTTP 200 & HTTP 429 & HTTP 503 & RPS total & RPS 200 & Duración (s)\\
+\midrule
+Nativo c10 & 1000 & 0 & 0 & 19,32 & 19,32 & 51,767\\
+Nativo c50 & 1000 & 0 & 0 & 20,63 & 20,63 & 48,468\\
+S1 c10 & 67 & 708 & 225 & 35,10 & 2,35 & 28,486\\
+S1 c50 & 32 & 856 & 112 & 60,10 & 1,92 & 16,639\\
+\bottomrule
+\end{tabular}
+\caption{F7-E6: 1000 solicitudes por escenario; cero fallos de transporte en los cuatro. RPS 200 cuenta solo respuestas exitosas.}
+\label{tab:f7-c2-busqueda}
+\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrr}
+\toprule Escenario & p50 (ms) & p95 (ms) & p99 (ms)\\\midrule
+Nativo c10 & 509 & 675 & 765\\
+Nativo c50 & 2406 & 2663 & 2738\\
+S1 c10 & 15 & 1371 & 1732\\
+S1 c50 & 48 & 4908 & 5668\\\bottomrule
+\end{tabular}
+\caption{Latencias de todas las respuestas; los percentiles de S1 mezclan éxitos y rechazos.}
+\end{table}
+
+\paragraph{Interpretación y comparación con Fase 4.}
+La búsqueda nativa mantuvo 100\% de respuestas 200, pero al pasar de c10
+a c50 su throughput apenas creció y el p95 pasó de 675 a 2663 ms.
+VM-1 estuvo cerca del 100\% de CPU durante ambos escenarios
+(Tabla~\ref{tab:f7-c2-recursos}). Esto es compatible con saturación de CPU
+del nodo; no permite atribuirla a un proceso concreto sin un perfil adicional.
+
+S1 tuvo solo 6,7\% y 3,2\% de respuestas exitosas. Los 429 muestran la
+aplicación del límite de solicitudes; los 503 acreditan indisponibilidad
+bajo esta carga. Sin correlacionar logs de cada rechazo no se atribuyen
+todos los 503 a una única dependencia o protección. Sus 35,10 y 60,10 RPS
+incluyen rechazos y \textbf{no demuestran una búsqueda más rápida}.
+Tampoco su p50 bajo representa la latencia de búsquedas exitosas.
+El pre/post control confirmó que la página beta seguía accesible.
+
+La línea base de Fase 4 fue aproximadamente 50,35 req/s, c10 y cero fallos,
+sobre \texttt{/login}. Se presenta como referencia histórica, no como
+comparación equivalente: cambian la operación, la autenticación, el conjunto
+de datos y la topología del cliente. La solución distribuida añade gateway,
+red y servicios con límites propios; con estas mediciones no se puede
+cuantificar por separado el costo de cada salto ni afirmar una mejora
+frente a la línea base.
+
+\subsubsection{F7-E7: Ráfaga de 50 exportaciones con uno y tres workers}
+Se enviaron dos cohortes de 50 exportaciones PDF reales de la misma página,
+con cinco conexiones emisoras y la misma imagen de API/worker. Para aislar
+el escalado del procesamiento se utilizó la API privada en la red overlay;
+esta medición no corresponde al trayecto HTTPS empleado en búsqueda.
+Se verificaron workers listos, 50 jobs distintos en estado done, archivos
+con tamaño positivo y cola sin pendientes ni mensajes sin confirmar.
+Al finalizar se restituyó una réplica del worker.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{rrrrrr}
+\toprule Workers & Jobs & Done & Failed & Tiempo (s) & Jobs/min normalizados\\\midrule
+1 & 50 & 50 & 0 & 52,856 & 56,76\\
+3 & 50 & 50 & 0 & 32,215 & 93,12\\\bottomrule
+\end{tabular}
+\caption{F7-E7: jobs/min = completados / segundos de cohorte $\times 60$. En ambas cohortes se observaron los 50 done antes de 60 s.}
+\label{tab:f7-c2-export}
+\end{table}
+Tres workers redujeron la duración un 39,1\% y aumentaron la tasa
+normalizada aproximadamente 1,64 veces, sin lograr un escalado lineal
+por tres. Las dos tasas son normalizaciones de ráfagas finitas, no una
+medición sostenida de un minuto. VM-1 aumentó de 63,6\% a 97,8\% de CPU
+media mientras VM-2 pasó de 64,7\% a 73,7\%; la generación del PDF sigue
+dependiendo del monolito. Estos datos son compatibles con un límite
+compartido, pero no aíslan causalmente ese límite.
+
+\subsubsection{F7-E8: Recursos durante la carga}
+Se mantuvo \texttt{htop} visible en ambos nodos y se registró
+\texttt{docker stats --no-stream} junto con CPU y memoria de
+\texttt{/proc}. Los originales contienen 2164 muestras de VM-1 y 668
+de VM-2, sin errores de recolección. VM-1 ejecuta Nginx/PHP/MariaDB de
+forma nativa y su manager está Drain: su listado de contenedores vacío
+es esperado. VM-2 contiene los servicios y también el generador de carga.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{llrrrr}
+\toprule Escenario & Nodo & CPU media (\%) & CPU máx. (\%) & RAM máx. & Disp. mín.\\\midrule
+Nativo c10 & VM-1 & 99,7 & 100,0 & 858 & 2493\\
+Nativo c10 & VM-2 & 54,2 & 86,2 & 1378 & 1221\\
+Nativo c50 & VM-1 & 99,6 & 100,0 & 849 & 2501\\
+Nativo c50 & VM-2 & 54,0 & 75,2 & 1385 & 1214\\
+S1 c10 & VM-1 & 88,4 & 97,3 & 844 & 2507\\
+S1 c10 & VM-2 & 83,6 & 96,4 & 1390 & 1210\\
+S1 c50 & VM-1 & 85,0 & 97,2 & 844 & 2506\\
+S1 c50 & VM-2 & 89,4 & 95,4 & 1438 & 1162\\
+Export 1 & VM-1 & 63,6 & 99,0 & 885 & 2466\\
+Export 1 & VM-2 & 64,7 & 90,0 & 1418 & 1182\\
+Export 3 & VM-1 & 97,8 & 100,0 & 894 & 2456\\
+Export 3 & VM-2 & 73,7 & 87,0 & 1580 & 1020\\\bottomrule
+\end{tabular}
+\caption{F7-E8: CPU global normalizada entre 0 y 100\%; memoria en MiB. RAM usada = MemTotal menos MemAvailable. Máximos observados, no picos continuos.}
+\label{tab:f7-c2-recursos}
+\end{table}
+
+La CPU media se pondera por la duración de los intervalos entre lecturas
+que caen enteramente dentro de cada carga. Hay entre 3 y 14 intervalos
+válidos en VM-2 por escenario, y entre 14 y 48 en VM-1. La memoria se
+muestrea dentro de cada ventana. Esta definición de RAM no coincide
+exactamente con la barra de memoria de htop, que trata las cachés de
+otra manera. Los valores no representan únicamente consumo de la aplicación.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{llrrr}
+\toprule Escenario & Contenedor/servicio & CPU media (\%) & CPU máx. (\%) & RAM máx. MiB\\\midrule
+S1 c10 & search & 27,09 & 40,54 & 53,93\\
+S1 c50 & search & 41,56 & 55,40 & 66,80\\
+Export 1 & export-worker & 12,42 & 48,68 & 97,68\\
+Export 3 & export-worker (suma) & 20,97 & 75,50 & 253,39\\\bottomrule
+\end{tabular}
+\caption{Extracto de docker stats en VM-2. CPU de Docker: 100\% equivale a un núcleo; no tiene la misma escala que la CPU global. En tres workers se suman réplicas por muestra.}
+\end{table}
+
+\paragraph{Trazabilidad.}
+Los TXT/JSON/CSV originales se conservan en las carpetas
+\texttt{F7-C2-busqueda}, \texttt{F7-C2-export} y \texttt{F7-C2-recursos}
+dentro de las evidencias de Fase 7. Se selecciona el último resultado de
+cada escenario de búsqueda; la ejecución anterior se conserva.
+El script versionado \path{cna/deploy/fase7/analizar-c2.py} genera
+\path{F7-C2-analisis/resumen.json} y las tablas CSV por nodo y
+contenedor, con SHA-256 de los JSON/JSONL fuente. Incluye todos los
+servicios observados, además del extracto presentado aquí.
+
+\textbf{Estado de C2:} búsquedas c10/c50, escalado de 1 a 3 workers,
+recursos de ambos nodos y comparación interpretada documentados.
+Los resultados de carga de S1 se reportan como obtenidos, sin convertir
+rechazos en rendimiento exitoso. C3, C4 y C5 siguen pendientes.
+
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase7/F7-E6-comparacion-busqueda.png}
+\caption{F7-E6: comparación de los cuatro escenarios de búsqueda; RPS exitosos separados de rechazos.}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase7/F7-E7-escalado-workers.png}
+\caption{F7-E7: 50 exportaciones con uno y tres workers y restauración de una réplica.}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase7/F7-E8-VM1-htop.png}
+\caption{F7-E8: htop de VM-1 a las 03:22:24 UTC, durante búsqueda nativa c50.}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase7/F7-E8-VM2-htop.png}
+\caption{F7-E8: htop de VM-2 a las 03:22:47 UTC, durante búsqueda nativa c50.}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase7/F7-E8-VM1-htop-export3.png}
+\caption{F7-E8: htop de VM-1 a las 03:47:39 UTC, durante exportación con un worker. El nombre original export3 no corresponde a su horario.}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase7/F7-E8-VM2-htop-export3.png}
+\caption{F7-E8: htop de VM-2 a las 03:48:02 UTC, durante exportación con un worker. Se conserva el archivo original sin alterar.}
+\end{figure}
+\end{landscape}
+
+\endgroup

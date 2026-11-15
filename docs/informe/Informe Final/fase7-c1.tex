@@ -1,0 +1,471 @@
+% !TeX root = main.tex
+\clearpage
+\section{Fase 7: Operación cloud native, resiliencia, seguridad y defensa}
+\label{sec:fase7}
+\subsection{C1: Resiliencia y experimentos de caos}
+\label{sec:fase7-c1}
+
+\subsubsection{X1: Caída del contenedor de búsqueda y recuperación automática}
+\label{sec:fase7-x1}
+
+\paragraph{Hipótesis.}
+La terminación abrupta de S1 debe interrumpir temporalmente la búsqueda
+externa sin impedir el acceso al monolito. Swarm debe crear otro
+contenedor y recuperar el servicio sin una orden manual de reinicio.
+
+\paragraph{Procedimiento.}
+Se ejecutó el script de X1 desde SSH en VM-2, con el usuario arqweb y
+sudo. Antes del fallo se comprobó que S1 estuviera healthy, que su
+readiness respondiera 200 y que tanto el login de BookStack como la
+búsqueda autenticada por el gateway respondieran HTTP 200. La conexión
+utilizó TLS 1.3, con CA y nombres verificados; la clave de S1 permaneció
+en memoria y no se imprimió.
+
+El script invocó \texttt{docker kill} sobre el único contenedor activo
+de S1. Después consultó en paralelo el login nativo y la búsqueda del
+gateway, registrando marcas UTC y tiempo transcurrido. No se alteraron
+la política de reinicio, las réplicas, las imágenes ni el contenido de
+BookStack. Se comprobó un identificador de contenedor diferente del
+original para acreditar la recreación por el orquestador.
+
+\paragraph{Resultado esperado.}
+BookStack mantiene HTTP 200; la ruta de búsqueda responde HTTP 503
+con error JSON uniforme y request\_id correlacionado; Swarm recrea S1
+y la búsqueda vuelve a responder HTTP 200. Se mide el tiempo de recuperación.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{p{0.46\textwidth}p{0.43\textwidth}}
+\hline
+\textbf{Indicador} & \textbf{Resultado obtenido} \\
+\hline
+Búsqueda durante la caída & HTTP 503; validación del JSON uniforme satisfactoria. \\
+Login nativo & HTTP 200 en las 26 muestras posteriores al fallo. \\
+MTTR de disponibilidad HTTP & 15,713 segundos desde la invocación de docker kill. \\
+Reemplazo healthy y readiness 200 & 18,885 segundos desde la misma referencia. \\
+Contenedor de reemplazo & \texttt{c37b91001717}. \\
+Intervención de recuperación & Automática por Swarm; sin orden manual de reinicio. \\
+Final del ensayo & 14/11/2026, 23:43:37 UTC. \\
+\hline
+\end{tabular}
+\caption{F7-E1 / P49: caída real de S1, continuidad del monolito y recuperación automática.}
+\label{tab:f7-e1-x1}
+\end{table}
+
+\paragraph{Medición e interpretación.}
+El MTTR HTTP se calculó con reloj monotónico, desde la invocación de
+docker kill hasta el fin de la primera consulta de búsqueda válida con
+HTTP 200 y un contenedor de reemplazo. Incluye el tiempo de ejecución
+del comando y la resolución del muestreo: es una medida conservadora
+respecto del instante interno de terminación. No se confunde con los
+18,885 segundos hasta confirmar también el healthcheck y readiness.
+
+El resultado concuerda con la hipótesis de aislamiento del fallo y
+recreación automática. Las muestras acreditan disponibilidad del login
+durante el intervalo observado, no una medición continua sin huecos.
+
+\IfFileExists{../../../cna/docs/evidencias/fase7/F7-E1-x1-caida-search.png}{%
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.33\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase7/F7-E1-x1-caida-search.png}
+\caption{F7-E1: ejecución de X1 desde VM-2, respuestas HTTP y MTTR medido.}
+\label{fig:f7-e1-x1}
+\end{figure}
+}{}
+
+El extracto de terminal recibido se conserva en las evidencias de
+Fase 7. La salida completa se generó en VM-2 con el nombre:
+\begin{quote}\small\ttfamily
+F7-E1-x1-caida-search.txt
+\end{quote}
+\textbf{Estado de X1:} verificado con el registro completo y la captura
+recibidos. El siguiente apartado documenta X2; los demás experimentos
+conservan su alcance independiente.
+
+\clearpage
+\subsubsection{X2: Auditoría detenida durante dos minutos y recuperación sin pérdida}
+\label{sec:fase7-x2}
+
+\paragraph{Hipótesis.}
+El consumidor durable de auditoría debe conservar sus eventos pendientes
+cuando S2 se detiene durante dos minutos. Al reactivarse debe registrar
+los 20 eventos de actualización producidos por 20 páginas distintas,
+sin pérdida y con sus identificadores y datos de correlación originales.
+
+\paragraph{Procedimiento.}
+Se utilizó un token temporal de una cuenta con permiso de crear y editar
+contenido en BookStack, ingresado de forma oculta y mantenido solo en
+memoria. Los roles y tokens de las cuentas de servicio existentes no se
+ampliaron. Las 20 páginas de prueba del grupo
+\texttt{X2-edb040c44d20} se crearon en el libro Pruebas CNA antes del
+experimento y se confirmó que sus creaciones hubieran sido procesadas.
+
+Dos incidencias de preparación se corrigieron antes del ensayo válido:
+la ruta de importación del observador y la consulta de una tarea anterior
+al pausar el servicio. Los registros de esos intentos se conservan
+separados; las mismas páginas, aún con contenido inicial, se reutilizaron.
+No se contabilizan esos intentos como la prueba satisfactoria.
+
+Desde VM-1 se llevó S2 a cero réplicas, se comprobó que no conservara
+tareas activas y se inició una ventana de 120 segundos. Durante esa
+ventana se realizó un PUT nativo por cada página. Los Webhooks reales
+generaron los eventos de actualización; no se publicaron mensajes
+sintéticos para sustituir las ediciones.
+
+El observador temporal consultó JetStream y la base propia de auditoría,
+sin consumir mensajes ni enviar ACK. Antes de reactivar S2 exigió 20
+eventos nuevos de las 20 páginas, pendientes para el durable, y cero
+registros de esos UUID en auditoría. Cumplida la ventana, se solicitó
+restaurar una réplica de S2.
+
+\paragraph{Resultado esperado.}
+S2 procesa al volver los 20 eventos pendientes, conserva la identidad
+de cada evento, actor y request\_id, confirma los mensajes y deja cero
+eventos del ensayo perdidos. Se mide el tiempo hasta confirmar la recuperación.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{p{0.46\textwidth}p{0.43\textwidth}}
+\hline
+\textbf{Indicador} & \textbf{Resultado obtenido} \\
+\hline
+Pausa controlada de S2 & Ventana de 120 segundos. \\
+Páginas distintas editadas & 20, con actualizaciones nativas por REST. \\
+Eventos recuperados en PostgreSQL & 20 de 20; UUID, página, actor y request\_id coincidentes. \\
+Eventos perdidos & 0. \\
+Pendientes del consumidor al finalizar & 0. \\
+Mensajes sin ACK al finalizar & 0. \\
+Piso de ACK del stream & Secuencia 48; no representa un recuento de eventos del ensayo. \\
+Recuperación confirmada & 17,816 segundos desde solicitar la reactivación. \\
+Final del ensayo & 15/11/2026, 00:26:45 UTC. \\
+\hline
+\end{tabular}
+\caption{F7-E2 / P50 / CA-6: recuperación de las 20 actualizaciones reales después de detener S2.}
+\label{tab:f7-e2-x2}
+\end{table}
+
+\paragraph{Interpretación y medición.}
+El tiempo de 17,816 segundos comprende desde la solicitud de reactivar
+S2 hasta la confirmación de los 20 registros y sus ACK. Incluye el
+arranque y la coordinación del observador; no se presenta como tiempo
+puro de procesamiento por evento. La comparación se realizó por UUID
+y página, contrastando actor y request\_id, además del estado del durable.
+Los resultados respaldan la hipótesis de recuperación sin pérdida.
+
+
+Las páginas de prueba permanecen identificadas en BookStack. La salida
+completa se generó en VM-1 con el nombre:
+\begin{quote}\small\ttfamily
+F7-E2-x2-auditoria.txt
+\end{quote}
+\textbf{Estado de X2:} recuperación sin pérdida verificada.
+
+\IfFileExists{../../../cna/docs/evidencias/fase7/F7-E2-x2-auditoria.png}{%
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase7/F7-E2-x2-auditoria.png}
+\caption{F7-E2: lectura del registro de X2, veinte eventos recuperados por S2, cola drenada y tiempo medido.}
+\label{fig:f7-e2-x2}
+\end{figure}
+\end{landscape}
+}{}
+
+\clearpage
+\subsubsection{X3: Recuperación de una exportación tras la muerte del worker}
+\label{sec:fase7-x3}
+
+\paragraph{Hipótesis.}
+Si un worker de S3 muere durante un job, el mensaje permanece pendiente
+en Redis Streams, sin ACK. Otro worker debe reclamarlo al vencer su
+reserva, completar el mismo trabajo y evitar que quede indefinidamente
+en estado \texttt{running}.
+
+\paragraph{Procedimiento.}
+Desde VM-1 se prepararon dos réplicas temporales del worker con la misma
+imagen desplegada. Un controlador temporal en VM-2 verificó recursos
+antes de iniciar el ensayo. Se usaron las credenciales existentes en
+memoria, sin imprimirlas ni modificar los secretos.
+
+Se solicitó una exportación PDF del libro de prueba por el gateway.
+El controlador identificó el worker mediante \texttt{job\_running} y el
+request\_id, verificó que el job estuviera en \texttt{running} y envió
+SIGKILL a ese contenedor mediante la API de Docker Engine. Después se
+observó el estado del job por HTTPS y la confirmación del mensaje en Redis.
+No se introdujeron retardos artificiales ni se modificó contenido de BookStack.
+
+Un intento previo falló al definir la conexión HTTPS, antes de crear el
+job o inducir el fallo. Se corrigió una colisión de nombres con el módulo
+\texttt{http}; el extracto de ese intento se conserva como incidencia de
+preparación y no se contabiliza como ensayo satisfactorio.
+
+\paragraph{Resultado esperado.}
+El mismo job termina en \texttt{done}, procesado por un contenedor
+distinto, con al menos dos intentos y ACK confirmado. Al salir del
+ensayo se restaura una sola réplica del worker.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{p{0.46\textwidth}p{0.43\textwidth}}
+\hline
+\textbf{Indicador} & \textbf{Resultado obtenido} \\
+\hline
+Estado interrumpido & \texttt{running}; SIGKILL real. \\
+Estado final & \texttt{done}, confirmado por gateway. \\
+Intentos del mismo job & 2. \\
+Worker que completó & Contenedor \texttt{042a00d6f15b}, distinto del interrumpido. \\
+Mensaje del job & Sin pendientes; ACK confirmado. \\
+PDF persistido & 720819 bytes. \\
+Recuperación confirmada & 123,789 segundos desde SIGKILL. \\
+Final de la comprobación & 15/11/2026, 01:15:32 UTC. \\
+Réplicas al terminar & 1, restaurada por el controlador. \\
+\hline
+\end{tabular}
+\caption{F7-E3 / P51: recuperación automática del job de exportación después de matar su worker.}
+\label{tab:f7-e3-x3}
+\end{table}
+
+El objeto conservado corresponde al mismo job:
+\begin{quote}\small\ttfamily
+946638b7-825e-4c77-9fd3-790d2a2f84d9.pdf
+\end{quote}
+
+\paragraph{Interpretación y medición.}
+Los 123,789 segundos se miden desde solicitar SIGKILL hasta observar
+\texttt{done} por el gateway. Incluyen la espera de reclamación de la
+reserva, configurada por defecto en 120 segundos, la nueva ejecución y
+el muestreo. No representan únicamente el tiempo de generar el PDF.
+El segundo intento, el cambio de contenedor y el ACK respaldan la
+recuperación desde la cola. Se restauró una réplica sin cambiar imágenes,
+secretos ni contenido del monolito.
+
+
+El registro completo y el extracto se conservan en el repositorio como
+\texttt{F7-E3-x3-export-worker.txt} y su extracto. La captura recibida está archivada junto al registro.
+\textbf{Estado de X3:} recuperación del job verificada.
+
+\IfFileExists{../../../cna/docs/evidencias/fase7/F7-E3-x3-export-worker.png}{%
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase7/F7-E3-x3-export-worker.png}
+\caption{F7-E3: lectura del registro de X3, job recuperado por otro worker, ACK y tiempo medido.}
+\label{fig:f7-e3-x3}
+\end{figure}
+\end{landscape}
+}{}
+
+\clearpage
+\subsubsection{X4: Apagado de VM-2 y recuperación automática}
+\label{sec:fase7-x4}
+
+\paragraph{Hipótesis.}
+Apagar VM-2 interrumpe los servicios extraídos, pero BookStack permanece
+operativo en VM-1 (CA-5). Al encender VM-2, Docker y Swarm deben recuperar
+los servicios sin reiniciar contenedores ni volver a desplegar el stack
+manualmente.
+
+\paragraph{Procedimiento.}
+Un observador en VM-1 verificó el estado inicial y tomó muestras HTTPS
+de \texttt{/login} con TLS 1.3 y certificado verificado. Se apagó únicamente
+\texttt{cna-node1} desde VMware. El observador exigió el estado
+\texttt{Down} del nodo y la indisponibilidad de los endpoints privados.
+VM-1 permaneció encendida durante todo el ensayo.
+
+Tras confirmar la caída, se registró una marca mediante Enter antes de
+encender manualmente VM-2. El observador siguió consultando BookStack,
+los cinco endpoints \texttt{/readyz} y las tareas de Swarm. Un observador
+temporal de lectura comprobó la salud de los diez contenedores y un
+\texttt{boot\_id} distinto, confirmando el nuevo arranque. Las
+especificaciones de los servicios se compararon antes y después; no se
+ejecutaron actualizaciones ni reinicios manuales de los servicios.
+
+\paragraph{Resultado esperado.}
+BookStack sigue respondiendo HTTP 200 durante la caída. Tras encender
+VM-2, el nodo vuelve a Ready y los diez servicios se recuperan
+automáticamente. Se registra el tiempo de recuperación y su alcance.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{p{0.46\textwidth}p{0.43\textwidth}}
+\hline
+\textbf{Indicador} & \textbf{Resultado obtenido} \\
+\hline
+BookStack nativo & HTTP 200 en las 70 muestras. \\
+Nodo después del encendido & Ready; diez tareas Running. \\
+Contenedores después del encendido & Diez healthy. \\
+Confirmación de nuevo arranque & Cambio de boot\_id. \\
+Marca previa al encendido hasta diez healthy & 174,870 segundos. \\
+Detección de Down hasta diez healthy & 215,388 segundos. \\
+Última muestra del ensayo & Cuatro readyz 200; auditoría 503. \\
+Comprobación posterior & Cinco readyz HTTP 200, incluido S2. \\
+Intervención en los servicios & Ningún reinicio ni despliegue manual. \\
+\hline
+\end{tabular}
+\caption{F7-E4 / P52 / CA-5: disponibilidad del monolito y recuperación tras apagar VM-2.}
+\label{tab:f7-e4-x4}
+\end{table}
+
+\paragraph{Interpretación y límites de la medición.}
+Los 174,870 segundos incluyen la demora humana entre Enter y el
+encendido en VMware, el arranque, el muestreo y la comprobación de salud.
+No se presentan como tiempo puro de arranque ni como confirmación final
+simultánea de los cinco endpoints listos. Los 215,388 segundos incluyen
+además el intervalo durante el cual VM-2 permaneció apagada.
+
+Auditoría respondió HTTP 503 en la última muestra, aunque hubo muestras
+anteriores con los cinco readyz en 200. El controlador original terminó
+al recibir el snapshot healthy sin exigir que los readyz siguieran en
+200 en esa iteración. Se corrigió ese criterio y se conservaron las
+salidas originales. Una consulta posterior desde VM-1 confirmó HTTP 200
+y estado ready en búsqueda (8081), auditoría (8082), exportación (8083),
+medios (8084) y event-bridge (8085), sin intervención en los servicios.
+Esta comprobación no tiene una nueva marca temporal, por lo que no
+se atribuye a ella el tiempo de 174,870 segundos ni se afirma una duración
+de disponibilidad continua de S2. La evidencia respalda CA-5 y la
+recuperación automática, con esa salvedad de readiness transitorio.
+
+
+Los extractos del ensayo y de la comprobación posterior se conservan
+en las evidencias de Fase 7. El registro completo generado en VM-1 es:
+\begin{quote}\small\ttfamily
+F7-E4-x4-caida-vm2.txt
+\end{quote}
+El registro completo y la captura recibida están archivados en las evidencias de Fase 7.
+\textbf{Estado de X4:} recuperación automática documentada, con la
+salvedad del 503 transitorio y la comprobación posterior de readiness.
+
+\IfFileExists{../../../cna/docs/evidencias/fase7/F7-E4-x4-caida-vm2.png}{%
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase7/F7-E4-x4-caida-vm2.png}
+\caption{F7-E4: lectura del registro de X4 y su comprobación posterior, con la salvedad de readiness documentada.}
+\label{fig:f7-e4-x4}
+\end{figure}
+\end{landscape}
+}{}
+
+\clearpage
+\subsubsection{X5: Latencia hacia BookStack y protecciones de búsqueda}
+\label{sec:fase7-x5}
+
+\paragraph{Hipótesis.}
+Ante dos segundos de retardo hacia la API de BookStack, S1 debe limitar
+la espera con timeout, reintentar con backoff exponencial y abrir un
+interruptor de circuito si persiste el fallo. Las llamadas simultáneas
+deben permanecer acotadas y las sondas responder. Al retirar el retardo,
+una prueba semiabierta debe permitir cerrar el circuito y recuperar
+la búsqueda sin reiniciar S1.
+
+\paragraph{Preparación.}
+La revisión de S1 encontró un timeout existente, pero faltaban las
+protecciones HTTP de reintentos y circuito exigidas por X5. Se agregaron
+al lector REST: tres intentos ante fallos temporales, esperas de 0,5 y
+1 segundo, apertura tras dos lecturas agotadas, prueba semiabierta tras
+10 segundos y límite de dos lecturas simultáneas, incluidas sus esperas.
+El exceso se rechaza sin formar una cola de llamadas a BookStack.
+Se conservaron la verificación TLS y los permisos de lectura.
+
+La imagen preparada fue:
+\begin{quote}\small\ttfamily
+cna-search-svc:1.0.1-1544840-379b3b71c79e
+\end{quote}
+Pasaron 32 pruebas locales de S1 y 46 pruebas en el contenedor Linux.
+Estos resultados preparatorios no sustituyeron el ensayo de red real.
+La imagen se actualizó desde VM-1 y se comprobó readiness antes del fallo.
+
+\paragraph{Procedimiento.}
+Un perfil temporal en VM-1 estableció timeout de 1 segundo para provocar
+el vencimiento ante el retardo de 2 segundos y amplió a 3600 segundos
+el intervalo de reconciliación para aislar el ensayo. Los valores
+originales se conservaron para restaurarlos al terminar.
+
+En VM-2 se descubrieron el PID y la ruta del contenedor actual. Mediante
+\texttt{nsenter} y \texttt{tc netem} se aplicó un retardo de 2000 ms
+solo a los paquetes IPv4 de S1 dirigidos a VM-1 por TCP/443. Un filtro
+seleccionó ese tráfico en una banda con retardo; el resto usó una banda
+sin retardo. No se modificaron las interfaces del anfitrión ni UFW.
+
+Se realizaron ocho búsquedas concurrentes por el gateway. El observador
+exigió respuestas 503 JSON correlacionadas, timeouts reales de una misma
+consulta con tres intentos y esperas de 0,5/1 segundo, rechazo del exceso
+de llamadas, apertura del circuito y paquetes registrados por netem.
+Se observaron métricas de concurrencia/circuito, hilos, healthz y login.
+
+El retardo se retiró automáticamente al salir del bloque de ensayo,
+restaurando el qdisc noqueue; un proceso de respaldo limitó su duración
+a 180 segundos. Sin reiniciar S1, se esperó búsqueda HTTP 200 con la
+página 3/beta, circuito cerrado y readyz 200. Finalmente se restauraron
+desde VM-1 los dos parámetros originales y se confirmó readiness.
+
+\paragraph{Resultado esperado.}
+Timeouts y reintentos acotados, apertura y rechazo rápido del circuito,
+concurrencia limitada y sondas responsivas. Después de retirar el
+retardo, prueba semiabierta y recuperación sin reinicio del servicio.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{p{0.46\textwidth}p{0.43\textwidth}}
+\hline
+\textbf{Indicador} & \textbf{Resultado obtenido} \\
+\hline
+Retardo real & Netem 2000 ms, tráfico seleccionado de S1. \\
+Carga del ensayo & 8 consultas concurrentes. \\
+Protecciones verificadas & Timeout, backoff exponencial, límite y circuito. \\
+Máximo de llamadas admitidas observado & 2; límite configurado 2. \\
+Sondas de vida y login nativo & HTTP 200 en las 26 muestras. \\
+Hilos antes / máximo / después & 4 / 12 / 4. \\
+Circuito tras retirar el retardo & Semiabierto y luego cerrado, verificado en logs. \\
+Recuperación confirmada & 11,526 segundos tras retirar netem. \\
+Reinicio de S1 durante el fallo & Ninguno; mismo contenedor. \\
+Final del ensayo en VM-2 & 15/11/2026, 02:10:25 UTC. \\
+Restauración del perfil en VM-1 & Parámetros originales y readyz 200 a las 02:15:15 UTC. \\
+\hline
+\end{tabular}
+\caption{F7-E5 / P53: protecciones de S1 y recuperación tras la latencia artificial.}
+\label{tab:f7-e5-x5}
+\end{table}
+
+\paragraph{Interpretación y límites.}
+Los 11,526 segundos se miden desde retirar netem hasta confirmar la
+búsqueda válida por gateway, circuito cerrado y readyz 200. Incluyen
+la espera de la prueba semiabierta y el muestreo. No son el tiempo
+de restaurar los parámetros, realizado posteriormente desde VM-1.
+Los hilos retornaron al nivel inicial y las sondas siguieron respondiendo
+con un máximo observado de dos llamadas admitidas. La conclusión sobre
+ausencia de saturación se limita a las ocho consultas concurrentes del
+ensayo; no sustituye las mediciones de concurrencia y escalabilidad de C2.
+
+Un primer perfil de preparación se cerró al recibir un Enter sobrante,
+antes del ensayo. Se restauraron sus parámetros y se cambió el cierre
+para exigir la palabra RESTAURAR. Ese intento no se contabiliza como X5.
+El perfil del ensayo válido se habilitó a las 02:09:28 UTC y se restauró
+después del resultado de VM-2.
+
+
+Los extractos recibidos se conservan en las evidencias de Fase 7. Los
+registros completos generados son:
+\begin{quote}\small\ttfamily
+F7-E5-x5-latencia.txt (VM-2)\\
+PRE-F7-X5-perfil.txt (VM-1)
+\end{quote}
+\textbf{Estado de C1:} cinco experimentos ejecutados y documentados,
+con la salvedad de X4. Los cinco registros completos y las cinco capturas
+están archivados e incorporados al informe. C2 se documenta en el apartado siguiente; C3--C5 continúan pendientes; la alerta durante
+un experimento C1 exigida por C3 aún no se acredita.
+
+\IfFileExists{../../../cna/docs/evidencias/fase7/F7-E5-x5-latencia.png}{%
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{../../../cna/docs/evidencias/fase7/F7-E5-x5-latencia.png}
+\caption{F7-E5: lectura del registro de X5, circuito, hilos acotados y recuperación de S1 después de retirar netem.}
+\label{fig:f7-e5-x5}
+\end{figure}
+\noindent\small\textbf{Cierre del perfil (TXT completo):}
+15/11/2026, 02:15:15 UTC; parámetros originales restaurados y
+\texttt{/readyz} HTTP 200. Se transcribe esta confirmación porque la
+última línea de la captura está parcialmente recortada en el borde inferior.
+\end{landscape}
+}{}

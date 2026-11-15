@@ -1,0 +1,13 @@
+Extracto final comunicado por el usuario desde cna-node1; TXT completo pendiente de copiar.
+2026-11-15T02:10:18.968587+00:00 bookstack_circuit_rejected; request_id 54fc1ba6356e74e288bef33a2ec6d507
+2026-11-15T02:10:20.092684+00:00 bookstack_circuit_rejected; request_id afe5f4246dd098b27c9d0c929fe9d3f3
+2026-11-15T02:10:21.233336+00:00 bookstack_circuit_rejected; request_id 33f1513523914fdeaa7781b70abea96c
+2026-11-15T02:10:22.409503+00:00 bookstack_circuit_rejected; request_id 30dc3ff01660803929eb3c1e6e81df03
+2026-11-15T02:10:23.534667+00:00 bookstack_circuit_half_open; request_id 9a6399c810e967fba3dacf963b0add62
+2026-11-15T02:10:24.073787+00:00 bookstack_circuit_closed; request_id 9a6399c810e967fba3dacf963b0add62
+2026-11-15T02:10:25.032758+00:00 Muestras healthz/login 200: 26 ; llamadas admitidas maximas: 2.0 ; limite: 2.
+2026-11-15T02:10:25.032840+00:00 Hilos del proceso antes/maximo/despues: 4 12 4
+2026-11-15T02:10:25.032864+00:00 Alcance: ocho consultas concurrentes, rechazo del exceso y sondas responsivas; no es una prueba de rendimiento C2.
+2026-11-15T02:10:25.032876+00:00 RECUPERACION_TRAS_RETIRAR_NETEM_SEGUNDOS=11.526
+2026-11-15T02:10:25.032884+00:00 PASS X5 / F7-E5: netem real 2 s, timeout, backoff exponencial, circuito y concurrencia limitada; recuperacion sin reiniciar S1.
+2026-11-15T02:10:25.032892+00:00 AHORA volver a VM-1 y escribir RESTAURAR en x5-perfil-manager.py para restaurar el perfil temporal.

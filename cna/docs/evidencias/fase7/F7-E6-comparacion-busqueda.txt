@@ -1,0 +1,9 @@
+F7-E6 - RESULTADOS DE BUSQUEDA CON ab (1000 solicitudes por escenario)
+Caso           c    HTTP200  HTTP429  HTTP503  Fallos   RPS total   RPS 200    p95 ms
+monolito-c10   10   1000     0        0        0        19.32       19.32      675
+s1-c10         10   67       708      225      0        35.10       2.35       1371
+monolito-c50   50   1000     0        0        0        20.63       20.63      2663
+s1-c50         50   32       856      112      0        60.10       1.92       4908
+RPS total incluye rechazos; RPS 200 solo respuestas HTTP 200. Percentiles de todas las respuestas.
+Referencia Fase 4: /login, c=10, n=1000, 50.35 req/s, 0 failed requests; operacion distinta.
+2026-11-15T03:35:50.369372+00:00 Cuatro escenarios registrados. F7-E6 disponible para revisar e interpretar; F7-E7/F7-E8 siguen independientes.

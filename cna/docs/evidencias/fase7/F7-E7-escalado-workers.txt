@@ -1,0 +1,82 @@
+2026-11-15T03:47:08.126733+00:00 Presupuesto 1 workers + controlador: 2016.0 MiB; nodo: 2599.4 MiB.
+2026-11-15T03:47:08.126887+00:00 Presupuesto 3 workers + controlador: 2400.0 MiB; nodo: 2599.4 MiB.
+2026-11-15T03:47:08.369966+00:00 FASE F7-E7: 1 worker(s); misma pagina 3, PDF y 50 trabajos.
+ID             NAME                  IMAGE                                       NODE        DESIRED STATE   CURRENT STATE         ERROR     PORTS
+vd42awrmnele   cna_export_worker.1   cna-export-svc:1.0.0-a151dc4-e9c7ee889430   cna-node1   Running         Running 2 hours ago
+2026-11-15T03:47:23.213735+00:00 F7-E7 PREPARACION: workers esperados: 1 ; 50 jobs PDF de pagina 3.
+2026-11-15T03:47:26.345569+00:00 Workers /readyz HTTP 200: ["10.0.1.44"]
+2026-11-15T03:47:26.345638+00:00 CARGA EXPORT ACTIVA: workers= 1 ; rafaga 50 jobs, 5 conexiones de envio.
+2026-11-15T03:47:27.963877+00:00 50 POST confirmados con HTTP 202; encolado en 1.618 s.
+2026-11-15T03:47:28.577479+00:00 workers= 1 ; t=2.229s ; estados: {"done": 1, "running": 1, "queued": 48}
+2026-11-15T03:47:30.708553+00:00 workers= 1 ; t=4.363s ; estados: {"done": 2, "queued": 47, "running": 1}
+2026-11-15T03:47:32.231332+00:00 workers= 1 ; t=5.886s ; estados: {"done": 4, "running": 1, "queued": 45}
+2026-11-15T03:47:33.711556+00:00 workers= 1 ; t=7.366s ; estados: {"done": 6, "queued": 43, "running": 1}
+2026-11-15T03:47:35.379071+00:00 workers= 1 ; t=9.033s ; estados: {"done": 7, "queued": 42, "running": 1}
+2026-11-15T03:47:36.849070+00:00 workers= 1 ; t=10.503s ; estados: {"done": 9, "running": 1, "queued": 40}
+2026-11-15T03:47:38.351600+00:00 workers= 1 ; t=12.005s ; estados: {"done": 10, "queued": 39, "running": 1}
+2026-11-15T03:47:39.875792+00:00 workers= 1 ; t=13.530s ; estados: {"done": 12, "running": 1, "queued": 37}
+2026-11-15T03:47:41.871825+00:00 workers= 1 ; t=15.526s ; estados: {"done": 14, "running": 1, "queued": 35}
+2026-11-15T03:47:43.541719+00:00 workers= 1 ; t=17.196s ; estados: {"done": 16, "queued": 33, "running": 1}
+2026-11-15T03:47:45.279854+00:00 workers= 1 ; t=18.934s ; estados: {"done": 18, "queued": 32}
+2026-11-15T03:47:46.740644+00:00 workers= 1 ; t=20.395s ; estados: {"done": 19, "running": 1, "queued": 30}
+2026-11-15T03:47:48.226253+00:00 workers= 1 ; t=21.880s ; estados: {"done": 20, "running": 1, "queued": 29}
+2026-11-15T03:47:49.755195+00:00 workers= 1 ; t=23.409s ; estados: {"done": 22, "running": 1, "queued": 27}
+2026-11-15T03:47:51.309141+00:00 workers= 1 ; t=24.963s ; estados: {"done": 24, "running": 1, "queued": 25}
+2026-11-15T03:47:53.441625+00:00 workers= 1 ; t=27.096s ; estados: {"done": 25, "running": 1, "queued": 24}
+2026-11-15T03:47:54.959857+00:00 workers= 1 ; t=28.614s ; estados: {"done": 27, "running": 1, "queued": 22}
+2026-11-15T03:47:56.506400+00:00 workers= 1 ; t=30.160s ; estados: {"done": 29, "queued": 21}
+2026-11-15T03:47:58.060568+00:00 workers= 1 ; t=31.715s ; estados: {"done": 30, "running": 1, "queued": 19}
+2026-11-15T03:47:59.727187+00:00 workers= 1 ; t=33.381s ; estados: {"done": 31, "running": 2, "queued": 17}
+2026-11-15T03:48:01.206704+00:00 workers= 1 ; t=34.861s ; estados: {"done": 33, "running": 1, "queued": 16}
+2026-11-15T03:48:02.775187+00:00 workers= 1 ; t=36.429s ; estados: {"done": 34, "running": 1, "queued": 15}
+2026-11-15T03:48:04.324663+00:00 workers= 1 ; t=37.979s ; estados: {"done": 36, "queued": 13, "running": 1}
+2026-11-15T03:48:06.109904+00:00 workers= 1 ; t=39.763s ; estados: {"done": 38, "running": 1, "queued": 11}
+2026-11-15T03:48:07.801628+00:00 workers= 1 ; t=41.456s ; estados: {"done": 39, "running": 1, "queued": 10}
+2026-11-15T03:48:09.324041+00:00 workers= 1 ; t=42.978s ; estados: {"done": 40, "running": 1, "queued": 9}
+2026-11-15T03:48:10.830683+00:00 workers= 1 ; t=44.485s ; estados: {"done": 42, "queued": 7, "running": 1}
+2026-11-15T03:48:12.320358+00:00 workers= 1 ; t=45.974s ; estados: {"done": 43, "queued": 6, "running": 1}
+2026-11-15T03:48:14.012747+00:00 workers= 1 ; t=47.667s ; estados: {"done": 45, "queued": 4, "running": 1}
+2026-11-15T03:48:16.063603+00:00 workers= 1 ; t=49.718s ; estados: {"done": 47, "running": 1, "queued": 2}
+2026-11-15T03:48:17.670839+00:00 workers= 1 ; t=51.325s ; estados: {"done": 49, "running": 1}
+2026-11-15T03:48:19.195662+00:00 workers= 1 ; t=52.850s ; estados: {"done": 50}
+2026-11-15T03:48:21.357588+00:00 Resultado detallado guardado: /home/arqweb/F7-C2-export/workers-1-0a3db9c7e033w1.json
+2026-11-15T03:48:19.204843+00:00 COHORTE COMPLETA: 1 workers; 50/50 done; 52.856 s; 56.76 jobs/min normalizados.
+2026-11-15T03:48:24.727932+00:00 FASE F7-E7: 3 worker(s); misma pagina 3, PDF y 50 trabajos.
+ID             NAME                  IMAGE                                       NODE        DESIRED STATE   CURRENT STATE           ERROR     PORTS
+vd42awrmnele   cna_export_worker.1   cna-export-svc:1.0.0-a151dc4-e9c7ee889430   cna-node1   Running         Running 2 hours ago               
+tlhg85jqw8nj   cna_export_worker.2   cna-export-svc:1.0.0-a151dc4-e9c7ee889430   cna-node1   Running         Running 5 seconds ago             
+mw0oy4upjkbe   cna_export_worker.3   cna-export-svc:1.0.0-a151dc4-e9c7ee889430   cna-node1   Running         Running 5 seconds ago
+2026-11-15T03:49:03.080842+00:00 F7-E7 PREPARACION: workers esperados: 3 ; 50 jobs PDF de pagina 3.
+2026-11-15T03:49:05.403635+00:00 Workers /readyz HTTP 200: ["10.0.1.44", "10.0.1.61", "10.0.1.63"]
+2026-11-15T03:49:05.404173+00:00 CARGA EXPORT ACTIVA: workers= 3 ; rafaga 50 jobs, 5 conexiones de envio.
+2026-11-15T03:49:06.664556+00:00 50 POST confirmados con HTTP 202; encolado en 1.260 s.
+2026-11-15T03:49:07.780568+00:00 workers= 3 ; t=2.376s ; estados: {"running": 3, "queued": 47}
+2026-11-15T03:49:09.757495+00:00 workers= 3 ; t=4.353s ; estados: {"done": 5, "running": 3, "queued": 42}
+2026-11-15T03:49:11.286922+00:00 workers= 3 ; t=5.883s ; estados: {"done": 8, "running": 3, "queued": 39}
+2026-11-15T03:49:13.035753+00:00 workers= 3 ; t=7.631s ; estados: {"done": 10, "queued": 37, "running": 3}
+2026-11-15T03:49:14.707238+00:00 workers= 3 ; t=9.303s ; estados: {"done": 13, "running": 3, "queued": 34}
+2026-11-15T03:49:16.412669+00:00 workers= 3 ; t=11.008s ; estados: {"done": 16, "running": 3, "queued": 31}
+2026-11-15T03:49:17.943781+00:00 workers= 3 ; t=12.539s ; estados: {"done": 19, "running": 3, "queued": 28}
+2026-11-15T03:49:19.477919+00:00 workers= 3 ; t=14.074s ; estados: {"done": 21, "running": 3, "queued": 26}
+2026-11-15T03:49:21.306243+00:00 workers= 3 ; t=15.902s ; estados: {"done": 24, "running": 3, "queued": 23}
+2026-11-15T03:49:23.319193+00:00 workers= 3 ; t=17.915s ; estados: {"done": 27, "running": 3, "queued": 20}
+2026-11-15T03:49:25.212823+00:00 workers= 3 ; t=19.808s ; estados: {"done": 30, "running": 3, "queued": 17}
+2026-11-15T03:49:26.788931+00:00 workers= 3 ; t=21.385s ; estados: {"done": 33, "running": 3, "queued": 14}
+2026-11-15T03:49:28.321626+00:00 workers= 3 ; t=22.917s ; estados: {"done": 35, "running": 3, "queued": 12}
+2026-11-15T03:49:29.769726+00:00 workers= 3 ; t=24.365s ; estados: {"done": 37, "running": 3, "queued": 10}
+2026-11-15T03:49:31.514293+00:00 workers= 3 ; t=26.110s ; estados: {"done": 40, "running": 3, "queued": 7}
+2026-11-15T03:49:33.050736+00:00 workers= 3 ; t=27.646s ; estados: {"done": 43, "running": 3, "queued": 4}
+2026-11-15T03:49:34.538317+00:00 workers= 3 ; t=29.134s ; estados: {"done": 45, "running": 3, "queued": 2}
+2026-11-15T03:49:36.039383+00:00 workers= 3 ; t=30.635s ; estados: {"done": 48, "running": 2}
+2026-11-15T03:49:37.613604+00:00 workers= 3 ; t=32.209s ; estados: {"done": 50}
+2026-11-15T03:49:38.540954+00:00 Resultado detallado guardado: /home/arqweb/F7-C2-export/workers-3-0a3db9c7e033w3.json
+2026-11-15T03:49:37.634011+00:00 COHORTE COMPLETA: 3 workers; 50/50 done; 32.215 s; 93.12 jobs/min normalizados.
+2026-11-15T03:49:41.898305+00:00 Restaurando export-worker a una replica...
+RESUMEN PARA CAPTURA F7-E7 - EXPORTACION
+Workers  Jobs  Done  Failed  Segundos cohorte  Jobs/min normalizados  Done observado <=60s
+1        50    50    0       52.856            56.76                   50
+3        50    50    0       32.215            93.12                   50
+2026-11-15T03:49:47.275880+00:00 Jobs/min = completados / duracion de la cohorte * 60; no es una medicion sostenida de un minuto.
+2026-11-15T03:49:47.275909+00:00 Transporte: API privada overlay; la comparacion de busquedas F7-E6 uso HTTPS por gateway.
+2026-11-15T03:49:47.275919+00:00 PASS F7-E7: 50 exportaciones con 1 worker y 50 con 3, colas drenadas; una replica restaurada.
+2026-11-15T03:49:47.275931+00:00 Resultados publicables: /home/arqweb/F7-C2-export

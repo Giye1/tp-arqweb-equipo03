@@ -1,0 +1,37 @@
+2026-11-15T03:47:23.213735+00:00 F7-E7 PREPARACION: workers esperados: 1 ; 50 jobs PDF de pagina 3.
+2026-11-15T03:47:26.345569+00:00 Workers /readyz HTTP 200: ["10.0.1.44"]
+2026-11-15T03:47:26.345638+00:00 CARGA EXPORT ACTIVA: workers= 1 ; rafaga 50 jobs, 5 conexiones de envio.
+2026-11-15T03:47:27.963877+00:00 50 POST confirmados con HTTP 202; encolado en 1.618 s.
+2026-11-15T03:47:28.577479+00:00 workers= 1 ; t=2.229s ; estados: {"done": 1, "running": 1, "queued": 48}
+2026-11-15T03:47:30.708553+00:00 workers= 1 ; t=4.363s ; estados: {"done": 2, "queued": 47, "running": 1}
+2026-11-15T03:47:32.231332+00:00 workers= 1 ; t=5.886s ; estados: {"done": 4, "running": 1, "queued": 45}
+2026-11-15T03:47:33.711556+00:00 workers= 1 ; t=7.366s ; estados: {"done": 6, "queued": 43, "running": 1}
+2026-11-15T03:47:35.379071+00:00 workers= 1 ; t=9.033s ; estados: {"done": 7, "queued": 42, "running": 1}
+2026-11-15T03:47:36.849070+00:00 workers= 1 ; t=10.503s ; estados: {"done": 9, "running": 1, "queued": 40}
+2026-11-15T03:47:38.351600+00:00 workers= 1 ; t=12.005s ; estados: {"done": 10, "queued": 39, "running": 1}
+2026-11-15T03:47:39.875792+00:00 workers= 1 ; t=13.530s ; estados: {"done": 12, "running": 1, "queued": 37}
+2026-11-15T03:47:41.871825+00:00 workers= 1 ; t=15.526s ; estados: {"done": 14, "running": 1, "queued": 35}
+2026-11-15T03:47:43.541719+00:00 workers= 1 ; t=17.196s ; estados: {"done": 16, "queued": 33, "running": 1}
+2026-11-15T03:47:45.279854+00:00 workers= 1 ; t=18.934s ; estados: {"done": 18, "queued": 32}
+2026-11-15T03:47:46.740644+00:00 workers= 1 ; t=20.395s ; estados: {"done": 19, "running": 1, "queued": 30}
+2026-11-15T03:47:48.226253+00:00 workers= 1 ; t=21.880s ; estados: {"done": 20, "running": 1, "queued": 29}
+2026-11-15T03:47:49.755195+00:00 workers= 1 ; t=23.409s ; estados: {"done": 22, "running": 1, "queued": 27}
+2026-11-15T03:47:51.309141+00:00 workers= 1 ; t=24.963s ; estados: {"done": 24, "running": 1, "queued": 25}
+2026-11-15T03:47:53.441625+00:00 workers= 1 ; t=27.096s ; estados: {"done": 25, "running": 1, "queued": 24}
+2026-11-15T03:47:54.959857+00:00 workers= 1 ; t=28.614s ; estados: {"done": 27, "running": 1, "queued": 22}
+2026-11-15T03:47:56.506400+00:00 workers= 1 ; t=30.160s ; estados: {"done": 29, "queued": 21}
+2026-11-15T03:47:58.060568+00:00 workers= 1 ; t=31.715s ; estados: {"done": 30, "running": 1, "queued": 19}
+2026-11-15T03:47:59.727187+00:00 workers= 1 ; t=33.381s ; estados: {"done": 31, "running": 2, "queued": 17}
+2026-11-15T03:48:01.206704+00:00 workers= 1 ; t=34.861s ; estados: {"done": 33, "running": 1, "queued": 16}
+2026-11-15T03:48:02.775187+00:00 workers= 1 ; t=36.429s ; estados: {"done": 34, "running": 1, "queued": 15}
+2026-11-15T03:48:04.324663+00:00 workers= 1 ; t=37.979s ; estados: {"done": 36, "queued": 13, "running": 1}
+2026-11-15T03:48:06.109904+00:00 workers= 1 ; t=39.763s ; estados: {"done": 38, "running": 1, "queued": 11}
+2026-11-15T03:48:07.801628+00:00 workers= 1 ; t=41.456s ; estados: {"done": 39, "running": 1, "queued": 10}
+2026-11-15T03:48:09.324041+00:00 workers= 1 ; t=42.978s ; estados: {"done": 40, "running": 1, "queued": 9}
+2026-11-15T03:48:10.830683+00:00 workers= 1 ; t=44.485s ; estados: {"done": 42, "queued": 7, "running": 1}
+2026-11-15T03:48:12.320358+00:00 workers= 1 ; t=45.974s ; estados: {"done": 43, "queued": 6, "running": 1}
+2026-11-15T03:48:14.012747+00:00 workers= 1 ; t=47.667s ; estados: {"done": 45, "queued": 4, "running": 1}
+2026-11-15T03:48:16.063603+00:00 workers= 1 ; t=49.718s ; estados: {"done": 47, "running": 1, "queued": 2}
+2026-11-15T03:48:17.670839+00:00 workers= 1 ; t=51.325s ; estados: {"done": 49, "running": 1}
+2026-11-15T03:48:19.195662+00:00 workers= 1 ; t=52.850s ; estados: {"done": 50}
+2026-11-15T03:48:19.204843+00:00 COHORTE COMPLETA: 1 workers; 50/50 done; 52.856 s; 56.76 jobs/min normalizados.

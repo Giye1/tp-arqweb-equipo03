@@ -1,0 +1,14 @@
+Extracto aportado por el equipo desde arqwebserver:
+ANTES: 20 creaciones registradas; consumidor durable sin mensajes pendientes. Secuencia: 28
+2026-11-15T00:17:45.247352+00:00 Restauracion de S2 solicitada: una replica.
+File /home/arqweb/x2-audit-manager.py, line 232:
+stopped = json.loads(docker('inspect', '--type', 'task', original_tasks[0]))[0]['Status']['State']
+subprocess.CalledProcessError: docker inspect --type task x6pu7we0fgscv2chdbwo637qs returned non-zero exit status 1.
+
+La pausa se solicito, pero fallo su verificacion antes de iniciar el temporizador
+y antes del bucle de 20 ediciones. finally solicito restaurar una replica.
+No se recibio stderr de ese docker inspect: no se atribuye una causa mas especifica.
+Correccion preparada: consultar docker service ps actual hasta no tener tareas
+activas, sin depender de inspeccionar el ID de una tarea anterior.
+Resultado X2 sigue pendiente; las mismas paginas pueden reutilizarse si conservan
+su contenido inicial, condicion que valida --reuse-existing por REST.

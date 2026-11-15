@@ -1,0 +1,29 @@
+X4 - LECTURA DEL REGISTRO GUARDADO (NO ES UN ENSAYO NUEVO)
+Fuentes: F7-E4-x4-caida-vm2.txt, F7-E4-x4-readyz-posterior.txt
+
+2026-11-15T01:24:33.757267+00:00 ANTES: diez contenedores healthy; boot_id VM-2: 2c7dc9a0-54c6-4e53-8afd-84f27dfe255f
+2026-11-15T01:25:37.491644+00:00 CAIDA CONFIRMADA: nodo Down; servicios privados inaccesibles; observacion del monolito continua.
+2026-11-15T01:29:12.637262+00:00 Nodo VM-2: ready ; readyz: {"search": 200, "audit": 503, "export": 200, "media": 200, "bridge": 200} ; diez tareas Running: True
+2026-11-15T01:29:12.998131+00:00 DESPUES: nuevo boot_id: 26141676-e0a8-41b6-9126-ee7e5b6a55c4
+2026-11-15T01:29:12.998761+00:00 cna_audit c9f0a859f433 healthy
+2026-11-15T01:29:12.998967+00:00 cna_bridge 0d5f6893f780 healthy
+2026-11-15T01:29:12.999085+00:00 cna_export 4cb1c3c1f7e2 healthy
+2026-11-15T01:29:12.999187+00:00 cna_export_redis 5c0cf17b724b healthy
+2026-11-15T01:29:13.000122+00:00 cna_export_worker 1e4876685020 healthy
+2026-11-15T01:29:13.001122+00:00 cna_media 858c2594880a healthy
+2026-11-15T01:29:13.001159+00:00 cna_minio 29ea6222ead2 healthy
+2026-11-15T01:29:13.001174+00:00 cna_nats c728a0a3750d healthy
+2026-11-15T01:29:13.001642+00:00 cna_postgres ef639b7186ac healthy
+2026-11-15T01:29:13.001735+00:00 cna_search 14114c724def healthy
+2026-11-15T01:29:13.003666+00:00 MONOLITO_HTTP_200_MUESTRAS= 70
+2026-11-15T01:29:13.003741+00:00 RECUPERACION_DESDE_MARCA_PREVIA_ENCENDIDO_SEGUNDOS=174.870
+2026-11-15T01:29:13.003785+00:00 VENTANA_DOWN_HASTA_CONVERGENCIA_SEGUNDOS=215.388
+2026-11-15T01:29:13.003798+00:00 PASS X4 / F7-E4 / CA-5: VM-2 reiniciada, BookStack disponible y diez servicios recuperados sin intervencion manual en Docker.
+
+SALVEDAD: ultimo readyz de auditoria 503; tiempo de 174.870 s hasta diez healthy.
+COMPROBACION POSTERIOR COMUNICADA, SIN FECHA/HORA (no altera la medicion anterior):
+8081: HTTP 200 {"status":"ready","service":"search-svc"}
+8082: HTTP 200 {"status":"ready","service":"audit-svc"}
+8083: HTTP 200 {"status":"ready","service":"export-svc"}
+8084: HTTP 200 {"status":"ready","service":"media-svc"}
+8085: HTTP 200 {"status":"ready","service":"event-bridge"}

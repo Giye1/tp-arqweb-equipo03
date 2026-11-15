@@ -1,0 +1,24 @@
+2026-11-15T03:49:03.080842+00:00 F7-E7 PREPARACION: workers esperados: 3 ; 50 jobs PDF de pagina 3.
+2026-11-15T03:49:05.403635+00:00 Workers /readyz HTTP 200: ["10.0.1.44", "10.0.1.61", "10.0.1.63"]
+2026-11-15T03:49:05.404173+00:00 CARGA EXPORT ACTIVA: workers= 3 ; rafaga 50 jobs, 5 conexiones de envio.
+2026-11-15T03:49:06.664556+00:00 50 POST confirmados con HTTP 202; encolado en 1.260 s.
+2026-11-15T03:49:07.780568+00:00 workers= 3 ; t=2.376s ; estados: {"running": 3, "queued": 47}
+2026-11-15T03:49:09.757495+00:00 workers= 3 ; t=4.353s ; estados: {"done": 5, "running": 3, "queued": 42}
+2026-11-15T03:49:11.286922+00:00 workers= 3 ; t=5.883s ; estados: {"done": 8, "running": 3, "queued": 39}
+2026-11-15T03:49:13.035753+00:00 workers= 3 ; t=7.631s ; estados: {"done": 10, "queued": 37, "running": 3}
+2026-11-15T03:49:14.707238+00:00 workers= 3 ; t=9.303s ; estados: {"done": 13, "running": 3, "queued": 34}
+2026-11-15T03:49:16.412669+00:00 workers= 3 ; t=11.008s ; estados: {"done": 16, "running": 3, "queued": 31}
+2026-11-15T03:49:17.943781+00:00 workers= 3 ; t=12.539s ; estados: {"done": 19, "running": 3, "queued": 28}
+2026-11-15T03:49:19.477919+00:00 workers= 3 ; t=14.074s ; estados: {"done": 21, "running": 3, "queued": 26}
+2026-11-15T03:49:21.306243+00:00 workers= 3 ; t=15.902s ; estados: {"done": 24, "running": 3, "queued": 23}
+2026-11-15T03:49:23.319193+00:00 workers= 3 ; t=17.915s ; estados: {"done": 27, "running": 3, "queued": 20}
+2026-11-15T03:49:25.212823+00:00 workers= 3 ; t=19.808s ; estados: {"done": 30, "running": 3, "queued": 17}
+2026-11-15T03:49:26.788931+00:00 workers= 3 ; t=21.385s ; estados: {"done": 33, "running": 3, "queued": 14}
+2026-11-15T03:49:28.321626+00:00 workers= 3 ; t=22.917s ; estados: {"done": 35, "running": 3, "queued": 12}
+2026-11-15T03:49:29.769726+00:00 workers= 3 ; t=24.365s ; estados: {"done": 37, "running": 3, "queued": 10}
+2026-11-15T03:49:31.514293+00:00 workers= 3 ; t=26.110s ; estados: {"done": 40, "running": 3, "queued": 7}
+2026-11-15T03:49:33.050736+00:00 workers= 3 ; t=27.646s ; estados: {"done": 43, "running": 3, "queued": 4}
+2026-11-15T03:49:34.538317+00:00 workers= 3 ; t=29.134s ; estados: {"done": 45, "running": 3, "queued": 2}
+2026-11-15T03:49:36.039383+00:00 workers= 3 ; t=30.635s ; estados: {"done": 48, "running": 2}
+2026-11-15T03:49:37.613604+00:00 workers= 3 ; t=32.209s ; estados: {"done": 50}
+2026-11-15T03:49:37.634011+00:00 COHORTE COMPLETA: 3 workers; 50/50 done; 32.215 s; 93.12 jobs/min normalizados.

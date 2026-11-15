@@ -1,0 +1,15 @@
+X2 - LECTURA DEL REGISTRO GUARDADO (NO ES UN ENSAYO NUEVO)
+Fuentes: F7-E2-x2-auditoria.txt
+
+Nodo: arqwebserver
+2026-11-15T00:23:47.340863+00:00 C1/X2 - F7-E2 / P50; ensayo: 8fb0c90f9a52
+ANTES: 20 creaciones registradas; consumidor durable sin mensajes pendientes. Secuencia: 28
+2026-11-15T00:24:27.303195+00:00 S2 DETENIDO. Inicio de ventana de 120 s.
+2026-11-15T00:26:27.382244+00:00 Restauracion de S2 solicitada: una replica.
+Duracion de pausa hasta solicitud de reactivacion: 120.002 s.
+DESPUES: 20/20 eventos confirmados en PostgreSQL, request_id y actor coincidentes; cero perdidos.
+Cola durable: pendientes=0; sin ACK=0; ACK floor=48
+RECUPERACION_CONFIRMADA_SEGUNDOS=17.816
+Medida desde solicitud de reactivar S2 hasta confirmar los 20 registros y ACK; incluye arranque del observador.
+2026-11-15T00:26:45.121092+00:00
+PASS X2 / F7-E2 / CA-6: S2 detenido 120 s, 20 paginas editadas, 20 eventos recuperados, cero perdida.

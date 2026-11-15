@@ -1,0 +1,47 @@
+Nodo: cna-node1
+2026-11-14T23:43:17.277063+00:00
+C1/X1 - F7-E1 / P49
+Hipotesis: matar S1 produce 503 JSON en busqueda, sin impedir login de BookStack;
+Swarm crea otro contenedor y la busqueda vuelve a HTTP 200 automaticamente.
+MTTR HTTP: desde invocacion de docker kill hasta fin de la primera consulta 200 valida
+con contenedor de reemplazo. Se mide con reloj monotonic; incluye el tiempo del comando.
+ANTES: login HTTP 200 ; busqueda HTTP 200
+TLS 1.3; CA y nombres verificados. Credencial solo en memoria, sin imprimir.
+Contenedor original: acd9b9b4eef7 ; tarea: cna_search.1.cl877k62hjjl0rwo3d9s7sl6c
+2026-11-14T23:43:18.169192+00:00 COMANDO: sudo docker kill acd9b9b4eef7
+2026-11-14T23:43:18.893589+00:00 docker kill terminado; no se ordena ningun reinicio manual.
+2026-11-14T23:43:18.984965+00:00 t=0.744s login=200 search=503
+503 observado: {"error": {"code": "service_unavailable", "message": "Servicio temporalmente no disponible.", "request_id": "3f63fe8e8a5879285541ce895041e1d3"}}
+2026-11-14T23:43:19.543447+00:00 t=1.330s login=200 search=503
+2026-11-14T23:43:20.098205+00:00 t=1.891s login=200 search=503
+2026-11-14T23:43:20.651298+00:00 t=2.444s login=200 search=503
+2026-11-14T23:43:21.216977+00:00 t=3.002s login=200 search=503
+2026-11-14T23:43:21.771645+00:00 t=3.560s login=200 search=503
+2026-11-14T23:43:22.326849+00:00 t=4.117s login=200 search=503
+2026-11-14T23:43:22.883744+00:00 t=4.672s login=200 search=503
+2026-11-14T23:43:23.434011+00:00 t=5.230s login=200 search=503
+2026-11-14T23:43:23.996084+00:00 t=5.785s login=200 search=503
+2026-11-14T23:43:24.556172+00:00 t=6.344s login=200 search=503
+2026-11-14T23:43:25.108493+00:00 t=6.901s login=200 search=503
+2026-11-14T23:43:25.663864+00:00 t=7.458s login=200 search=503
+2026-11-14T23:43:26.222970+00:00 t=8.008s login=200 search=503
+2026-11-14T23:43:26.772847+00:00 t=8.570s login=200 search=503
+2026-11-14T23:43:27.340201+00:00 t=9.117s login=200 search=503
+2026-11-14T23:43:27.894174+00:00 t=9.690s login=200 search=503
+2026-11-14T23:43:28.454242+00:00 t=10.241s login=200 search=503
+2026-11-14T23:43:29.006974+00:00 t=10.804s login=200 search=503
+2026-11-14T23:43:29.566144+00:00 t=11.351s login=200 search=503
+2026-11-14T23:43:30.129565+00:00 t=11.916s login=200 search=503
+2026-11-14T23:43:30.683581+00:00 t=12.477s login=200 search=503
+2026-11-14T23:43:31.237027+00:00 t=13.033s login=200 search=503
+2026-11-14T23:43:31.807467+00:00 t=13.588s login=200 search=503
+2026-11-14T23:43:32.375372+00:00 t=14.158s login=200 search=503
+2026-11-14T23:43:33.882595+00:00 t=15.713s login=200 search=200
+Disponibilidad HTTP recuperada: 15.713 s desde docker kill.
+Contenedor nuevo: c37b91001717 ; tarea: cna_search.1.1j721yyyyi46ba4boeadaqq0y
+Reemplazo healthy y /readyz HTTP 200 a los 18.885 s.
+RESULTADO: login HTTP 200 en 26 muestras posteriores al fallo.
+MTTR_HTTP_SEGUNDOS=15.713
+2026-11-14T23:43:37.057055+00:00
+PASS X1 / F7-E1: docker kill real, 503 JSON, monolito disponible y recreacion automatica.
+No se modificaron configuraciones, replicas, imagenes ni contenido de BookStack.

@@ -1,0 +1,14 @@
+Salida comunicada por el usuario: 2026-11-15T01:11:22 UTC.
+Preparando dos workers con la imagen existente; al salir se restaura uno.
+F7-E3 / X3: muerte de worker durante una exportacion PDF real.
+Limites activos MiB: 2240 ; RAM disponible MiB: 1182
+UnboundLocalError en class HTTPS(http.client.HTTPSConnection):
+cannot access local variable 'http' where it is not associated with a value
+Restaurando S3 worker a una replica...
+S3 worker: una replica. No se cambiaron imagenes, secretos ni contenido de BookStack.
+AssertionError: X3 no completo; revisar la salida anterior.
+
+Incidencia del controlador de ensayo, antes de POST /v2/exports y SIGKILL.
+Causa: def http dentro de main ocultaba el modulo http en todo ese ambito.
+Correccion: renombrar la funcion local request_json y sus llamadas.
+No se acredita X3 con esta salida. Este archivo es un extracto transcrito.

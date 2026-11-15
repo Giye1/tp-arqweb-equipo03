@@ -1,0 +1,8 @@
+Consulta de solo lectura recibida desde cna-node1, sin timestamp.
+tc: /usr/sbin/tc
+nsenter: /usr/bin/nsenter
+Ruta desde el namespace de S1:
+192.168.145.129 via 172.18.0.1 dev eth1 src 172.18.0.5 uid 0
+qdisc noqueue en lo, eth0 y eth1.
+No se aplico retardo en esta consulta. El ensayo vuelve a descubrir PID,
+interfaz y direccion porque el perfil temporal recrea el contenedor.

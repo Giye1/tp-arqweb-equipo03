@@ -1,0 +1,23 @@
+X5 - LECTURA DEL REGISTRO GUARDADO (NO ES UN ENSAYO NUEVO)
+Fuentes: F7-E5-x5-latencia.txt, PRE-F7-X5-perfil.txt
+
+2026-11-15T02:10:06.376848+00:00 X5 / F7-E5: tc netem 2000 ms solo en S1 hacia BookStack TCP/443.
+qdisc netem 7a10: parent 7a00:3 limit 1000 delay 2s seed 10345465601059282337
+{"timestamp": "2026-11-15T02:10:09.035554+00:00", "level": "warning", "service": "search-svc", "request_id": "b824707434cdc49f25f46734a2d74a60", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 1, "elapsed_seconds": 1.002}
+{"timestamp": "2026-11-15T02:10:09.035864+00:00", "level": "info", "service": "search-svc", "request_id": "b824707434cdc49f25f46734a2d74a60", "message": "bookstack_retry_backoff", "attempt": 1, "backoff_seconds": 0.5}
+{"timestamp": "2026-11-15T02:10:10.538781+00:00", "level": "info", "service": "search-svc", "request_id": "b824707434cdc49f25f46734a2d74a60", "message": "bookstack_retry_backoff", "attempt": 2, "backoff_seconds": 1.0}
+{"timestamp": "2026-11-15T02:10:12.542796+00:00", "level": "warning", "service": "search-svc", "request_id": "b824707434cdc49f25f46734a2d74a60", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 3, "elapsed_seconds": 1.003}
+{"timestamp": "2026-11-15T02:10:08.188530+00:00", "level": "warning", "service": "search-svc", "request_id": "4c745581b7c669a6eeaa2db854334ac2", "message": "bookstack_concurrency_rejected", "in_flight": 2, "limit": 2}
+{"timestamp": "2026-11-15T02:10:12.691086+00:00", "level": "warning", "service": "search-svc", "request_id": "f4ac881f0e3bc9f958dd75c4c3672e77", "message": "bookstack_circuit_open", "backoff_seconds": 10.0}
+2026-11-15T02:10:13.177183+00:00 Circuito abierto: gateway HTTP 503 en 0.060 s.
+2026-11-15T02:10:13.231200+00:00 RETARDO RETIRADO: interfaz restaurada a noqueue.
+{"timestamp": "2026-11-15T02:10:23.534667+00:00", "level": "info", "service": "search-svc", "request_id": "9a6399c810e967fba3dacf963b0add62", "message": "bookstack_circuit_half_open"}
+{"timestamp": "2026-11-15T02:10:24.073787+00:00", "level": "info", "service": "search-svc", "request_id": "9a6399c810e967fba3dacf963b0add62", "message": "bookstack_circuit_closed"}
+2026-11-15T02:10:25.032758+00:00 Muestras healthz/login 200: 26 ; llamadas admitidas maximas: 2.0 ; limite: 2.
+2026-11-15T02:10:25.032840+00:00 Hilos del proceso antes/maximo/despues: 4 12 4
+2026-11-15T02:10:25.032876+00:00 RECUPERACION_TRAS_RETIRAR_NETEM_SEGUNDOS=11.526
+2026-11-15T02:10:25.032884+00:00 PASS X5 / F7-E5: netem real 2 s, timeout, backoff exponencial, circuito y concurrencia limitada; recuperacion sin reiniciar S1.
+
+RESTAURACION POSTERIOR DEL PERFIL EN VM-1:
+2026-11-15T02:15:05.392472+00:00 Variables originales restauradas; imagen X5 conservada.
+2026-11-15T02:15:15.085696+00:00 CIERRE PERFIL X5: parametros originales restaurados y S1 /readyz HTTP 200.

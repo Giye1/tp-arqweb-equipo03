@@ -1,0 +1,19 @@
+Extracto comunicado por el usuario desde arqwebserver.
+2026-11-15T03:49:29.769726+00:00 workers=3; t=24.365s; done=37, running=3, queued=10
+2026-11-15T03:49:31.514293+00:00 workers=3; t=26.110s; done=40, running=3, queued=7
+2026-11-15T03:49:33.050736+00:00 workers=3; t=27.646s; done=43, running=3, queued=4
+2026-11-15T03:49:34.538317+00:00 workers=3; t=29.134s; done=45, running=3, queued=2
+2026-11-15T03:49:36.039383+00:00 workers=3; t=30.635s; done=48, running=2
+2026-11-15T03:49:37.613604+00:00 workers=3; t=32.209s; done=50
+2026-11-15T03:49:37.634011+00:00 COHORTE COMPLETA: 3 workers; 50/50 done; 32.215 s; 93.12 jobs/min normalizados.
+2026-11-15T03:49:41.898305+00:00 Restaurando export-worker a una replica...
+RESUMEN F7-E7:
+Workers  Jobs  Done  Failed  Segundos cohorte  Jobs/min normalizados  Done observado <=60s
+1        50    50    0       52.856            56.76                   50
+3        50    50    0       32.215            93.12                   50
+2026-11-15T03:49:47.275880+00:00 Jobs/min = completados / duracion de la cohorte * 60; no es una medicion sostenida de un minuto.
+2026-11-15T03:49:47.275909+00:00 Transporte: API privada overlay; busquedas F7-E6 por HTTPS/gateway.
+2026-11-15T03:49:47.275919+00:00 PASS F7-E7: 50 exportaciones con 1 worker y 50 con 3, colas drenadas; una replica restaurada.
+Archivos de resultados: /home/arqweb/F7-C2-export en VM-1.
+Detalle fase 3: workers-3-0a3db9c7e033w3.json y CSV asociado.
+Pendiente copiar originales, correlacionar F7-E8 e incorporar cierre C2 a LaTeX.

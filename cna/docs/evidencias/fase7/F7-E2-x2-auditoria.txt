@@ -1,0 +1,89 @@
+Nodo: arqwebserver
+2026-11-15T00:23:47.340863+00:00 C1/X2 - F7-E2 / P50; ensayo: 8fb0c90f9a52
+Hipotesis: 20 ediciones reales quedan pendientes durante 120 s sin S2 y se registran sin perdida al volver.
+Se reutilizara un grupo de 20 paginas X2 ya creadas.
+Libro verificado por API: Pruebas CNA ; ID: 2
+Grupo de paginas existente: edb040c44d20 ; intento nuevo: 8fb0c90f9a52
+Preparacion: pagina 1/20 existente verificada; ID=5
+Preparacion: pagina 2/20 existente verificada; ID=6
+Preparacion: pagina 3/20 existente verificada; ID=7
+Preparacion: pagina 4/20 existente verificada; ID=8
+Preparacion: pagina 5/20 existente verificada; ID=9
+Preparacion: pagina 6/20 existente verificada; ID=10
+Preparacion: pagina 7/20 existente verificada; ID=11
+Preparacion: pagina 8/20 existente verificada; ID=12
+Preparacion: pagina 9/20 existente verificada; ID=13
+Preparacion: pagina 10/20 existente verificada; ID=14
+Preparacion: pagina 11/20 existente verificada; ID=15
+Preparacion: pagina 12/20 existente verificada; ID=16
+Preparacion: pagina 13/20 existente verificada; ID=17
+Preparacion: pagina 14/20 existente verificada; ID=18
+Preparacion: pagina 15/20 existente verificada; ID=19
+Preparacion: pagina 16/20 existente verificada; ID=20
+Preparacion: pagina 17/20 existente verificada; ID=21
+Preparacion: pagina 18/20 existente verificada; ID=22
+Preparacion: pagina 19/20 existente verificada; ID=23
+Preparacion: pagina 20/20 existente verificada; ID=24
+X2_RESULT={"mode": "baseline", "observed_at": "2026-11-15T00:24:20.902997+00:00", "pending": 0, "ack_pending": 0, "ack_floor": 28, "durable": "audit-svc-pages-v1", "ack_policy": "explicit", "base_seq": 28, "initial_pages_recorded": 20}
+
+ANTES: 20 creaciones registradas; consumidor durable sin mensajes pendientes. Secuencia: 28
+2026-11-15T00:24:27.303195+00:00 S2 DETENIDO. Inicio de ventana de 120 s.
+2026-11-15T00:24:28.192671+00:00 DURANTE: edicion 1/20 HTTP 200; page_id=5
+2026-11-15T00:24:28.838797+00:00 DURANTE: edicion 2/20 HTTP 200; page_id=6
+2026-11-15T00:24:29.508843+00:00 DURANTE: edicion 3/20 HTTP 200; page_id=7
+2026-11-15T00:24:30.188475+00:00 DURANTE: edicion 4/20 HTTP 200; page_id=8
+2026-11-15T00:24:30.866336+00:00 DURANTE: edicion 5/20 HTTP 200; page_id=9
+2026-11-15T00:24:31.509149+00:00 DURANTE: edicion 6/20 HTTP 200; page_id=10
+2026-11-15T00:24:32.154363+00:00 DURANTE: edicion 7/20 HTTP 200; page_id=11
+2026-11-15T00:24:32.821136+00:00 DURANTE: edicion 8/20 HTTP 200; page_id=12
+2026-11-15T00:24:33.482035+00:00 DURANTE: edicion 9/20 HTTP 200; page_id=13
+2026-11-15T00:24:34.133068+00:00 DURANTE: edicion 10/20 HTTP 200; page_id=14
+2026-11-15T00:24:34.836336+00:00 DURANTE: edicion 11/20 HTTP 200; page_id=15
+2026-11-15T00:24:35.515688+00:00 DURANTE: edicion 12/20 HTTP 200; page_id=16
+2026-11-15T00:24:36.186876+00:00 DURANTE: edicion 13/20 HTTP 200; page_id=17
+2026-11-15T00:24:36.830098+00:00 DURANTE: edicion 14/20 HTTP 200; page_id=18
+2026-11-15T00:24:37.496415+00:00 DURANTE: edicion 15/20 HTTP 200; page_id=19
+2026-11-15T00:24:38.168877+00:00 DURANTE: edicion 16/20 HTTP 200; page_id=20
+2026-11-15T00:24:38.865683+00:00 DURANTE: edicion 17/20 HTTP 200; page_id=21
+2026-11-15T00:24:39.566412+00:00 DURANTE: edicion 18/20 HTTP 200; page_id=22
+2026-11-15T00:24:40.288391+00:00 DURANTE: edicion 19/20 HTTP 200; page_id=23
+2026-11-15T00:24:40.990753+00:00 DURANTE: edicion 20/20 HTTP 200; page_id=24
+X2_RESULT={"mode": "pending", "observed_at": "2026-11-15T00:24:51.876828+00:00", "pending": 20, "ack_pending": 0, "ack_floor": 28, "durable": "audit-svc-pages-v1", "ack_policy": "explicit", "expected_events": [{"seq": 29, "event": {"type": "bookstack.page.updated", "payload": {"actor": {"id": 1, "name": "Admin"}, "book_id": 2, "page_id": 5, "source_revision": 2}, "version": "1.0", "event_id": "cb1ee27a-f2f2-442c-9faa-fc5b3b108a49", "request_id": "59d572e266b6427bbb4742da22ed90f1", "occurred_at": "2026-11-15T00:24:27.000000Z"}}, {"seq": 30, "event": {"type": "bookstack.page.updated", "payload": {"actor": {"id": 1, "name": "Admin"}, "book_id": 2, "page_id": 6, "source_revision": 2}, "version": "1.0", "event_id": "34ef0771-bb7b-46a9-8690-62a54bc29e50", "request_id": "b326ae3d1d7e447191ca105b08e7c007", "occurred_at": "2026-11-15T00:24:28.000000Z"}}, {"seq": 31, "event": {"type": "bookstack.page.updated", "payload": {"actor": {"id": 1, "name": "Admin"}, "book_id": 2, "page_id": 7, "source_revision": 2}, "version": "1.0", "event_id": "e77d017e-e726-4f1d-8460-ef09124795cb", "request_id": "39726983762142f582c6f5a0a6564345", "occurred_at": "2026-11-15T00:24:29.000000Z"}}, {"seq": 32, "event": {"type": "bookstack.page.updated", "payload": {"actor": {"id": 1, "name": "Admin"}, "book_id": 2, "page_id": 8, "source_revision": 2}, "version": "1.0", "event_id": "d0727c06-e00b-4468-b334-e74d4009af7d", "request_id": "5313ec3d093f47eaa4d8286188c6efc2", "occurred_at": "2026-11-15T00:24:30.000000Z"}}, {"seq": 33, "event": {"type": "bookstack.page.updated", "payload": {"actor": {"id": 1, "name": "Admin"}, "book_id": 2, "page_id": 9, "source_revision": 2}, "version": "1.0", "event_id": "54cf0934-cad9-4465-b586-ee6795b8d57b", "request_id": "1a9637f583a445589f06cb477e40d99e", "occurred_at": "2026-11-15T00:24:30.000000Z"}}, {"seq": 34, "event": {"type": "bookstack.page.updated", "payload": {"actor": {"id": 1, "name": "Admin"}, "book_id": 2, "page_id": 10, "source_revision": 2}, "version": "1.0", "event_id": "2dbb649f-ab98-4700-9557-3d5071968cc9", "request_id": "3d69cd19240048f98a77f5c96bd3888d", "occurred_at": "2026-11-15T00:24:31.000000Z"}}, {"seq": 35, "event": {"type": "bookstack.page.updated", "payload": {"actor": {"id": 1, "name": "Admin"}, "book_id": 2, "page_id": 11, "source_revision": 2}, "version": "1.0", "event_id": "01b7a7cc-6254-4ec0-b55a-adf31f357766", "request_id": "6b080c81c3254fd4985c717086c2d1c7", "occurred_at": "2026-11-15T00:24:32.000000Z"}}, {"seq": 36, "event": {"type": "bookstack.page.updated", "payload": {"actor": {"id": 1, "name": "Admin"}, "book_id": 2, "page_id": 12, "source_revision": 2}, "version": "1.0", "event_id": "0b3edc7d-c713-4bb5-a5f7-9eb1bd634505", "request_id": "2e86bd3297514be988d124be14e2fa24", "occurred_at": "2026-11-15T00:24:32.000000Z"}}, {"seq": 37, "event": {"type": "bookstack.page.updated", "payload": {"actor": {"id": 1, "name": "Admin"}, "book_id": 2, "page_id": 13, "source_revision": 2}, "version": "1.0", "event_id": "e0b530fe-d943-4810-a934-1cafb9f6f1d8", "request_id": "6410114f9d6940f58783f04d6da438bc", "occurred_at": "2026-11-15T00:24:33.000000Z"}}, {"seq": 38, "event": {"type": "bookstack.page.updated", "payload": {"actor": {"id": 1, "name": "Admin"}, "book_id": 2, "page_id": 14, "source_revision": 2}, "version": "1.0", "event_id": "9485c5fa-4ee9-4882-baee-c019356b453e", "request_id": "e3e3949346544e86ab822fdee8a6b2f1", "occurred_at": "2026-11-15T00:24:34.000000Z"}}, {"seq": 39, "event": {"type": "bookstack.page.updated", "payload": {"actor": {"id": 1, "name": "Admin"}, "book_id": 2, "page_id": 15, "source_revision": 2}, "version": "1.0", "event_id": "b1219af9-fe86-48a5-9bc1-7531ac49e7d4", "request_id": "3a59391bc1c94f0f931eecb36ebfcc19", "occurred_at": "2026-11-15T00:24:34.000000Z"}}, {"seq": 40, "event": {"type": "bookstack.page.updated", "payload": {"actor": {"id": 1, "name": "Admin"}, "book_id": 2, "page_id": 16, "source_revision": 2}, "version": "1.0", "event_id": "b551fb38-1765-4976-9291-97f4964b8458", "request_id": "d17c48e59c5746419bc522ecd2ea41fb", "occurred_at": "2026-11-15T00:24:35.000000Z"}}, {"seq": 41, "event": {"type": "bookstack.page.updated", "payload": {"actor": {"id": 1, "name": "Admin"}, "book_id": 2, "page_id": 17, "source_revision": 2}, "version": "1.0", "event_id": "7f0e5a97-462e-4302-ae2d-f3b0fb02105f", "request_id": "10c262d248ac487b9525ef1bcab4c33b", "occurred_at": "2026-11-15T00:24:36.000000Z"}}, {"seq": 42, "event": {"type": "bookstack.page.updated", "payload": {"actor": {"id": 1, "name": "Admin"}, "book_id": 2, "page_id": 18, "source_revision": 2}, "version": "1.0", "event_id": "cb1e4e57-9d5c-4d89-be14-9c4998cec1e1", "request_id": "7a36bf09408d4d05a3b6ff27886c4784", "occurred_at": "2026-11-15T00:24:36.000000Z"}}, {"seq": 43, "event": {"type": "bookstack.page.updated", "payload": {"actor": {"id": 1, "name": "Admin"}, "book_id": 2, "page_id": 19, "source_revision": 2}, "version": "1.0", "event_id": "2dae52ed-7471-446d-ab88-5df2b4f8b9d8", "request_id": "1ce6eac755fc492bb0925c58c2af2c9a", "occurred_at": "2026-11-15T00:24:37.000000Z"}}, {"seq": 44, "event": {"type": "bookstack.page.updated", "payload": {"actor": {"id": 1, "name": "Admin"}, "book_id": 2, "page_id": 20, "source_revision": 2}, "version": "1.0", "event_id": "a85701f7-3047-4041-a35d-c579275e9480", "request_id": "14075bc775df4d7f8ea7bbb036e982c3", "occurred_at": "2026-11-15T00:24:38.000000Z"}}, {"seq": 45, "event": {"type": "bookstack.page.updated", "payload": {"actor": {"id": 1, "name": "Admin"}, "book_id": 2, "page_id": 21, "source_revision": 2}, "version": "1.0", "event_id": "a90e338d-3bbb-4dae-8f64-66d4c8e64506", "request_id": "7cf7456671bb456da9b366d19d429f81", "occurred_at": "2026-11-15T00:24:38.000000Z"}}, {"seq": 46, "event": {"type": "bookstack.page.updated", "payload": {"actor": {"id": 1, "name": "Admin"}, "book_id": 2, "page_id": 22, "source_revision": 2}, "version": "1.0", "event_id": "21a38ab4-f565-4691-92d9-f2303dfe185a", "request_id": "b57848ebc69a4c6ba8bf83f87dcc0102", "occurred_at": "2026-11-15T00:24:39.000000Z"}}, {"seq": 47, "event": {"type": "bookstack.page.updated", "payload": {"actor": {"id": 1, "name": "Admin"}, "book_id": 2, "page_id": 23, "source_revision": 2}, "version": "1.0", "event_id": "bdabd4d7-6d31-4e88-ae1c-5a37af8b03fe", "request_id": "9990603a4b2e47f086057d489a108b9e", "occurred_at": "2026-11-15T00:24:40.000000Z"}}, {"seq": 48, "event": {"type": "bookstack.page.updated", "payload": {"actor": {"id": 1, "name": "Admin"}, "book_id": 2, "page_id": 24, "source_revision": 2}, "version": "1.0", "event_id": "5e6987c2-c7a6-4167-94f1-50f6661180e4", "request_id": "0de802273a7b40c88c5a1f56cde9e0c3", "occurred_at": "2026-11-15T00:24:40.000000Z"}}], "target_events": 20, "recorded_before_resume": 0}
+
+DURANTE: 20 eventos reales en JetStream, 20 paginas distintas, 0 registros de esos eventos en auditoria.
+PENDIENTE: page_id=5 event_id=cb1ee27a-f2f2-442c-9faa-fc5b3b108a49 seq=29 request_id=59d572e266b6427bbb4742da22ed90f1
+PENDIENTE: page_id=6 event_id=34ef0771-bb7b-46a9-8690-62a54bc29e50 seq=30 request_id=b326ae3d1d7e447191ca105b08e7c007
+PENDIENTE: page_id=7 event_id=e77d017e-e726-4f1d-8460-ef09124795cb seq=31 request_id=39726983762142f582c6f5a0a6564345
+PENDIENTE: page_id=8 event_id=d0727c06-e00b-4468-b334-e74d4009af7d seq=32 request_id=5313ec3d093f47eaa4d8286188c6efc2
+PENDIENTE: page_id=9 event_id=54cf0934-cad9-4465-b586-ee6795b8d57b seq=33 request_id=1a9637f583a445589f06cb477e40d99e
+PENDIENTE: page_id=10 event_id=2dbb649f-ab98-4700-9557-3d5071968cc9 seq=34 request_id=3d69cd19240048f98a77f5c96bd3888d
+PENDIENTE: page_id=11 event_id=01b7a7cc-6254-4ec0-b55a-adf31f357766 seq=35 request_id=6b080c81c3254fd4985c717086c2d1c7
+PENDIENTE: page_id=12 event_id=0b3edc7d-c713-4bb5-a5f7-9eb1bd634505 seq=36 request_id=2e86bd3297514be988d124be14e2fa24
+PENDIENTE: page_id=13 event_id=e0b530fe-d943-4810-a934-1cafb9f6f1d8 seq=37 request_id=6410114f9d6940f58783f04d6da438bc
+PENDIENTE: page_id=14 event_id=9485c5fa-4ee9-4882-baee-c019356b453e seq=38 request_id=e3e3949346544e86ab822fdee8a6b2f1
+PENDIENTE: page_id=15 event_id=b1219af9-fe86-48a5-9bc1-7531ac49e7d4 seq=39 request_id=3a59391bc1c94f0f931eecb36ebfcc19
+PENDIENTE: page_id=16 event_id=b551fb38-1765-4976-9291-97f4964b8458 seq=40 request_id=d17c48e59c5746419bc522ecd2ea41fb
+PENDIENTE: page_id=17 event_id=7f0e5a97-462e-4302-ae2d-f3b0fb02105f seq=41 request_id=10c262d248ac487b9525ef1bcab4c33b
+PENDIENTE: page_id=18 event_id=cb1e4e57-9d5c-4d89-be14-9c4998cec1e1 seq=42 request_id=7a36bf09408d4d05a3b6ff27886c4784
+PENDIENTE: page_id=19 event_id=2dae52ed-7471-446d-ab88-5df2b4f8b9d8 seq=43 request_id=1ce6eac755fc492bb0925c58c2af2c9a
+PENDIENTE: page_id=20 event_id=a85701f7-3047-4041-a35d-c579275e9480 seq=44 request_id=14075bc775df4d7f8ea7bbb036e982c3
+PENDIENTE: page_id=21 event_id=a90e338d-3bbb-4dae-8f64-66d4c8e64506 seq=45 request_id=7cf7456671bb456da9b366d19d429f81
+PENDIENTE: page_id=22 event_id=21a38ab4-f565-4691-92d9-f2303dfe185a seq=46 request_id=b57848ebc69a4c6ba8bf83f87dcc0102
+PENDIENTE: page_id=23 event_id=bdabd4d7-6d31-4e88-ae1c-5a37af8b03fe seq=47 request_id=9990603a4b2e47f086057d489a108b9e
+PENDIENTE: page_id=24 event_id=5e6987c2-c7a6-4167-94f1-50f6661180e4 seq=48 request_id=0de802273a7b40c88c5a1f56cde9e0c3
+Esperando que se cumplan los 120 s completos...
+2026-11-15T00:26:27.382244+00:00 Restauracion de S2 solicitada: una replica.
+Duracion de pausa hasta solicitud de reactivacion: 120.002 s.
+Recuperacion: registrados 0/20; pendientes=20; sin ACK=0
+Recuperacion: registrados 2/20; pendientes=10; sin ACK=9
+Recuperacion: registrados 10/20; pendientes=10; sin ACK=0
+Recuperacion: registrados 18/20; pendientes=0; sin ACK=3
+X2_RESULT={"mode": "recovered", "observed_at": "2026-11-15T00:26:42.947911+00:00", "pending": 0, "ack_pending": 0, "ack_floor": 48, "durable": "audit-svc-pages-v1", "ack_policy": "explicit", "processed": 20, "missing": 0, "records": [{"event_id": "cb1ee27a-f2f2-442c-9faa-fc5b3b108a49", "page_id": 5, "request_id": "59d572e266b6427bbb4742da22ed90f1"}, {"event_id": "34ef0771-bb7b-46a9-8690-62a54bc29e50", "page_id": 6, "request_id": "b326ae3d1d7e447191ca105b08e7c007"}, {"event_id": "e77d017e-e726-4f1d-8460-ef09124795cb", "page_id": 7, "request_id": "39726983762142f582c6f5a0a6564345"}, {"event_id": "d0727c06-e00b-4468-b334-e74d4009af7d", "page_id": 8, "request_id": "5313ec3d093f47eaa4d8286188c6efc2"}, {"event_id": "54cf0934-cad9-4465-b586-ee6795b8d57b", "page_id": 9, "request_id": "1a9637f583a445589f06cb477e40d99e"}, {"event_id": "2dbb649f-ab98-4700-9557-3d5071968cc9", "page_id": 10, "request_id": "3d69cd19240048f98a77f5c96bd3888d"}, {"event_id": "01b7a7cc-6254-4ec0-b55a-adf31f357766", "page_id": 11, "request_id": "6b080c81c3254fd4985c717086c2d1c7"}, {"event_id": "0b3edc7d-c713-4bb5-a5f7-9eb1bd634505", "page_id": 12, "request_id": "2e86bd3297514be988d124be14e2fa24"}, {"event_id": "e0b530fe-d943-4810-a934-1cafb9f6f1d8", "page_id": 13, "request_id": "6410114f9d6940f58783f04d6da438bc"}, {"event_id": "9485c5fa-4ee9-4882-baee-c019356b453e", "page_id": 14, "request_id": "e3e3949346544e86ab822fdee8a6b2f1"}, {"event_id": "b1219af9-fe86-48a5-9bc1-7531ac49e7d4", "page_id": 15, "request_id": "3a59391bc1c94f0f931eecb36ebfcc19"}, {"event_id": "b551fb38-1765-4976-9291-97f4964b8458", "page_id": 16, "request_id": "d17c48e59c5746419bc522ecd2ea41fb"}, {"event_id": "7f0e5a97-462e-4302-ae2d-f3b0fb02105f", "page_id": 17, "request_id": "10c262d248ac487b9525ef1bcab4c33b"}, {"event_id": "cb1e4e57-9d5c-4d89-be14-9c4998cec1e1", "page_id": 18, "request_id": "7a36bf09408d4d05a3b6ff27886c4784"}, {"event_id": "2dae52ed-7471-446d-ab88-5df2b4f8b9d8", "page_id": 19, "request_id": "1ce6eac755fc492bb0925c58c2af2c9a"}, {"event_id": "a85701f7-3047-4041-a35d-c579275e9480", "page_id": 20, "request_id": "14075bc775df4d7f8ea7bbb036e982c3"}, {"event_id": "a90e338d-3bbb-4dae-8f64-66d4c8e64506", "page_id": 21, "request_id": "7cf7456671bb456da9b366d19d429f81"}, {"event_id": "21a38ab4-f565-4691-92d9-f2303dfe185a", "page_id": 22, "request_id": "b57848ebc69a4c6ba8bf83f87dcc0102"}, {"event_id": "bdabd4d7-6d31-4e88-ae1c-5a37af8b03fe", "page_id": 23, "request_id": "9990603a4b2e47f086057d489a108b9e"}, {"event_id": "5e6987c2-c7a6-4167-94f1-50f6661180e4", "page_id": 24, "request_id": "0de802273a7b40c88c5a1f56cde9e0c3"}]}
+
+DESPUES: 20/20 eventos confirmados en PostgreSQL, request_id y actor coincidentes; cero perdidos.
+Cola durable: pendientes=0; sin ACK=0; ACK floor=48
+RECUPERACION_CONFIRMADA_SEGUNDOS=17.816
+Medida desde solicitud de reactivar S2 hasta confirmar los 20 registros y ACK; incluye arranque del observador.
+2026-11-15T00:26:45.121092+00:00
+PASS X2 / F7-E2 / CA-6: S2 detenido 120 s, 20 paginas editadas, 20 eventos recuperados, cero perdida.
+Las paginas de prueba quedan identificadas por X2-edb040c44d20. Token temporal solo en memoria.

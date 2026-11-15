@@ -1,0 +1,11 @@
+Comprobacion posterior comunicada por el usuario; salida sin fecha/hora.
+Origen del prompt: arqweb@arqwebserver (VM-1).
+curl a http://192.168.145.130:<puerto>/readyz:
+8081: HTTP 200 {"status":"ready","service":"search-svc"}
+8082: HTTP 200 {"status":"ready","service":"audit-svc"}
+8083: HTTP 200 {"status":"ready","service":"export-svc"}
+8084: HTTP 200 {"status":"ready","service":"media-svc"}
+8085: HTTP 200 {"status":"ready","service":"event-bridge"}
+No se reiniciaron servicios como parte de esta comprobacion.
+Esta salida confirma readiness posterior; no modifica la ultima muestra
+503 de auditoria del ensayo ni extiende la medicion original a este instante.

@@ -1,0 +1,7 @@
+Extracto recibido desde cna-node1, 15/11/2026 UTC.
+2026-11-15T02:58:53.284888+00:00 PREPARACION C2: autenticacion nativa y lectura S1; sin carga ni cambios de permisos.
+2026-11-15T02:59:41.550753+00:00 Busqueda nativa: HTTP 200, sin redireccion al login; enlace de pagina de control encontrado.
+2026-11-15T02:59:42.185520+00:00 S1 por gateway: HTTP 200; pagina 3/beta encontrada. TLS 1.3, CA y nombres verificados en ambas comprobaciones.
+2026-11-15T02:59:42.185614+00:00 Sesion temporal privada en /run/cna-c2/native-cookies.txt, accesible solo a root; no copiar al repositorio.
+2026-11-15T02:59:42.185676+00:00 No se guardaron contrasenas ni se imprimieron cookies o claves API.
+2026-11-15T02:59:42.185688+00:00 PASS preparacion C2: ambas busquedas autenticas listas. F7-E6 y la carga c=10/c=50 aun pendientes.

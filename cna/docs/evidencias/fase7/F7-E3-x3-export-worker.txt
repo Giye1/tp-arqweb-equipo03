@@ -1,0 +1,88 @@
+Preparando dos workers con la imagen existente; al salir se restaura uno.
+X3 en ejecucion: esperando el fallo y la recuperacion automatica...
+X3 en ejecucion: esperando el fallo y la recuperacion automatica...
+X3 en ejecucion: esperando el fallo y la recuperacion automatica...
+X3 en ejecucion: esperando el fallo y la recuperacion automatica...
+X3 en ejecucion: esperando el fallo y la recuperacion automatica...
+X3 en ejecucion: esperando el fallo y la recuperacion automatica...
+X3 en ejecucion: esperando el fallo y la recuperacion automatica...
+X3 en ejecucion: esperando el fallo y la recuperacion automatica...
+X3 en ejecucion: esperando el fallo y la recuperacion automatica...
+X3 en ejecucion: esperando el fallo y la recuperacion automatica...
+X3 en ejecucion: esperando el fallo y la recuperacion automatica...
+X3 en ejecucion: esperando el fallo y la recuperacion automatica...
+X3 en ejecucion: esperando el fallo y la recuperacion automatica...
+X3 en ejecucion: esperando el fallo y la recuperacion automatica...
+2026-11-15T01:13:23.575007+00:00 F7-E3 / X3: muerte de worker durante una exportacion PDF real.
+2026-11-15T01:13:23.868670+00:00 Limites activos MiB: 2240 ; RAM disponible MiB: 1195
+2026-11-15T01:13:27.229908+00:00 POST HTTP 202; job_id: 946638b7-825e-4c77-9fd3-790d2a2f84d9 ; libro: 2 ; request_id: d156eddb418a81ec089f6bbbac74efa9
+2026-11-15T01:13:28.792555+00:00 SIGKILL real por Docker Engine; worker: 8db6f8a842dc ; estado previo: running.
+2026-11-15T01:13:30.181786+00:00 Mensaje pendiente: 1794705207131-0 ; entregas: 1 ; intentos job: 1
+2026-11-15T01:13:30.183018+00:00 Esperando reclamacion automatica de la cola; la reserva configurada suele ser de 120 s.
+2026-11-15T01:13:32.202130+00:00 t=4.506s job: running
+2026-11-15T01:13:34.225385+00:00 t=6.529s job: running
+2026-11-15T01:13:36.266182+00:00 t=8.570s job: running
+2026-11-15T01:13:38.293922+00:00 t=10.598s job: running
+2026-11-15T01:13:40.347844+00:00 t=12.651s job: running
+2026-11-15T01:13:42.371261+00:00 t=14.675s job: running
+2026-11-15T01:13:44.394066+00:00 t=16.698s job: running
+2026-11-15T01:13:46.419970+00:00 t=18.724s job: running
+2026-11-15T01:13:48.440072+00:00 t=20.744s job: running
+2026-11-15T01:13:50.459465+00:00 t=22.763s job: running
+2026-11-15T01:13:52.477172+00:00 t=24.781s job: running
+2026-11-15T01:13:54.493246+00:00 t=26.797s job: running
+2026-11-15T01:13:56.508839+00:00 t=28.812s job: running
+2026-11-15T01:13:58.524620+00:00 t=30.828s job: running
+2026-11-15T01:14:00.543034+00:00 t=32.847s job: running
+2026-11-15T01:14:02.560481+00:00 t=34.864s job: running
+2026-11-15T01:14:04.579625+00:00 t=36.883s job: running
+2026-11-15T01:14:06.596956+00:00 t=38.901s job: running
+2026-11-15T01:14:08.618036+00:00 t=40.922s job: running
+2026-11-15T01:14:10.634046+00:00 t=42.938s job: running
+2026-11-15T01:14:12.655949+00:00 t=44.960s job: running
+2026-11-15T01:14:14.676300+00:00 t=46.980s job: running
+2026-11-15T01:14:16.695981+00:00 t=49.000s job: running
+2026-11-15T01:14:18.717454+00:00 t=51.021s job: running
+2026-11-15T01:14:20.735824+00:00 t=53.039s job: running
+2026-11-15T01:14:22.808869+00:00 t=55.112s job: running
+2026-11-15T01:14:24.832747+00:00 t=57.136s job: running
+2026-11-15T01:14:26.850246+00:00 t=59.154s job: running
+2026-11-15T01:14:28.872162+00:00 t=61.176s job: running
+2026-11-15T01:14:30.893698+00:00 t=63.197s job: running
+2026-11-15T01:14:32.915954+00:00 t=65.220s job: running
+2026-11-15T01:14:34.933026+00:00 t=67.237s job: running
+2026-11-15T01:14:36.949863+00:00 t=69.253s job: running
+2026-11-15T01:14:38.969208+00:00 t=71.273s job: running
+2026-11-15T01:14:40.989009+00:00 t=73.293s job: running
+2026-11-15T01:14:43.005491+00:00 t=75.309s job: running
+2026-11-15T01:14:45.039807+00:00 t=77.343s job: running
+2026-11-15T01:14:47.055911+00:00 t=79.360s job: running
+2026-11-15T01:14:49.075870+00:00 t=81.379s job: running
+2026-11-15T01:14:51.096832+00:00 t=83.400s job: running
+2026-11-15T01:14:53.117535+00:00 t=85.421s job: running
+2026-11-15T01:14:55.138391+00:00 t=87.442s job: running
+2026-11-15T01:14:57.155157+00:00 t=89.459s job: running
+2026-11-15T01:14:59.172518+00:00 t=91.476s job: running
+2026-11-15T01:15:01.189133+00:00 t=93.493s job: running
+2026-11-15T01:15:03.216208+00:00 t=95.520s job: running
+2026-11-15T01:15:05.232637+00:00 t=97.536s job: running
+2026-11-15T01:15:07.249353+00:00 t=99.553s job: running
+2026-11-15T01:15:09.267150+00:00 t=101.571s job: running
+2026-11-15T01:15:11.285146+00:00 t=103.589s job: running
+2026-11-15T01:15:13.306040+00:00 t=105.610s job: running
+2026-11-15T01:15:15.324803+00:00 t=107.628s job: running
+2026-11-15T01:15:17.351659+00:00 t=109.655s job: running
+2026-11-15T01:15:19.368349+00:00 t=111.672s job: running
+2026-11-15T01:15:21.388111+00:00 t=113.692s job: running
+2026-11-15T01:15:23.406897+00:00 t=115.711s job: running
+2026-11-15T01:15:25.422445+00:00 t=117.726s job: running
+2026-11-15T01:15:27.445610+00:00 t=119.749s job: running
+2026-11-15T01:15:29.461975+00:00 t=121.766s job: running
+2026-11-15T01:15:31.485260+00:00 t=123.789s job: done
+2026-11-15T01:15:32.341777+00:00 Worker que completo: 042a00d6f15b ; intentos: 2 ; mensaje sin pendientes: ACK confirmado.
+2026-11-15T01:15:32.341939+00:00 Objeto: 946638b7-825e-4c77-9fd3-790d2a2f84d9.pdf ; bytes: 720819
+2026-11-15T01:15:32.341989+00:00 RECUPERACION_CONFIRMADA_SEGUNDOS=123.789
+2026-11-15T01:15:32.342007+00:00 Medida desde SIGKILL hasta observar done por gateway; incluye espera de reclamacion y muestreo.
+2026-11-15T01:15:32.342024+00:00 PASS X3 / F7-E3: job running interrumpido, recuperado por otro worker y terminado sin quedar bloqueado.
+Restaurando S3 worker a una replica...
+S3 worker: una replica. No se cambiaron imagenes, secretos ni contenido de BookStack.

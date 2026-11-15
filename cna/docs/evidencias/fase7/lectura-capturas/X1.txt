@@ -1,0 +1,15 @@
+X1 - LECTURA DEL REGISTRO GUARDADO (NO ES UN ENSAYO NUEVO)
+Fuentes: F7-E1-x1-caida-search.txt
+
+Nodo: cna-node1
+2026-11-14T23:43:17.277063+00:00
+C1/X1 - F7-E1 / P49
+Contenedor original: acd9b9b4eef7 ; tarea: cna_search.1.cl877k62hjjl0rwo3d9s7sl6c
+2026-11-14T23:43:18.169192+00:00 COMANDO: sudo docker kill acd9b9b4eef7
+503 observado: {"error": {"code": "service_unavailable", "message": "Servicio temporalmente no disponible.", "request_id": "3f63fe8e8a5879285541ce895041e1d3"}}
+Contenedor nuevo: c37b91001717 ; tarea: cna_search.1.1j721yyyyi46ba4boeadaqq0y
+Reemplazo healthy y /readyz HTTP 200 a los 18.885 s.
+RESULTADO: login HTTP 200 en 26 muestras posteriores al fallo.
+MTTR_HTTP_SEGUNDOS=15.713
+2026-11-14T23:43:37.057055+00:00
+PASS X1 / F7-E1: docker kill real, 503 JSON, monolito disponible y recreacion automatica.

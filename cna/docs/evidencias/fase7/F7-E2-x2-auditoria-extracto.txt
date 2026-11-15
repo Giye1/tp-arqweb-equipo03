@@ -1,0 +1,13 @@
+Extracto final aportado por el equipo desde arqwebserver.
+DESPUES: 20/20 eventos confirmados en PostgreSQL, request_id y actor coincidentes; cero perdidos.
+Cola durable: pendientes=0; sin ACK=0; ACK floor=48
+RECUPERACION_CONFIRMADA_SEGUNDOS=17.816
+Medida desde solicitud de reactivar S2 hasta confirmar los 20 registros y ACK; incluye arranque del observador.
+2026-11-15T00:26:45.121092+00:00
+PASS X2 / F7-E2 / CA-6: S2 detenido 120 s, 20 paginas editadas, 20 eventos recuperados, cero perdida.
+Las paginas de prueba quedan identificadas por X2-edb040c44d20. Token temporal solo en memoria.
+
+Se recibio tambien parte del JSON de registros recuperados con event_id,
+page_id y request_id. La salida completa esta en VM-1:
+/home/arqweb/F7-E2-x2-auditoria.txt.
+Pendiente de archivo: copiar el TXT completo y guardar la captura F7-E2.

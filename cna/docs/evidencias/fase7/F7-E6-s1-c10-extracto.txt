@@ -1,0 +1,26 @@
+Resultado comunicado por el usuario desde cna-node1.
+Inicio UTC: 2026-11-15T03:24:48.046080+00:00
+Fin UTC: 2026-11-15T03:25:16.577181+00:00
+Destino: api.bookstack.local/v2/search?q=beta&entity_type=page
+Generador: cna-node1; HTTPS TLSv1.3 por Nginx VM-1.
+Concurrency Level: 10
+Time taken for tests: 28.486 seconds
+Complete requests: 1000
+Failed requests: 0
+Non-2xx responses: 933
+Codigos HTTP: {"200": 67, "503": 225, "429": 708}
+Requests per second total: 35.10
+RPS HTTP 200: 2.3520325774064452
+Percentiles ms (todas las respuestas): p50=15; p95=1371; p99=1732; max=1903.
+Comprobacion posterior pagina 3/beta HTTP 200: True
+No se cambio rate limiting ni el limite de concurrencia de S1.
+2026-11-15T03:25:20.210675+00:00 MEDICION REGISTRADA: s1-c10.
+Archivos generados en VM-2:
+/home/arqweb/F7-C2-busqueda/s1-c10-20261115T032432Z.txt
+JSON y CSV con igual prefijo.
+
+Interpretacion: 6.7% HTTP 200; 93.3% no 2xx. Failed requests=0 de ab
+no equivale a cero errores HTTP. 35.10 req/s incluye rechazos; throughput
+de respuestas 200: 2.3520/s. No atribuir cada 503 a una causa concreta
+sin correlacionar logs. La mediana de 15 ms incluye rechazos rapidos.
+F7-E6 pendiente del escenario S1-c50 y consolidacion.

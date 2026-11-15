@@ -1,0 +1,158 @@
+2026-11-15T01:24:23.399800+00:00 F7-E4 / X4 / CA-5: apagar VM-2, mantener monolito y recuperar servicios sin reinicio manual.
+2026-11-15T01:24:23.399928+00:00 El script solo observa; apagar y encender cna-node1 se hace desde VMware.
+2026-11-15T01:24:23.530931+00:00 ANTES BookStack /login HTTP 200
+2026-11-15T01:24:33.757267+00:00 ANTES: diez contenedores healthy; boot_id VM-2: 2c7dc9a0-54c6-4e53-8afd-84f27dfe255f
+PREPARADO. Presiona Enter para iniciar la observacion; luego apaga SOLO cna-node1 desde VMware. 2026-11-15T01:24:49.927894+00:00 AHORA: VMware > cna-node1 > Apagar sistema invitado. VM-1 debe seguir encendida. No suspender VM-2.
+2026-11-15T01:24:49.981630+00:00 OBSERVACION BookStack /login HTTP 200
+2026-11-15T01:24:50.730716+00:00 Nodo VM-2: ready ; readyz: {"search": 200, "audit": 200, "export": 200, "media": 200, "bridge": 200}
+2026-11-15T01:24:52.786583+00:00 OBSERVACION BookStack /login HTTP 200
+2026-11-15T01:24:53.496993+00:00 Nodo VM-2: ready ; readyz: {"search": 200, "audit": 200, "export": 200, "media": 200, "bridge": 200}
+2026-11-15T01:24:55.546875+00:00 OBSERVACION BookStack /login HTTP 200
+2026-11-15T01:24:56.287953+00:00 Nodo VM-2: ready ; readyz: {"search": 200, "audit": 200, "export": 200, "media": 200, "bridge": 200}
+2026-11-15T01:24:58.342980+00:00 OBSERVACION BookStack /login HTTP 200
+2026-11-15T01:24:59.050224+00:00 Nodo VM-2: ready ; readyz: {"search": 200, "audit": 200, "export": 200, "media": 200, "bridge": 200}
+2026-11-15T01:25:01.101535+00:00 OBSERVACION BookStack /login HTTP 200
+2026-11-15T01:25:01.800582+00:00 Nodo VM-2: ready ; readyz: {"search": 200, "audit": 200, "export": 200, "media": 200, "bridge": 200}
+2026-11-15T01:25:03.840796+00:00 OBSERVACION BookStack /login HTTP 200
+2026-11-15T01:25:04.515748+00:00 Nodo VM-2: ready ; readyz: {"search": 200, "audit": 200, "export": 200, "media": 200, "bridge": 200}
+2026-11-15T01:25:06.569925+00:00 OBSERVACION BookStack /login HTTP 200
+2026-11-15T01:25:07.237405+00:00 Nodo VM-2: ready ; readyz: {"search": 200, "audit": 200, "export": 200, "media": 200, "bridge": 200}
+2026-11-15T01:25:09.290479+00:00 OBSERVACION BookStack /login HTTP 200
+2026-11-15T01:25:09.960669+00:00 Nodo VM-2: ready ; readyz: {"search": 200, "audit": 200, "export": 200, "media": 200, "bridge": 200}
+2026-11-15T01:25:12.000341+00:00 OBSERVACION BookStack /login HTTP 200
+2026-11-15T01:25:12.678701+00:00 Nodo VM-2: ready ; readyz: {"search": 200, "audit": 200, "export": 200, "media": 200, "bridge": 200}
+2026-11-15T01:25:14.719471+00:00 OBSERVACION BookStack /login HTTP 200
+2026-11-15T01:25:15.395971+00:00 Nodo VM-2: ready ; readyz: {"search": 200, "audit": 200, "export": 200, "media": 200, "bridge": 200}
+2026-11-15T01:25:17.451021+00:00 OBSERVACION BookStack /login HTTP 200
+2026-11-15T01:25:18.129539+00:00 Nodo VM-2: ready ; readyz: {"search": 200, "audit": 200, "export": 200, "media": 200, "bridge": 200}
+2026-11-15T01:25:20.179434+00:00 OBSERVACION BookStack /login HTTP 200
+2026-11-15T01:25:21.001473+00:00 Nodo VM-2: ready ; readyz: {"search": 200, "audit": 200, "export": 200, "media": 200, "bridge": 200}
+2026-11-15T01:25:23.051975+00:00 OBSERVACION BookStack /login HTTP 200
+2026-11-15T01:25:25.128687+00:00 Nodo VM-2: ready ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0}
+2026-11-15T01:25:27.177697+00:00 OBSERVACION BookStack /login HTTP 200
+2026-11-15T01:25:29.247846+00:00 Nodo VM-2: ready ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0}
+2026-11-15T01:25:31.299324+00:00 OBSERVACION BookStack /login HTTP 200
+2026-11-15T01:25:33.371349+00:00 Nodo VM-2: ready ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0}
+2026-11-15T01:25:35.417651+00:00 OBSERVACION BookStack /login HTTP 200
+2026-11-15T01:25:37.491470+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0}
+2026-11-15T01:25:37.491644+00:00 CAIDA CONFIRMADA: nodo Down; servicios privados inaccesibles; observacion del monolito continua.
+2026-11-15T01:25:37.534003+00:00 DURANTE VM-2 DOWN BookStack /login HTTP 200
+2026-11-15T01:25:39.585848+00:00 DURANTE VM-2 DOWN BookStack /login HTTP 200
+2026-11-15T01:25:41.628979+00:00 DURANTE VM-2 DOWN BookStack /login HTTP 200
+Presiona Enter AQUI y enseguida encende SOLO cna-node1 en VMware. 2026-11-15T01:25:43.685347+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:25:45.752950+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:25:48.805121+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:25:50.876916+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:25:53.934171+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:25:56.002810+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:25:59.054771+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:26:01.125767+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:26:04.176567+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:26:06.245549+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:26:09.295021+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:26:11.366122+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:26:14.425552+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:26:16.489823+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:26:18.009359+00:00 Marca previa al encendido registrada. AHORA encende cna-node1 en VMware; no ejecutar comandos Docker.
+2026-11-15T01:26:19.547852+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:26:21.623589+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:26:24.672876+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:26:25.449722+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:26:28.497772+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:26:30.566839+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:26:33.617011+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:26:34.664815+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:26:37.715655+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:26:39.782692+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:26:42.834926+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:26:43.881060+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:26:46.931391+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:26:48.995711+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:26:52.052654+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:26:53.097995+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:26:56.173884+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:26:58.272822+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:27:01.353908+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:27:02.312885+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:27:05.367795+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:27:05.438393+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:27:08.487972+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:27:08.556527+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:27:11.615918+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:27:11.684502+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:27:14.734758+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:27:14.805903+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:27:17.863754+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:27:17.939321+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:27:20.990608+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:27:21.068477+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:27:24.122862+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:27:24.189925+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:27:27.246755+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:27:27.337992+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:27:30.385781+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:27:30.455984+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:27:33.508619+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:27:33.580651+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:27:36.633646+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:27:37.769504+00:00 Nodo VM-2: down ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:27:40.819377+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:27:41.767672+00:00 Nodo VM-2: ready ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:27:44.823436+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:27:45.721924+00:00 Nodo VM-2: ready ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:27:48.777617+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:27:49.661211+00:00 Nodo VM-2: ready ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:27:52.710955+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:27:53.594890+00:00 Nodo VM-2: ready ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:27:56.652502+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:27:58.584033+00:00 Nodo VM-2: ready ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:28:01.637155+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:28:02.573903+00:00 Nodo VM-2: ready ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:28:05.624919+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:28:06.604653+00:00 Nodo VM-2: ready ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:28:09.654925+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:28:10.526223+00:00 Nodo VM-2: ready ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:28:13.575649+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:28:14.459400+00:00 Nodo VM-2: ready ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:28:17.522103+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:28:18.494489+00:00 Nodo VM-2: ready ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:28:21.549850+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:28:22.453510+00:00 Nodo VM-2: ready ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:28:25.506057+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:28:26.422560+00:00 Nodo VM-2: ready ; readyz: {"search": 0, "audit": 0, "export": 0, "media": 0, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:28:29.475532+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:28:31.146082+00:00 Nodo VM-2: ready ; readyz: {"search": 503, "audit": 503, "export": 0, "media": 200, "bridge": 0} ; diez tareas Running: False
+2026-11-15T01:28:34.192349+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:28:35.726770+00:00 Nodo VM-2: ready ; readyz: {"search": 503, "audit": 200, "export": 0, "media": 200, "bridge": 200} ; diez tareas Running: False
+2026-11-15T01:28:38.776054+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:28:39.928593+00:00 Nodo VM-2: ready ; readyz: {"search": 503, "audit": 200, "export": 200, "media": 200, "bridge": 200} ; diez tareas Running: False
+2026-11-15T01:28:42.969259+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:28:44.157633+00:00 Nodo VM-2: ready ; readyz: {"search": 503, "audit": 200, "export": 200, "media": 200, "bridge": 200} ; diez tareas Running: False
+2026-11-15T01:28:47.216903+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:28:48.741996+00:00 Nodo VM-2: ready ; readyz: {"search": 200, "audit": 200, "export": 200, "media": 200, "bridge": 200} ; diez tareas Running: False
+2026-11-15T01:28:51.793120+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:28:53.701198+00:00 Nodo VM-2: ready ; readyz: {"search": 200, "audit": 200, "export": 200, "media": 200, "bridge": 200} ; diez tareas Running: False
+2026-11-15T01:28:56.752989+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:28:58.273902+00:00 Nodo VM-2: ready ; readyz: {"search": 200, "audit": 200, "export": 200, "media": 200, "bridge": 200} ; diez tareas Running: True
+2026-11-15T01:29:01.479556+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:29:03.083654+00:00 Nodo VM-2: ready ; readyz: {"search": 200, "audit": 200, "export": 200, "media": 200, "bridge": 200} ; diez tareas Running: True
+2026-11-15T01:29:06.226795+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:29:07.917829+00:00 Nodo VM-2: ready ; readyz: {"search": 200, "audit": 200, "export": 200, "media": 200, "bridge": 200} ; diez tareas Running: True
+2026-11-15T01:29:11.065325+00:00 RECUPERACION BookStack /login HTTP 200
+2026-11-15T01:29:12.637262+00:00 Nodo VM-2: ready ; readyz: {"search": 200, "audit": 503, "export": 200, "media": 200, "bridge": 200} ; diez tareas Running: True
+2026-11-15T01:29:12.998131+00:00 DESPUES: nuevo boot_id: 26141676-e0a8-41b6-9126-ee7e5b6a55c4
+2026-11-15T01:29:12.998761+00:00 cna_audit c9f0a859f433 healthy
+2026-11-15T01:29:12.998967+00:00 cna_bridge 0d5f6893f780 healthy
+2026-11-15T01:29:12.999085+00:00 cna_export 4cb1c3c1f7e2 healthy
+2026-11-15T01:29:12.999187+00:00 cna_export_redis 5c0cf17b724b healthy
+2026-11-15T01:29:13.000122+00:00 cna_export_worker 1e4876685020 healthy
+2026-11-15T01:29:13.001122+00:00 cna_media 858c2594880a healthy
+2026-11-15T01:29:13.001159+00:00 cna_minio 29ea6222ead2 healthy
+2026-11-15T01:29:13.001174+00:00 cna_nats c728a0a3750d healthy
+2026-11-15T01:29:13.001642+00:00 cna_postgres ef639b7186ac healthy
+2026-11-15T01:29:13.001735+00:00 cna_search 14114c724def healthy
+2026-11-15T01:29:13.003666+00:00 MONOLITO_HTTP_200_MUESTRAS= 70
+2026-11-15T01:29:13.003741+00:00 RECUPERACION_DESDE_MARCA_PREVIA_ENCENDIDO_SEGUNDOS=174.870
+2026-11-15T01:29:13.003763+00:00 Medicion desde Enter previo al encendido manual hasta confirmar diez healthy y cinco readyz 200; incluye demora humana, muestreo y observador.
+2026-11-15T01:29:13.003785+00:00 VENTANA_DOWN_HASTA_CONVERGENCIA_SEGUNDOS=215.388
+2026-11-15T01:29:13.003798+00:00 PASS X4 / F7-E4 / CA-5: VM-2 reiniciada, BookStack disponible y diez servicios recuperados sin intervencion manual en Docker.

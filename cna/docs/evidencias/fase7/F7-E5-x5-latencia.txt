@@ -1,0 +1,80 @@
+2026-11-15T02:10:06.376848+00:00 X5 / F7-E5: tc netem 2000 ms solo en S1 hacia BookStack TCP/443.
+2026-11-15T02:10:06.377296+00:00 Contenedor: ff07abb40606 ; interfaz: eth1 ; IP: 172.18.0.5 ; perfil: {"api_timeout": 1.0, "api_max_attempts": 3, "api_backoff_seconds": 0.5, "api_concurrency": 2, "circuit_failures": 2, "circuit_reset_seconds": 10.0, "reconcile_seconds": 3600.0}
+2026-11-15T02:10:07.624061+00:00 ANTES healthz=200 login=200 threads=4 {"bookstack_calls_in_flight": 0.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 0.0}
+2026-11-15T02:10:07.815234+00:00 NETEM ACTIVO: qdisc prio 7a00: root refcnt 129 bands 3 priomap 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+qdisc netem 7a10: parent 7a00:3 limit 1000 delay 2s seed 10345465601059282337
+2026-11-15T02:10:07.828876+00:00 FILTRO: filter parent 7a00: protocol ip pref 1 u32 chain 0 
+filter parent 7a00: protocol ip pref 1 u32 chain 0 fh 800: ht divisor 1 
+filter parent 7a00: protocol ip pref 1 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 flowid 7a00:3 not_in_hw 
+  match c0a89181/ffffffff at 16
+  match 00060000/00ff0000 at 8
+  match 000001bb/0000ffff at 20
+2026-11-15T02:10:08.025909+00:00 DURANTE healthz=200 login=200 threads=12 {"bookstack_calls_in_flight": 0.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 0.0}
+2026-11-15T02:10:08.391552+00:00 DURANTE healthz=200 login=200 threads=12 {"bookstack_calls_in_flight": 2.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 0.0}
+2026-11-15T02:10:08.750623+00:00 DURANTE healthz=200 login=200 threads=12 {"bookstack_calls_in_flight": 2.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 0.0}
+2026-11-15T02:10:09.123407+00:00 DURANTE healthz=200 login=200 threads=12 {"bookstack_calls_in_flight": 2.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 0.0}
+2026-11-15T02:10:09.481841+00:00 DURANTE healthz=200 login=200 threads=12 {"bookstack_calls_in_flight": 2.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 0.0}
+2026-11-15T02:10:09.841367+00:00 DURANTE healthz=200 login=200 threads=12 {"bookstack_calls_in_flight": 2.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 0.0}
+2026-11-15T02:10:10.198675+00:00 DURANTE healthz=200 login=200 threads=12 {"bookstack_calls_in_flight": 2.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 0.0}
+2026-11-15T02:10:10.560183+00:00 DURANTE healthz=200 login=200 threads=12 {"bookstack_calls_in_flight": 2.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 0.0}
+2026-11-15T02:10:10.922979+00:00 DURANTE healthz=200 login=200 threads=12 {"bookstack_calls_in_flight": 2.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 0.0}
+2026-11-15T02:10:11.280140+00:00 DURANTE healthz=200 login=200 threads=12 {"bookstack_calls_in_flight": 2.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 0.0}
+2026-11-15T02:10:11.639951+00:00 DURANTE healthz=200 login=200 threads=12 {"bookstack_calls_in_flight": 2.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 0.0}
+2026-11-15T02:10:12.016413+00:00 DURANTE healthz=200 login=200 threads=12 {"bookstack_calls_in_flight": 2.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 0.0}
+2026-11-15T02:10:12.384098+00:00 DURANTE healthz=200 login=200 threads=12 {"bookstack_calls_in_flight": 2.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 0.0}
+2026-11-15T02:10:12.750482+00:00 DURANTE healthz=200 login=200 threads=12 {"bookstack_calls_in_flight": 0.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 1.0}
+2026-11-15T02:10:13.114679+00:00 DESPUES DE OCHO CONSULTAS healthz=200 login=200 threads=12 {"bookstack_calls_in_flight": 0.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 1.0}
+2026-11-15T02:10:13.177183+00:00 Circuito abierto: gateway HTTP 503 en 0.060 s.
+2026-11-15T02:10:13.193208+00:00 CONTADORES NETEM: qdisc prio 7a00: root refcnt 129 bands 3 priomap 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ Sent 53298 bytes 214 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 418b 7p requeues 0
+qdisc netem 7a10: parent 7a00:3 limit 1000 delay 2s seed 10345465601059282337
+ Sent 458 bytes 7 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 418b 7p requeues 0
+2026-11-15T02:10:13.231200+00:00 RETARDO RETIRADO: interfaz restaurada a noqueue.
+2026-11-15T02:10:13.354878+00:00 RECUPERACION healthz=200 login=200 threads=12 {"bookstack_calls_in_flight": 0.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 1.0}
+2026-11-15T02:10:14.474822+00:00 RECUPERACION healthz=200 login=200 threads=12 {"bookstack_calls_in_flight": 0.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 1.0}
+2026-11-15T02:10:15.607580+00:00 RECUPERACION healthz=200 login=200 threads=12 {"bookstack_calls_in_flight": 0.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 1.0}
+2026-11-15T02:10:16.789567+00:00 RECUPERACION healthz=200 login=200 threads=12 {"bookstack_calls_in_flight": 0.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 1.0}
+2026-11-15T02:10:17.911995+00:00 RECUPERACION healthz=200 login=200 threads=12 {"bookstack_calls_in_flight": 0.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 1.0}
+2026-11-15T02:10:19.040410+00:00 RECUPERACION healthz=200 login=200 threads=6 {"bookstack_calls_in_flight": 0.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 1.0}
+2026-11-15T02:10:20.163178+00:00 RECUPERACION healthz=200 login=200 threads=6 {"bookstack_calls_in_flight": 0.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 1.0}
+2026-11-15T02:10:21.319907+00:00 RECUPERACION healthz=200 login=200 threads=6 {"bookstack_calls_in_flight": 0.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 1.0}
+2026-11-15T02:10:22.483787+00:00 RECUPERACION healthz=200 login=200 threads=5 {"bookstack_calls_in_flight": 0.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 1.0}
+2026-11-15T02:10:24.147922+00:00 RECUPERACION healthz=200 login=200 threads=4 {"bookstack_calls_in_flight": 0.0, "bookstack_calls_limit": 2.0, "bookstack_circuit_state": 0.0}
+2026-11-15T02:10:25.032110+00:00 LOGS REALES DE RESILIENCIA (sin credenciales):
+{"timestamp": "2026-11-15T02:10:08.188530+00:00", "level": "warning", "service": "search-svc", "request_id": "4c745581b7c669a6eeaa2db854334ac2", "message": "bookstack_concurrency_rejected", "in_flight": 2, "limit": 2}
+{"timestamp": "2026-11-15T02:10:08.287344+00:00", "level": "warning", "service": "search-svc", "request_id": "d4a5902e3864037fbafa2cf9cfd55695", "message": "bookstack_concurrency_rejected", "in_flight": 2, "limit": 2}
+{"timestamp": "2026-11-15T02:10:08.383978+00:00", "level": "warning", "service": "search-svc", "request_id": "32e1ed57f3b5b86e89447559a13ae5a4", "message": "bookstack_concurrency_rejected", "in_flight": 2, "limit": 2}
+{"timestamp": "2026-11-15T02:10:08.471268+00:00", "level": "warning", "service": "search-svc", "request_id": "169735ed4f99ccdc8ddd4eec8f7c1718", "message": "bookstack_concurrency_rejected", "in_flight": 2, "limit": 2}
+{"timestamp": "2026-11-15T02:10:08.478629+00:00", "level": "warning", "service": "search-svc", "request_id": "0d8ce8445fc3075495c4d45d8340b6d3", "message": "bookstack_concurrency_rejected", "in_flight": 2, "limit": 2}
+{"timestamp": "2026-11-15T02:10:08.494601+00:00", "level": "warning", "service": "search-svc", "request_id": "601017877580a6f017da91a19d1158d4", "message": "bookstack_concurrency_rejected", "in_flight": 2, "limit": 2}
+{"timestamp": "2026-11-15T02:10:09.035554+00:00", "level": "warning", "service": "search-svc", "request_id": "b824707434cdc49f25f46734a2d74a60", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 1, "elapsed_seconds": 1.002}
+{"timestamp": "2026-11-15T02:10:09.035864+00:00", "level": "info", "service": "search-svc", "request_id": "b824707434cdc49f25f46734a2d74a60", "message": "bookstack_retry_backoff", "attempt": 1, "backoff_seconds": 0.5}
+{"timestamp": "2026-11-15T02:10:09.186260+00:00", "level": "warning", "service": "search-svc", "request_id": "f4ac881f0e3bc9f958dd75c4c3672e77", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 1, "elapsed_seconds": 1.001}
+{"timestamp": "2026-11-15T02:10:09.186527+00:00", "level": "info", "service": "search-svc", "request_id": "f4ac881f0e3bc9f958dd75c4c3672e77", "message": "bookstack_retry_backoff", "attempt": 1, "backoff_seconds": 0.5}
+{"timestamp": "2026-11-15T02:10:10.538457+00:00", "level": "warning", "service": "search-svc", "request_id": "b824707434cdc49f25f46734a2d74a60", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 2, "elapsed_seconds": 1.002}
+{"timestamp": "2026-11-15T02:10:10.538781+00:00", "level": "info", "service": "search-svc", "request_id": "b824707434cdc49f25f46734a2d74a60", "message": "bookstack_retry_backoff", "attempt": 2, "backoff_seconds": 1.0}
+{"timestamp": "2026-11-15T02:10:10.688356+00:00", "level": "warning", "service": "search-svc", "request_id": "f4ac881f0e3bc9f958dd75c4c3672e77", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 2, "elapsed_seconds": 1.001}
+{"timestamp": "2026-11-15T02:10:10.688525+00:00", "level": "info", "service": "search-svc", "request_id": "f4ac881f0e3bc9f958dd75c4c3672e77", "message": "bookstack_retry_backoff", "attempt": 2, "backoff_seconds": 1.0}
+{"timestamp": "2026-11-15T02:10:12.542796+00:00", "level": "warning", "service": "search-svc", "request_id": "b824707434cdc49f25f46734a2d74a60", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 3, "elapsed_seconds": 1.003}
+{"timestamp": "2026-11-15T02:10:12.690901+00:00", "level": "warning", "service": "search-svc", "request_id": "f4ac881f0e3bc9f958dd75c4c3672e77", "message": "bookstack_attempt_failed", "error_type": "TimeoutError", "attempt": 3, "elapsed_seconds": 1.002}
+{"timestamp": "2026-11-15T02:10:12.691086+00:00", "level": "warning", "service": "search-svc", "request_id": "f4ac881f0e3bc9f958dd75c4c3672e77", "message": "bookstack_circuit_open", "backoff_seconds": 10.0}
+{"timestamp": "2026-11-15T02:10:13.171056+00:00", "level": "warning", "service": "search-svc", "request_id": "4162bc8ece8517b96e3f93910dae01b3", "message": "bookstack_circuit_rejected"}
+{"timestamp": "2026-11-15T02:10:13.285976+00:00", "level": "warning", "service": "search-svc", "request_id": "6e24903d400c07d9570cdc6091e1535b", "message": "bookstack_circuit_rejected"}
+{"timestamp": "2026-11-15T02:10:14.407184+00:00", "level": "warning", "service": "search-svc", "request_id": "83e0b9a64f91cf486a2ddfc891de0e4a", "message": "bookstack_circuit_rejected"}
+{"timestamp": "2026-11-15T02:10:15.530670+00:00", "level": "warning", "service": "search-svc", "request_id": "1d854ede7a5a23b0105ac6fe5b99f17c", "message": "bookstack_circuit_rejected"}
+{"timestamp": "2026-11-15T02:10:16.716094+00:00", "level": "warning", "service": "search-svc", "request_id": "d50e01308cf5aadb3c83540ca2a98db5", "message": "bookstack_circuit_rejected"}
+{"timestamp": "2026-11-15T02:10:17.843116+00:00", "level": "warning", "service": "search-svc", "request_id": "7ff541d5f5db0f3ac5b2c4255f5eb18d", "message": "bookstack_circuit_rejected"}
+{"timestamp": "2026-11-15T02:10:18.968587+00:00", "level": "warning", "service": "search-svc", "request_id": "54fc1ba6356e74e288bef33a2ec6d507", "message": "bookstack_circuit_rejected"}
+{"timestamp": "2026-11-15T02:10:20.092684+00:00", "level": "warning", "service": "search-svc", "request_id": "afe5f4246dd098b27c9d0c929fe9d3f3", "message": "bookstack_circuit_rejected"}
+{"timestamp": "2026-11-15T02:10:21.233336+00:00", "level": "warning", "service": "search-svc", "request_id": "33f1513523914fdeaa7781b70abea96c", "message": "bookstack_circuit_rejected"}
+{"timestamp": "2026-11-15T02:10:22.409503+00:00", "level": "warning", "service": "search-svc", "request_id": "30dc3ff01660803929eb3c1e6e81df03", "message": "bookstack_circuit_rejected"}
+{"timestamp": "2026-11-15T02:10:23.534667+00:00", "level": "info", "service": "search-svc", "request_id": "9a6399c810e967fba3dacf963b0add62", "message": "bookstack_circuit_half_open"}
+{"timestamp": "2026-11-15T02:10:24.073787+00:00", "level": "info", "service": "search-svc", "request_id": "9a6399c810e967fba3dacf963b0add62", "message": "bookstack_circuit_closed"}
+2026-11-15T02:10:25.032758+00:00 Muestras healthz/login 200: 26 ; llamadas admitidas maximas: 2.0 ; limite: 2.
+2026-11-15T02:10:25.032840+00:00 Hilos del proceso antes/maximo/despues: 4 12 4
+2026-11-15T02:10:25.032864+00:00 Alcance: ocho consultas concurrentes, rechazo del exceso y sondas responsivas; no es una prueba de rendimiento C2.
+2026-11-15T02:10:25.032876+00:00 RECUPERACION_TRAS_RETIRAR_NETEM_SEGUNDOS=11.526
+2026-11-15T02:10:25.032884+00:00 PASS X5 / F7-E5: netem real 2 s, timeout, backoff exponencial, circuito y concurrencia limitada; recuperacion sin reiniciar S1.
+2026-11-15T02:10:25.032892+00:00 AHORA volver a VM-1 y escribir RESTAURAR en x5-perfil-manager.py para restaurar el perfil temporal.

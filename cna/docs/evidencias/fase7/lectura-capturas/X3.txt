@@ -1,0 +1,13 @@
+X3 - LECTURA DEL REGISTRO GUARDADO (NO ES UN ENSAYO NUEVO)
+Fuentes: F7-E3-x3-export-worker.txt
+
+2026-11-15T01:13:23.575007+00:00 F7-E3 / X3: muerte de worker durante una exportacion PDF real.
+2026-11-15T01:13:27.229908+00:00 POST HTTP 202; job_id: 946638b7-825e-4c77-9fd3-790d2a2f84d9 ; libro: 2 ; request_id: d156eddb418a81ec089f6bbbac74efa9
+2026-11-15T01:13:28.792555+00:00 SIGKILL real por Docker Engine; worker: 8db6f8a842dc ; estado previo: running.
+2026-11-15T01:13:30.181786+00:00 Mensaje pendiente: 1794705207131-0 ; entregas: 1 ; intentos job: 1
+2026-11-15T01:15:32.341777+00:00 Worker que completo: 042a00d6f15b ; intentos: 2 ; mensaje sin pendientes: ACK confirmado.
+2026-11-15T01:15:32.341939+00:00 Objeto: 946638b7-825e-4c77-9fd3-790d2a2f84d9.pdf ; bytes: 720819
+2026-11-15T01:15:32.341989+00:00 RECUPERACION_CONFIRMADA_SEGUNDOS=123.789
+2026-11-15T01:15:32.342007+00:00 Medida desde SIGKILL hasta observar done por gateway; incluye espera de reclamacion y muestreo.
+2026-11-15T01:15:32.342024+00:00 PASS X3 / F7-E3: job running interrumpido, recuperado por otro worker y terminado sin quedar bloqueado.
+S3 worker: una replica. No se cambiaron imagenes, secretos ni contenido de BookStack.

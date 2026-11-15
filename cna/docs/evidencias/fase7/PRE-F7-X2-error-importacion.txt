@@ -1,0 +1,19 @@
+Extracto aportado por el equipo durante la preparacion de X2:
+Preparacion: pagina 13/20 creada; ID=17
+Preparacion: pagina 14/20 creada; ID=18
+Preparacion: pagina 15/20 creada; ID=19
+Preparacion: pagina 16/20 creada; ID=20
+Preparacion: pagina 17/20 creada; ID=21
+Preparacion: pagina 18/20 creada; ID=22
+Preparacion: pagina 19/20 creada; ID=23
+Preparacion: pagina 20/20 creada; ID=24
+File /observe.py, line 12: from audit_svc.config import Settings
+ModuleNotFoundError: No module named 'audit_svc'
+AssertionError: El observador baseline no termino correctamente; revisar salida.
+
+El error ocurrio en baseline, antes de ejecutar la pausa de S2.
+Causa: /observe.py se ejecuta fuera de /app y PYTHONPATH no incluia /app.
+Correccion: PYTHONPATH=/app en el observador temporal. No se cambia la imagen de S2.
+Continuacion prevista: --reuse-existing valida por REST un unico grupo de 20
+paginas X2, incluyendo su contenido inicial, sin crear otras paginas.
+La verificacion del experimento sigue pendiente de la ejecucion corregida.

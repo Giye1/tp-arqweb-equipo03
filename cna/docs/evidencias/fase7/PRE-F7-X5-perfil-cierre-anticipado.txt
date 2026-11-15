@@ -1,0 +1,11 @@
+Salida recibida desde arqwebserver; el ensayo de VM-2 aun no se ejecuto.
+2026-11-15T02:04:43.198147+00:00 PERFIL X5 LISTO: timeout 1 s; reconciliacion 3600 s solo para aislar el ensayo.
+2026-11-15T02:04:43.198333+00:00 AHORA ejecutar x5-latencia-worker.py en VM-2. Mantener esta terminal abierta.
+Solicitud de Enter para restaurar tras el ensayo.
+2026-11-15T02:04:43.201093+00:00 Restaurando las dos variables originales de S1...
+2026-11-15T02:05:03.933747+00:00 Variables originales restauradas; imagen X5 conservada.
+2026-11-15T02:05:13.607765+00:00 CIERRE PERFIL X5: parametros originales restaurados y S1 /readyz HTTP 200.
+
+El perfil recibio una linea vacia inmediatamente despues del aviso.
+Se cambia el cierre interactivo para exigir la palabra RESTAURAR;
+una linea vacia ya no termina el perfil. No se acredita F7-E5 con esta salida.

@@ -1,0 +1,51 @@
+F7-E6 / C2 - s1-c10
+Generador: cna-node1; entrada: Nginx de VM-1 por HTTPS.
+Inicio UTC: 2026-11-15T03:24:48.046080+00:00
+Fin UTC: 2026-11-15T03:25:16.577181+00:00
+Cabeceras y cuerpos privados omitidos.
+
+Server Software:        nginx/1.28.3
+Server Hostname:        192.168.145.129
+Server Port:            443
+SSL/TLS Protocol:       TLSv1.3,TLS_AES_256_GCM_SHA384,2048,256
+TLS Server Name:        api.bookstack.local
+
+Document Path:          /v2/search?q=beta&entity_type=page
+Document Length:        Variable
+
+Concurrency Level:      10
+Time taken for tests:   28.486 seconds
+Complete requests:      1000
+Failed requests:        0
+Non-2xx responses:      933
+Total transferred:      735715 bytes
+HTML transferred:       152570 bytes
+Requests per second:    35.10 [#/sec] (mean)
+Time per request:       284.862 [ms] (mean)
+Time per request:       28.486 [ms] (mean, across all concurrent requests)
+Transfer rate:          25.22 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        6   11   5.4     10      69
+Processing:     1  262 447.2      4    1886
+Waiting:        0  261 447.2      3    1885
+Total:          8  274 448.0     15    1903
+
+Percentage of the requests served within a certain time (ms)
+  50%     15
+  66%     24
+  75%    616
+  80%    707
+  90%    874
+  95%   1371
+  98%   1624
+  99%   1732
+ 100%   1903 (longest request)
+
+Codigos HTTP observados: {"200": 67, "503": 225, "429": 708}
+RPS HTTP 200: 2.3520325774064452
+Comprobacion posterior pagina 3/beta HTTP 200: True
+Percentiles de ab incluyen todas las respuestas, tambien rechazos.
+TLS/CA/nombres verificados antes y despues; ab negocia HTTPS con Host/SNI del destino.
+No se cambio rate limiting ni el limite de concurrencia de S1.

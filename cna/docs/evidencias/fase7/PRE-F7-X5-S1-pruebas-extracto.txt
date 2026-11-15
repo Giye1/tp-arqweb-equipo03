@@ -1,0 +1,16 @@
+Extracto de preparacion comunicado por el usuario desde cna-node1.
+Logs de pruebas: 2026-11-15T01:49:17 UTC.
+test_missing_or_forbidden_content_still_returns_none_without_retry ... ok
+test_permanent_http_error_does_not_retry_or_open_circuit ... ok
+test_timeout_retries_with_exponential_backoff_then_succeeds ... ok
+Logs simulados: TimeoutError en intento 1, backoff_seconds 0.5;
+TimeoutError en intento 2, backoff_seconds 1.0.
+test_transient_http_503_retries ... ok
+Ran 46 tests in 6.267s
+OK
+Imagen X5 preparada en VM-2: cna-search-svc:1.0.1-1544840-379b3b71c79e
+Pruebas Linux completadas. No se actualizo el servicio ni se aplico latencia.
+Pendiente: actualizar S1 desde VM-1 y ejecutar X5 con tc netem.
+
+Estos resultados son pruebas automatizadas, no un ensayo real de netem.
+El TXT completo PRE-F7-X5-S1-pruebas.txt sigue en VM-2, pendiente de copia.

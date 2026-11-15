@@ -1,0 +1,28 @@
+Resultado comunicado por el usuario desde cna-node1, medicion repetida.
+Se conserva el resultado con la ventana temporal completa recibida:
+Inicio UTC: 2026-11-15T03:18:37.489449+00:00
+Fin UTC: 2026-11-15T03:19:29.386742+00:00
+Generador: cna-node1; entrada Nginx VM-1, HTTPS TLSv1.3.
+Destino: bookstack.local/search?term=beta
+Concurrency Level: 10
+Time taken for tests: 51.767 seconds
+Complete requests: 1000
+Failed requests: 0
+Codigos HTTP observados: {"200": 1000}
+Requests per second: 19.32
+RPS HTTP 200: 19.317325709428786
+Time per request: 517.667 ms (mean)
+Time per request: 51.767 ms (mean, across all concurrent requests)
+Percentiles ms: p50=509; p95=675; p99=765; max=888.
+Comprobacion posterior pagina 3/beta HTTP 200: True
+No se cambio rate limiting ni el limite de concurrencia de S1.
+2026-11-15T03:19:32.986947+00:00 MEDICION REGISTRADA: monolito-c10.
+Archivos generados en VM-2:
+/home/arqweb/F7-C2-busqueda/monolito-c10-20261115T031826Z.txt
+JSON y CSV con igual prefijo.
+
+La captura htop de VM-1 recibida antes muestra 03:17:00, fuera de esta
+ventana. No se atribuye a esta medicion. Hubo otra ejecucion anterior
+con marcador final 03:17:00.690635 UTC, pero no se recibio su intervalo
+completo; no se certifica correspondencia temporal con ese intento.
+F7-E6 aun requiere los otros tres escenarios; F7-E7/F7-E8 independientes.

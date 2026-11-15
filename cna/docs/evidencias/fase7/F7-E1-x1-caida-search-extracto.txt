@@ -1,0 +1,19 @@
+Extracto aportado por el equipo desde cna-node1; no sustituye el registro completo.
+2026-11-14T23:43:29.006974+00:00 t=10.804s login=200 search=503
+2026-11-14T23:43:29.566144+00:00 t=11.351s login=200 search=503
+2026-11-14T23:43:30.129565+00:00 t=11.916s login=200 search=503
+2026-11-14T23:43:30.683581+00:00 t=12.477s login=200 search=503
+2026-11-14T23:43:31.237027+00:00 t=13.033s login=200 search=503
+2026-11-14T23:43:31.807467+00:00 t=13.588s login=200 search=503
+2026-11-14T23:43:32.375372+00:00 t=14.158s login=200 search=503
+2026-11-14T23:43:33.882595+00:00 t=15.713s login=200 search=200
+Disponibilidad HTTP recuperada: 15.713 s desde docker kill.
+Contenedor nuevo: c37b91001717 ; tarea: cna_search.1.1j721yyyyi46ba4boeadaqq0y
+Reemplazo healthy y /readyz HTTP 200 a los 18.885 s.
+RESULTADO: login HTTP 200 en 26 muestras posteriores al fallo.
+MTTR_HTTP_SEGUNDOS=15.713
+2026-11-14T23:43:37.057055+00:00
+PASS X1 / F7-E1: docker kill real, 503 JSON, monolito disponible y recreacion automatica.
+No se modificaron configuraciones, replicas, imagenes ni contenido de BookStack.
+
+Pendiente de archivo: copiar F7-E1-x1-caida-search.txt y guardar captura PNG.

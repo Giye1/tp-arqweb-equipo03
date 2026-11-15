@@ -10,7 +10,7 @@ from uuid import uuid4
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
-from prometheus_client import CollectorRegistry, Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
+from prometheus_client import CollectorRegistry, Counter, Gauge, Histogram, generate_latest, CONTENT_TYPE_LATEST
 from starlette.exceptions import HTTPException
 from .config import Settings
 from .bookstack import Reader
@@ -24,7 +24,9 @@ class JsonFormatter(logging.Formatter):
         return json.dumps(dict(timestamp=datetime.now(timezone.utc).isoformat(), level=record.levelname.lower(),
                                service='search-svc', request_id=getattr(record, 'request_id', '-'),
                                message=record.getMessage(),
-                               **({'error_type': record.error_type} if hasattr(record, 'error_type') else {})))
+                               **{key: getattr(record, key) for key in ('error_type', 'attempt',
+                                  'backoff_seconds', 'elapsed_seconds', 'in_flight', 'limit')
+                                  if hasattr(record, key)}))
 
 
 LOG = logging.getLogger('search-svc')
@@ -45,6 +47,13 @@ def create_app(settings=None, store=None, broker=None, reader=None):
     registry = CollectorRegistry()
     requests = Counter('http_requests_total', 'Peticiones HTTP por código', ['code'], registry=registry)
     latency = Histogram('http_request_duration_seconds', 'Duración de solicitudes HTTP', registry=registry)
+    if isinstance(reader, Reader):
+        Gauge('bookstack_calls_in_flight', 'Llamadas HTTP admitidas, incluidos reintentos', registry=registry).set_function(
+            lambda: reader.snapshot()['in_flight'])
+        Gauge('bookstack_calls_limit', 'Limite configurado de llamadas a BookStack', registry=registry).set_function(
+            lambda: reader.snapshot()['limit'])
+        Gauge('bookstack_circuit_state', 'Circuito: 0 cerrado, 1 abierto, 2 semiabierto', registry=registry).set_function(
+            lambda: {'closed': 0, 'open': 1, 'half_open': 2}[reader.snapshot()['state']])
 
     @asynccontextmanager
     async def lifespan(app):

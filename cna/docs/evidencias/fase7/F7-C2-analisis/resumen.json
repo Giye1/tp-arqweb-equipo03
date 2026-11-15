@@ -1,0 +1,879 @@
+{
+  "search": [
+    {
+      "case": "monolito-c10",
+      "generator": "cna-node1",
+      "target_host": "bookstack.local",
+      "path": "/search?term=beta",
+      "started_at": "2026-11-15T03:18:37.489449+00:00",
+      "ended_at": "2026-11-15T03:19:29.386742+00:00",
+      "requested": 1000,
+      "keepalive": false,
+      "variable_length_allowed": true,
+      "protections_changed": false,
+      "ab_exit": 0,
+      "postcheck_ok": true,
+      "tls_precheck_verified": true,
+      "complete": 1000,
+      "seconds": 51.767,
+      "concurrency": 10,
+      "failed_requests": 0,
+      "non_2xx": 0,
+      "total_rps": 19.32,
+      "http_codes": {
+        "200": 1000
+      },
+      "status_count_matches_complete": true,
+      "http_200_rps": 19.317325709428786,
+      "p50_ms": 509,
+      "p95_ms": 675,
+      "p99_ms": 765
+    },
+    {
+      "case": "monolito-c50",
+      "generator": "cna-node1",
+      "target_host": "bookstack.local",
+      "path": "/search?term=beta",
+      "started_at": "2026-11-15T03:22:20.828077+00:00",
+      "ended_at": "2026-11-15T03:23:09.399752+00:00",
+      "requested": 1000,
+      "keepalive": false,
+      "variable_length_allowed": true,
+      "protections_changed": false,
+      "ab_exit": 0,
+      "postcheck_ok": true,
+      "tls_precheck_verified": true,
+      "complete": 1000,
+      "seconds": 48.468,
+      "concurrency": 50,
+      "failed_requests": 0,
+      "non_2xx": 0,
+      "total_rps": 20.63,
+      "http_codes": {
+        "200": 1000
+      },
+      "status_count_matches_complete": true,
+      "http_200_rps": 20.63216967896344,
+      "p50_ms": 2406,
+      "p95_ms": 2663,
+      "p99_ms": 2738
+    },
+    {
+      "case": "s1-c10",
+      "generator": "cna-node1",
+      "target_host": "api.bookstack.local",
+      "path": "/v2/search?q=beta&entity_type=page",
+      "started_at": "2026-11-15T03:24:48.046080+00:00",
+      "ended_at": "2026-11-15T03:25:16.577181+00:00",
+      "requested": 1000,
+      "keepalive": false,
+      "variable_length_allowed": true,
+      "protections_changed": false,
+      "ab_exit": 0,
+      "postcheck_ok": true,
+      "tls_precheck_verified": true,
+      "complete": 1000,
+      "seconds": 28.486,
+      "concurrency": 10,
+      "failed_requests": 0,
+      "non_2xx": 933,
+      "total_rps": 35.1,
+      "http_codes": {
+        "200": 67,
+        "503": 225,
+        "429": 708
+      },
+      "status_count_matches_complete": true,
+      "http_200_rps": 2.3520325774064452,
+      "p50_ms": 15,
+      "p95_ms": 1371,
+      "p99_ms": 1732
+    },
+    {
+      "case": "s1-c50",
+      "generator": "cna-node1",
+      "target_host": "api.bookstack.local",
+      "path": "/v2/search?q=beta&entity_type=page",
+      "started_at": "2026-11-15T03:27:42.428911+00:00",
+      "ended_at": "2026-11-15T03:27:59.125505+00:00",
+      "requested": 1000,
+      "keepalive": false,
+      "variable_length_allowed": true,
+      "protections_changed": false,
+      "ab_exit": 0,
+      "postcheck_ok": true,
+      "tls_precheck_verified": true,
+      "complete": 1000,
+      "seconds": 16.639,
+      "concurrency": 50,
+      "failed_requests": 0,
+      "non_2xx": 968,
+      "total_rps": 60.1,
+      "http_codes": {
+        "200": 32,
+        "429": 856,
+        "503": 112
+      },
+      "status_count_matches_complete": true,
+      "http_200_rps": 1.9231924995492518,
+      "p50_ms": 48,
+      "p95_ms": 4908,
+      "p99_ms": 5668
+    }
+  ],
+  "exports": [
+    {
+      "run": "0a3db9c7e033w1",
+      "workers": 1,
+      "total": 50,
+      "source_page_id": 3,
+      "format": "pdf",
+      "transport": "HTTP privado en red overlay; API desacoplada del worker",
+      "sender_connections": 5,
+      "ready_worker_ips": [
+        "10.0.1.44"
+      ],
+      "started_at": "2026-11-15T03:47:26.345669+00:00",
+      "ended_at": "2026-11-15T03:48:19.203543+00:00",
+      "seconds": 52.85636542700013,
+      "enqueue_seconds": 1.6181893900011346,
+      "states": {
+        "done": 50
+      },
+      "done_per_minute_normalized": 56.75759155523656,
+      "done_observed_in_first_60s": 50,
+      "queue_pending": 0,
+      "queue_lag": 0
+    },
+    {
+      "run": "0a3db9c7e033w3",
+      "workers": 3,
+      "total": 50,
+      "source_page_id": 3,
+      "format": "pdf",
+      "transport": "HTTP privado en red overlay; API desacoplada del worker",
+      "sender_connections": 5,
+      "ready_worker_ips": [
+        "10.0.1.44",
+        "10.0.1.61",
+        "10.0.1.63"
+      ],
+      "started_at": "2026-11-15T03:49:05.404217+00:00",
+      "ended_at": "2026-11-15T03:49:37.622994+00:00",
+      "seconds": 32.21478570900035,
+      "enqueue_seconds": 1.2603174739997485,
+      "states": {
+        "done": 50
+      },
+      "done_per_minute_normalized": 93.1249404264031,
+      "done_observed_in_first_60s": 50,
+      "queue_pending": 0,
+      "queue_lag": 0
+    }
+  ],
+  "resources": [
+    {
+      "case": "monolito-c10",
+      "node": "arqwebserver",
+      "memory_samples": 46,
+      "cpu_samples": 45,
+      "cpu_mean_percent": 99.68052702630735,
+      "cpu_max_percent": 100.0,
+      "memory_used_max_MiB": 857.8515625,
+      "memory_available_min_MiB": 2492.74609375
+    },
+    {
+      "case": "monolito-c50",
+      "node": "arqwebserver",
+      "memory_samples": 43,
+      "cpu_samples": 42,
+      "cpu_mean_percent": 99.55639198274834,
+      "cpu_max_percent": 100.0,
+      "memory_used_max_MiB": 849.13671875,
+      "memory_available_min_MiB": 2501.4609375
+    },
+    {
+      "case": "s1-c10",
+      "node": "arqwebserver",
+      "memory_samples": 26,
+      "cpu_samples": 25,
+      "cpu_mean_percent": 88.36369162759226,
+      "cpu_max_percent": 97.33333333333334,
+      "memory_used_max_MiB": 843.921875,
+      "memory_available_min_MiB": 2506.67578125
+    },
+    {
+      "case": "s1-c50",
+      "node": "arqwebserver",
+      "memory_samples": 15,
+      "cpu_samples": 14,
+      "cpu_mean_percent": 85.0442963786163,
+      "cpu_max_percent": 97.24770642201834,
+      "memory_used_max_MiB": 844.234375,
+      "memory_available_min_MiB": 2506.36328125
+    },
+    {
+      "case": "export-1",
+      "node": "arqwebserver",
+      "memory_samples": 49,
+      "cpu_samples": 48,
+      "cpu_mean_percent": 63.581422694307214,
+      "cpu_max_percent": 99.04761904761905,
+      "memory_used_max_MiB": 884.67578125,
+      "memory_available_min_MiB": 2465.921875
+    },
+    {
+      "case": "export-3",
+      "node": "arqwebserver",
+      "memory_samples": 29,
+      "cpu_samples": 28,
+      "cpu_mean_percent": 97.82033028322536,
+      "cpu_max_percent": 100.0,
+      "memory_used_max_MiB": 894.4296875,
+      "memory_available_min_MiB": 2456.16796875
+    },
+    {
+      "case": "monolito-c10",
+      "node": "cna-node1",
+      "memory_samples": 14,
+      "cpu_samples": 13,
+      "cpu_mean_percent": 54.17705043337232,
+      "cpu_max_percent": 86.19718309859155,
+      "memory_used_max_MiB": 1378.35546875,
+      "memory_available_min_MiB": 1221.05078125
+    },
+    {
+      "case": "monolito-c50",
+      "node": "cna-node1",
+      "memory_samples": 13,
+      "cpu_samples": 12,
+      "cpu_mean_percent": 53.974995112241125,
+      "cpu_max_percent": 75.22255192878337,
+      "memory_used_max_MiB": 1385.41015625,
+      "memory_available_min_MiB": 1213.99609375
+    },
+    {
+      "case": "s1-c10",
+      "node": "cna-node1",
+      "memory_samples": 7,
+      "cpu_samples": 6,
+      "cpu_mean_percent": 83.64092898540504,
+      "cpu_max_percent": 96.3855421686747,
+      "memory_used_max_MiB": 1389.80078125,
+      "memory_available_min_MiB": 1209.60546875
+    },
+    {
+      "case": "s1-c50",
+      "node": "cna-node1",
+      "memory_samples": 4,
+      "cpu_samples": 3,
+      "cpu_mean_percent": 89.42545473350648,
+      "cpu_max_percent": 95.43057996485061,
+      "memory_used_max_MiB": 1437.6796875,
+      "memory_available_min_MiB": 1161.7265625
+    },
+    {
+      "case": "export-1",
+      "node": "cna-node1",
+      "memory_samples": 15,
+      "cpu_samples": 14,
+      "cpu_mean_percent": 64.71001812460491,
+      "cpu_max_percent": 90.04207573632539,
+      "memory_used_max_MiB": 1417.61328125,
+      "memory_available_min_MiB": 1181.79296875
+    },
+    {
+      "case": "export-3",
+      "node": "cna-node1",
+      "memory_samples": 8,
+      "cpu_samples": 7,
+      "cpu_mean_percent": 73.69759853171976,
+      "cpu_max_percent": 87.03939008894537,
+      "memory_used_max_MiB": 1579.5078125,
+      "memory_available_min_MiB": 1019.8984375
+    }
+  ],
+  "containers": [
+    {
+      "case": "monolito-c10",
+      "node": "cna-node1",
+      "service": "cna_audit",
+      "samples": 13,
+      "cpu_mean_percent": 5.2846153846153845,
+      "cpu_max_percent": 35.89,
+      "memory_max_MiB": 60.59
+    },
+    {
+      "case": "monolito-c10",
+      "node": "cna-node1",
+      "service": "cna_bridge",
+      "samples": 13,
+      "cpu_mean_percent": 9.51923076923077,
+      "cpu_max_percent": 28.61,
+      "memory_max_MiB": 56.41
+    },
+    {
+      "case": "monolito-c10",
+      "node": "cna-node1",
+      "service": "cna_export",
+      "samples": 13,
+      "cpu_mean_percent": 7.421538461538462,
+      "cpu_max_percent": 45.31,
+      "memory_max_MiB": 84.86
+    },
+    {
+      "case": "monolito-c10",
+      "node": "cna-node1",
+      "service": "cna_export_redis",
+      "samples": 13,
+      "cpu_mean_percent": 2.4492307692307693,
+      "cpu_max_percent": 11.3,
+      "memory_max_MiB": 5.059
+    },
+    {
+      "case": "monolito-c10",
+      "node": "cna-node1",
+      "service": "cna_export_worker",
+      "samples": 13,
+      "cpu_mean_percent": 7.213846153846154,
+      "cpu_max_percent": 48.87,
+      "memory_max_MiB": 96.29
+    },
+    {
+      "case": "monolito-c10",
+      "node": "cna-node1",
+      "service": "cna_media",
+      "samples": 13,
+      "cpu_mean_percent": 6.163076923076923,
+      "cpu_max_percent": 36.66,
+      "memory_max_MiB": 118.6
+    },
+    {
+      "case": "monolito-c10",
+      "node": "cna-node1",
+      "service": "cna_minio",
+      "samples": 13,
+      "cpu_mean_percent": 1.7000000000000002,
+      "cpu_max_percent": 6.23,
+      "memory_max_MiB": 163.4
+    },
+    {
+      "case": "monolito-c10",
+      "node": "cna-node1",
+      "service": "cna_nats",
+      "samples": 13,
+      "cpu_mean_percent": 2.542307692307692,
+      "cpu_max_percent": 12.68,
+      "memory_max_MiB": 11.71
+    },
+    {
+      "case": "monolito-c10",
+      "node": "cna-node1",
+      "service": "cna_postgres",
+      "samples": 13,
+      "cpu_mean_percent": 16.663846153846155,
+      "cpu_max_percent": 28.54,
+      "memory_max_MiB": 53.63
+    },
+    {
+      "case": "monolito-c10",
+      "node": "cna-node1",
+      "service": "cna_search",
+      "samples": 13,
+      "cpu_mean_percent": 9.043846153846154,
+      "cpu_max_percent": 55.81,
+      "memory_max_MiB": 59.45
+    },
+    {
+      "case": "monolito-c50",
+      "node": "cna-node1",
+      "service": "cna_audit",
+      "samples": 13,
+      "cpu_mean_percent": 8.670769230769231,
+      "cpu_max_percent": 53.22,
+      "memory_max_MiB": 50.95
+    },
+    {
+      "case": "monolito-c50",
+      "node": "cna-node1",
+      "service": "cna_bridge",
+      "samples": 13,
+      "cpu_mean_percent": 10.315384615384614,
+      "cpu_max_percent": 28.86,
+      "memory_max_MiB": 57.59
+    },
+    {
+      "case": "monolito-c50",
+      "node": "cna-node1",
+      "service": "cna_export",
+      "samples": 13,
+      "cpu_mean_percent": 1.3853846153846154,
+      "cpu_max_percent": 8.38,
+      "memory_max_MiB": 72.58
+    },
+    {
+      "case": "monolito-c50",
+      "node": "cna-node1",
+      "service": "cna_export_redis",
+      "samples": 13,
+      "cpu_mean_percent": 1.2207692307692306,
+      "cpu_max_percent": 1.64,
+      "memory_max_MiB": 5.309
+    },
+    {
+      "case": "monolito-c50",
+      "node": "cna-node1",
+      "service": "cna_export_worker",
+      "samples": 13,
+      "cpu_mean_percent": 1.016923076923077,
+      "cpu_max_percent": 1.45,
+      "memory_max_MiB": 83.96
+    },
+    {
+      "case": "monolito-c50",
+      "node": "cna-node1",
+      "service": "cna_media",
+      "samples": 13,
+      "cpu_mean_percent": 11.43,
+      "cpu_max_percent": 55.42,
+      "memory_max_MiB": 121.4
+    },
+    {
+      "case": "monolito-c50",
+      "node": "cna-node1",
+      "service": "cna_minio",
+      "samples": 13,
+      "cpu_mean_percent": 2.519230769230769,
+      "cpu_max_percent": 17.4,
+      "memory_max_MiB": 162.4
+    },
+    {
+      "case": "monolito-c50",
+      "node": "cna-node1",
+      "service": "cna_nats",
+      "samples": 13,
+      "cpu_mean_percent": 1.0769230769230769,
+      "cpu_max_percent": 4.95,
+      "memory_max_MiB": 7.848
+    },
+    {
+      "case": "monolito-c50",
+      "node": "cna-node1",
+      "service": "cna_postgres",
+      "samples": 13,
+      "cpu_mean_percent": 17.482307692307693,
+      "cpu_max_percent": 26.88,
+      "memory_max_MiB": 52.21
+    },
+    {
+      "case": "monolito-c50",
+      "node": "cna-node1",
+      "service": "cna_search",
+      "samples": 13,
+      "cpu_mean_percent": 4.476923076923077,
+      "cpu_max_percent": 29.69,
+      "memory_max_MiB": 46.93
+    },
+    {
+      "case": "s1-c10",
+      "node": "cna-node1",
+      "service": "cna_audit",
+      "samples": 7,
+      "cpu_mean_percent": 7.095714285714286,
+      "cpu_max_percent": 46.82,
+      "memory_max_MiB": 62.09
+    },
+    {
+      "case": "s1-c10",
+      "node": "cna-node1",
+      "service": "cna_bridge",
+      "samples": 7,
+      "cpu_mean_percent": 6.5042857142857144,
+      "cpu_max_percent": 17.66,
+      "memory_max_MiB": 54.57
+    },
+    {
+      "case": "s1-c10",
+      "node": "cna-node1",
+      "service": "cna_export",
+      "samples": 7,
+      "cpu_mean_percent": 5.497142857142856,
+      "cpu_max_percent": 35.83,
+      "memory_max_MiB": 84.89
+    },
+    {
+      "case": "s1-c10",
+      "node": "cna-node1",
+      "service": "cna_export_redis",
+      "samples": 7,
+      "cpu_mean_percent": 2.858571428571429,
+      "cpu_max_percent": 14.21,
+      "memory_max_MiB": 5.062
+    },
+    {
+      "case": "s1-c10",
+      "node": "cna-node1",
+      "service": "cna_export_worker",
+      "samples": 7,
+      "cpu_mean_percent": 5.8585714285714285,
+      "cpu_max_percent": 36.23,
+      "memory_max_MiB": 96.03
+    },
+    {
+      "case": "s1-c10",
+      "node": "cna-node1",
+      "service": "cna_media",
+      "samples": 7,
+      "cpu_mean_percent": 3.4257142857142857,
+      "cpu_max_percent": 8.11,
+      "memory_max_MiB": 108.5
+    },
+    {
+      "case": "s1-c10",
+      "node": "cna-node1",
+      "service": "cna_minio",
+      "samples": 7,
+      "cpu_mean_percent": 1.02,
+      "cpu_max_percent": 1.21,
+      "memory_max_MiB": 163.2
+    },
+    {
+      "case": "s1-c10",
+      "node": "cna-node1",
+      "service": "cna_nats",
+      "samples": 7,
+      "cpu_mean_percent": 1.252857142857143,
+      "cpu_max_percent": 5.84,
+      "memory_max_MiB": 11.89
+    },
+    {
+      "case": "s1-c10",
+      "node": "cna-node1",
+      "service": "cna_postgres",
+      "samples": 7,
+      "cpu_mean_percent": 51.69714285714286,
+      "cpu_max_percent": 54.57,
+      "memory_max_MiB": 70.12
+    },
+    {
+      "case": "s1-c10",
+      "node": "cna-node1",
+      "service": "cna_search",
+      "samples": 7,
+      "cpu_mean_percent": 27.09142857142857,
+      "cpu_max_percent": 40.54,
+      "memory_max_MiB": 53.93
+    },
+    {
+      "case": "s1-c50",
+      "node": "cna-node1",
+      "service": "cna_audit",
+      "samples": 3,
+      "cpu_mean_percent": 4.95,
+      "cpu_max_percent": 13.91,
+      "memory_max_MiB": 56.01
+    },
+    {
+      "case": "s1-c50",
+      "node": "cna-node1",
+      "service": "cna_bridge",
+      "samples": 3,
+      "cpu_mean_percent": 0.9866666666666667,
+      "cpu_max_percent": 1.03,
+      "memory_max_MiB": 46.0
+    },
+    {
+      "case": "s1-c50",
+      "node": "cna-node1",
+      "service": "cna_export",
+      "samples": 3,
+      "cpu_mean_percent": 0.7033333333333333,
+      "cpu_max_percent": 0.98,
+      "memory_max_MiB": 72.58
+    },
+    {
+      "case": "s1-c50",
+      "node": "cna-node1",
+      "service": "cna_export_redis",
+      "samples": 3,
+      "cpu_mean_percent": 1.3433333333333335,
+      "cpu_max_percent": 1.77,
+      "memory_max_MiB": 5.062
+    },
+    {
+      "case": "s1-c50",
+      "node": "cna-node1",
+      "service": "cna_export_worker",
+      "samples": 3,
+      "cpu_mean_percent": 1.1233333333333333,
+      "cpu_max_percent": 1.34,
+      "memory_max_MiB": 83.72
+    },
+    {
+      "case": "s1-c50",
+      "node": "cna-node1",
+      "service": "cna_media",
+      "samples": 3,
+      "cpu_mean_percent": 14.496666666666664,
+      "cpu_max_percent": 37.8,
+      "memory_max_MiB": 120.7
+    },
+    {
+      "case": "s1-c50",
+      "node": "cna-node1",
+      "service": "cna_minio",
+      "samples": 3,
+      "cpu_mean_percent": 2.07,
+      "cpu_max_percent": 3.59,
+      "memory_max_MiB": 163.6
+    },
+    {
+      "case": "s1-c50",
+      "node": "cna-node1",
+      "service": "cna_nats",
+      "samples": 3,
+      "cpu_mean_percent": 0.5366666666666666,
+      "cpu_max_percent": 0.74,
+      "memory_max_MiB": 7.559
+    },
+    {
+      "case": "s1-c50",
+      "node": "cna-node1",
+      "service": "cna_postgres",
+      "samples": 3,
+      "cpu_mean_percent": 51.026666666666664,
+      "cpu_max_percent": 53.16,
+      "memory_max_MiB": 99.47
+    },
+    {
+      "case": "s1-c50",
+      "node": "cna-node1",
+      "service": "cna_search",
+      "samples": 3,
+      "cpu_mean_percent": 41.556666666666665,
+      "cpu_max_percent": 55.4,
+      "memory_max_MiB": 66.8
+    },
+    {
+      "case": "export-1",
+      "node": "cna-node1",
+      "service": "cna_audit",
+      "samples": 14,
+      "cpu_mean_percent": 8.248571428571427,
+      "cpu_max_percent": 38.91,
+      "memory_max_MiB": 61.15
+    },
+    {
+      "case": "export-1",
+      "node": "cna-node1",
+      "service": "cna_bridge",
+      "samples": 14,
+      "cpu_mean_percent": 9.116428571428571,
+      "cpu_max_percent": 26.78,
+      "memory_max_MiB": 57.45
+    },
+    {
+      "case": "export-1",
+      "node": "cna-node1",
+      "service": "cna_c2_export_0a3db9c7e033w1",
+      "samples": 14,
+      "cpu_mean_percent": 7.127142857142857,
+      "cpu_max_percent": 12.48,
+      "memory_max_MiB": 23.38
+    },
+    {
+      "case": "export-1",
+      "node": "cna-node1",
+      "service": "cna_export",
+      "samples": 14,
+      "cpu_mean_percent": 26.63357142857143,
+      "cpu_max_percent": 52.6,
+      "memory_max_MiB": 84.36
+    },
+    {
+      "case": "export-1",
+      "node": "cna-node1",
+      "service": "cna_export_redis",
+      "samples": 14,
+      "cpu_mean_percent": 3.2278571428571428,
+      "cpu_max_percent": 11.76,
+      "memory_max_MiB": 5.656
+    },
+    {
+      "case": "export-1",
+      "node": "cna-node1",
+      "service": "cna_export_worker",
+      "samples": 14,
+      "cpu_mean_percent": 12.42,
+      "cpu_max_percent": 48.68,
+      "memory_max_MiB": 97.68
+    },
+    {
+      "case": "export-1",
+      "node": "cna-node1",
+      "service": "cna_media",
+      "samples": 14,
+      "cpu_mean_percent": 2.626428571428572,
+      "cpu_max_percent": 3.41,
+      "memory_max_MiB": 108.8
+    },
+    {
+      "case": "export-1",
+      "node": "cna-node1",
+      "service": "cna_minio",
+      "samples": 14,
+      "cpu_mean_percent": 6.665,
+      "cpu_max_percent": 15.26,
+      "memory_max_MiB": 167.9
+    },
+    {
+      "case": "export-1",
+      "node": "cna-node1",
+      "service": "cna_nats",
+      "samples": 14,
+      "cpu_mean_percent": 1.5914285714285714,
+      "cpu_max_percent": 5.32,
+      "memory_max_MiB": 8.336
+    },
+    {
+      "case": "export-1",
+      "node": "cna-node1",
+      "service": "cna_postgres",
+      "samples": 14,
+      "cpu_mean_percent": 19.755714285714284,
+      "cpu_max_percent": 32.27,
+      "memory_max_MiB": 53.29
+    },
+    {
+      "case": "export-1",
+      "node": "cna-node1",
+      "service": "cna_search",
+      "samples": 14,
+      "cpu_mean_percent": 2.2278571428571428,
+      "cpu_max_percent": 12.74,
+      "memory_max_MiB": 59.99
+    },
+    {
+      "case": "export-3",
+      "node": "cna-node1",
+      "service": "cna_audit",
+      "samples": 7,
+      "cpu_mean_percent": 10.66,
+      "cpu_max_percent": 49.12,
+      "memory_max_MiB": 63.75
+    },
+    {
+      "case": "export-3",
+      "node": "cna-node1",
+      "service": "cna_bridge",
+      "samples": 7,
+      "cpu_mean_percent": 8.811428571428571,
+      "cpu_max_percent": 26.67,
+      "memory_max_MiB": 50.14
+    },
+    {
+      "case": "export-3",
+      "node": "cna-node1",
+      "service": "cna_c2_export_0a3db9c7e033w3",
+      "samples": 7,
+      "cpu_mean_percent": 7.637142857142857,
+      "cpu_max_percent": 10.16,
+      "memory_max_MiB": 23.19
+    },
+    {
+      "case": "export-3",
+      "node": "cna-node1",
+      "service": "cna_export",
+      "samples": 7,
+      "cpu_mean_percent": 21.19142857142857,
+      "cpu_max_percent": 44.65,
+      "memory_max_MiB": 83.76
+    },
+    {
+      "case": "export-3",
+      "node": "cna-node1",
+      "service": "cna_export_redis",
+      "samples": 7,
+      "cpu_mean_percent": 2.544285714285714,
+      "cpu_max_percent": 3.28,
+      "memory_max_MiB": 5.875
+    },
+    {
+      "case": "export-3",
+      "node": "cna-node1",
+      "service": "cna_export_worker",
+      "samples": 7,
+      "cpu_mean_percent": 20.974285714285713,
+      "cpu_max_percent": 75.5,
+      "memory_max_MiB": 253.39000000000004
+    },
+    {
+      "case": "export-3",
+      "node": "cna-node1",
+      "service": "cna_media",
+      "samples": 7,
+      "cpu_mean_percent": 6.7128571428571435,
+      "cpu_max_percent": 30.59,
+      "memory_max_MiB": 108.7
+    },
+    {
+      "case": "export-3",
+      "node": "cna-node1",
+      "service": "cna_minio",
+      "samples": 7,
+      "cpu_mean_percent": 9.961428571428572,
+      "cpu_max_percent": 15.4,
+      "memory_max_MiB": 165.6
+    },
+    {
+      "case": "export-3",
+      "node": "cna-node1",
+      "service": "cna_nats",
+      "samples": 7,
+      "cpu_mean_percent": 2.2642857142857147,
+      "cpu_max_percent": 9.31,
+      "memory_max_MiB": 12.92
+    },
+    {
+      "case": "export-3",
+      "node": "cna-node1",
+      "service": "cna_postgres",
+      "samples": 7,
+      "cpu_mean_percent": 19.854285714285712,
+      "cpu_max_percent": 28.44,
+      "memory_max_MiB": 36.5
+    },
+    {
+      "case": "export-3",
+      "node": "cna-node1",
+      "service": "cna_search",
+      "samples": 7,
+      "cpu_mean_percent": 5.467142857142856,
+      "cpu_max_percent": 32.26,
+      "memory_max_MiB": 66.46
+    }
+  ],
+  "quality": [
+    {
+      "file": "F7-E8-arqwebserver-20261115T031439Z.jsonl",
+      "rows": 2164,
+      "errors": 0
+    },
+    {
+      "file": "F7-E8-cna-node1-20261115T031455Z.jsonl",
+      "rows": 668,
+      "errors": 0
+    }
+  ],
+  "source_sha256": {
+    "F7-C2-busqueda\\monolito-c10-20261115T031545Z.json": "3e45eec65537710404f1301158601482d6fb90bd362e8b2ac6ee4b371d66af69",
+    "F7-C2-busqueda\\monolito-c10-20261115T031826Z.json": "d45aa42869d0c068a2fa97ca0e8bd9e30693f22d814f95c98f8f54c0f57c2d16",
+    "F7-C2-busqueda\\monolito-c50-20261115T032210Z.json": "6801294734330b5c12885a59979eb501474344590eed19356a44f2c103a80e3c",
+    "F7-C2-busqueda\\s1-c10-20261115T032432Z.json": "bac758db0929c58926d530b3a1f0f122b70d8a04723c0bfb33af0259d6fb071b",
+    "F7-C2-busqueda\\s1-c50-20261115T032735Z.json": "d3cb288e8033c7b9c50e01ba79f846cc0021c668d11e1ab9e9823a649c23cf2d",
+    "F7-C2-export\\workers-1-0a3db9c7e033w1.json": "b483da7df40e4acd4b6bf407c8f3b53ecc9f89e46ac955ea58ca239bf9422e7c",
+    "F7-C2-export\\workers-3-0a3db9c7e033w3.json": "e6e58ee5c038aa70baa3fac71d85aa98f21a6ed050631fb63c89c19df4cdb25a",
+    "F7-C2-recursos\\F7-E8-arqwebserver-20261115T031439Z.jsonl": "5754d9543b493be4d7c93a5d210e872d33f0e42b82cb3ff3147954b413c619b9",
+    "F7-C2-recursos\\F7-E8-cna-node1-20261115T031455Z.jsonl": "70082cdb5bf4746bed2599124b0bee7beeba94a6b5a70318bc4a1e9962b18565"
+  }
+}

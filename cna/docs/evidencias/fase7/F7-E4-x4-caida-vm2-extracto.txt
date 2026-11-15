@@ -1,0 +1,28 @@
+Extracto comunicado por el usuario. Registro completo pendiente de copiar de VM-1.
+2026-11-15T01:29:03.083654+00:00 Nodo VM-2: ready ; readyz: {"search": 200, "audit": 200, "export": 200, "media": 200, "bridge": 200} ; diez tareas Running: True
+2026-11-15T01:29:07.917829+00:00 Nodo VM-2: ready ; readyz: {"search": 200, "audit": 200, "export": 200, "media": 200, "bridge": 200} ; diez tareas Running: True
+2026-11-15T01:29:12.637262+00:00 Nodo VM-2: ready ; readyz: {"search": 200, "audit": 503, "export": 200, "media": 200, "bridge": 200} ; diez tareas Running: True
+2026-11-15T01:29:12.998131+00:00 DESPUES: nuevo boot_id: 26141676-e0a8-41b6-9126-ee7e5b6a55c4
+cna_audit c9f0a859f433 healthy
+cna_bridge 0d5f6893f780 healthy
+cna_export 4cb1c3c1f7e2 healthy
+cna_export_redis 5c0cf17b724b healthy
+cna_export_worker 1e4876685020 healthy
+cna_media 858c2594880a healthy
+cna_minio 29ea6222ead2 healthy
+cna_nats c728a0a3750d healthy
+cna_postgres ef639b7186ac healthy
+cna_search 14114c724def healthy
+2026-11-15T01:29:13.003666+00:00 MONOLITO_HTTP_200_MUESTRAS= 70
+2026-11-15T01:29:13.003741+00:00 RECUPERACION_DESDE_MARCA_PREVIA_ENCENDIDO_SEGUNDOS=174.870
+2026-11-15T01:29:13.003785+00:00 VENTANA_DOWN_HASTA_CONVERGENCIA_SEGUNDOS=215.388
+2026-11-15T01:29:13.003798+00:00 PASS X4 / F7-E4 / CA-5: VM-2 reiniciada, BookStack disponible y diez servicios recuperados sin intervencion manual en Docker.
+
+Revision de la evidencia: boot_id cambiado, diez healthy y monolito 200
+en 70 muestras confirmados por el script. Hubo cinco readyz 200 en muestras
+previas, pero auditoria dio 503 en la ultima consulta. El script original
+terminaba al recibir el snapshot healthy sin exigir que los readyz de esa
+iteracion siguieran en 200. Por eso, 174.870 s no debe describirse como
+confirmacion final simultanea de diez healthy y cinco readyz 200.
+Se conserva el resultado literal y se corrige el criterio de terminacion;
+queda pendiente una comprobacion actual de readiness, sin repetir el apagado.

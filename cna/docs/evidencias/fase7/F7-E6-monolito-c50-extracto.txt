@@ -1,0 +1,22 @@
+Resultado comunicado por el usuario desde cna-node1.
+Inicio UTC: 2026-11-15T03:22:20.828077+00:00
+Fin UTC: 2026-11-15T03:23:09.399752+00:00
+Generador: cna-node1; entrada Nginx VM-1, HTTPS TLSv1.3.
+Destino: bookstack.local/search?term=beta
+Concurrency Level: 50
+Time taken for tests: 48.468 seconds
+Complete requests: 1000
+Failed requests: 0
+Codigos HTTP observados: {"200": 1000}
+Requests per second: 20.63
+RPS HTTP 200: 20.63216967896344
+Time per request: 2423.391 ms (mean)
+Time per request: 48.468 ms (mean, across all concurrent requests)
+Percentiles ms: p50=2406; p95=2663; p99=2738; max=2885.
+Comprobacion posterior pagina 3/beta HTTP 200: True
+No se cambio rate limiting ni el limite de concurrencia de S1.
+2026-11-15T03:23:12.720881+00:00 MEDICION REGISTRADA: monolito-c50.
+Archivos generados en VM-2:
+/home/arqweb/F7-C2-busqueda/monolito-c50-20261115T032210Z.txt
+JSON y CSV con igual prefijo.
+F7-E6 pendiente de ambos escenarios S1 y consolidacion; F7-E7/F7-E8 independientes.

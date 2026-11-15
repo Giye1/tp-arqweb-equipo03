@@ -8,7 +8,7 @@ import json
 IMAGES = {
     'audit': 'cna-audit-svc:1.0.0-87c76ad-db4af96523a3',
     'bridge': 'cna-event-bridge-svc:1.0.0-87c76ad-7135bd137bad',
-    'search': 'cna-search-svc:1.0.0-87c76ad-021cea696896',
+    'search': 'cna-search-svc:1.0.1-1544840-379b3b71c79e',
     'export': 'cna-export-svc:1.0.0-a151dc4-e9c7ee889430',
     'export_worker': 'cna-export-svc:1.0.0-a151dc4-e9c7ee889430',
     'media': 'cna-media-svc:1.0.0-a151dc4-fc03bcebeae1',

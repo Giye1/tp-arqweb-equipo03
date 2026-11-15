@@ -1,0 +1,13 @@
+Extracto de actualizacion comunicado por el usuario desde arqwebserver.
+verify: Service cna_search converged
+Tres consultas iniciales readyz: HTTP 503; luego comprobacion satisfactoria.
+bookstack_calls_in_flight 0.0
+bookstack_calls_limit 2.0
+bookstack_circuit_state 0.0
+BookStack login: HTTP 200
+2026-11-15T01:51:33+00:00
+S1 actualizado: cna-search-svc:1.0.1-1544840-379b3b71c79e
+PASS preparacion X5: S1 ready y protecciones disponibles. No se aplico latencia.
+
+Esto confirma la preparacion, no un resultado de X5 con tc netem.
+Registro completo PRE-F7-X5-S1-actualizacion.txt pendiente de copiar de VM-1.

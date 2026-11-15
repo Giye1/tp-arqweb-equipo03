@@ -1,0 +1,11 @@
+Extracto final comunicado por Guillermo; no sustituye el registro completo de VM-1.
+2026-11-15T01:15:27.445610+00:00 t=119.749s job: running
+2026-11-15T01:15:29.461975+00:00 t=121.766s job: running
+2026-11-15T01:15:31.485260+00:00 t=123.789s job: done
+2026-11-15T01:15:32.341777+00:00 Worker que completo: 042a00d6f15b ; intentos: 2 ; mensaje sin pendientes: ACK confirmado.
+2026-11-15T01:15:32.341939+00:00 Objeto: 946638b7-825e-4c77-9fd3-790d2a2f84d9.pdf ; bytes: 720819
+2026-11-15T01:15:32.341989+00:00 RECUPERACION_CONFIRMADA_SEGUNDOS=123.789
+2026-11-15T01:15:32.342007+00:00 Medida desde SIGKILL hasta observar done por gateway; incluye espera de reclamacion y muestreo.
+2026-11-15T01:15:32.342024+00:00 PASS X3 / F7-E3: job running interrumpido, recuperado por otro worker y terminado sin quedar bloqueado.
+Restaurando S3 worker a una replica...
+S3 worker: una replica. No se cambiaron imagenes, secretos ni contenido de BookStack.
