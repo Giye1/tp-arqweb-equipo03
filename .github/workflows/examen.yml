@@ -1,0 +1,41 @@
+name: Examen · notify-svc
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  examen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Instalar dependencias
+        run: |
+          docker compose version
+          make .venv-examen/.examen-deps
+      - name: Pruebas y regresión
+        run: make examen-test
+      - name: Integración real
+        if: ${{ !cancelled() }}
+        run: make examen-e2e
+      - name: Verificar evidencias
+        if: ${{ !cancelled() }}
+        run: bash examen/verificar.sh
+      - name: Publicar resultados
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-examen
+          path: |
+            resultados/*.xml
+            resultados/verificacion.json
+            resultados/diagnosticos/
+          if-no-files-found: error

@@ -55,6 +55,18 @@
       ]
     },
     {
+      "job_name": "cna-notify",
+      "static_configs": [
+        {
+          "targets": ["192.168.95.129:8087"],
+          "labels": {
+            "service": "notify-svc",
+            "node": "cna-node1"
+          }
+        }
+      ]
+    },
+    {
       "job_name": "cna-http-worker",
       "metrics_path": "/worker-metrics",
       "scrape_timeout": "8s",

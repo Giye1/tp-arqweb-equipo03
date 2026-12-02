@@ -8,8 +8,9 @@ Los paquetes Python usan nombres con guion bajo; sus carpetas de imagen usan gui
 | S2 | [audit_svc](audit_svc/) | [audit-svc](audit-svc/Dockerfile) | test_audit.py |
 | S3 API/worker | [export_svc](export_svc/) | [export-svc](export-svc/Dockerfile) | test_export.py |
 | S4 | [media_svc](media_svc/) | [media-svc](media-svc/Dockerfile) | test_media.py |
+| Variante B | [notify_svc](notify_svc/) | [notify-svc](notify-svc/Dockerfile) | test_notify.py |
 | Puente | [event_bridge](event_bridge/) | [event-bridge](event-bridge/Dockerfile) | test_bridge.py |
 
 `audit_svc/telemetry.py` es una biblioteca compartida de trazas opt-in; `test_telemetry.py` prueba propagación, parentesco y ausencia de secretos. No es otro proceso de negocio.
 
-Instalar los locks en un entorno virtual de desarrollo: `pip install -r requirements.lock -r export-requirements.lock -r media-requirements.lock`. Desde esta carpeta, `python -m unittest discover -s tests -v` ejecuta las pruebas con un comando y dependencias simuladas. Las evidencias reales de broker/DB/gateway se conservan aparte. No se deben ejecutar los ensayos de caos contra un entorno que no sea el laboratorio.
+Instalar los locks en un entorno virtual de desarrollo: `pip install -r notify-requirements.in -r export-requirements.lock -r media-requirements.lock`. Desde esta carpeta, `python -m unittest discover -s tests -v` ejecuta las pruebas con un comando y dependencias simuladas. Las evidencias reales de broker/DB/gateway se conservan aparte. No se deben ejecutar los ensayos de caos contra un entorno que no sea el laboratorio.

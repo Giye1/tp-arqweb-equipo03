@@ -5,3 +5,13 @@ services/.venv/
 services/**/__pycache__/
 !contracts/
 !contracts/*.yaml
+
+# Material privado excluido incluso bajo los árboles de código permitidos
+**/.env*
+**/*.key
+**/*.pem
+**/*.secret
+**/*.token
+**/credentials.json
+**/secrets/
+**/.secrets/

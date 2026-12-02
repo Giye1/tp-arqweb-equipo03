@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant J as NATS JetStream
+    participant N as notify-svc
+    participant P as PostgreSQL
+    participant R as Receptor
+    J->>N: evento de página
+    N->>P: Guardar evento y entrega pendiente
+    P-->>N: Commit
+    N-->>J: ACK
+    N->>R: POST firmado, intento 1
+    R-->>N: HTTP 500
+    N->>P: Guardar intento 1 y programar +1 s
+    N->>R: POST firmado, intento 2
+    R-->>N: HTTP 500
+    N->>P: Guardar intento 2 y programar +2 s
+    N->>R: POST firmado, intento 3
+    R-->>N: HTTP 200
+    N->>P: Guardar intento 3 y estado delivered

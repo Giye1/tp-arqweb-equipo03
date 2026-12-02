@@ -1,0 +1,73 @@
+name: cna-notify-examen
+
+services:
+  postgres:
+    image: postgres:17.6-alpine
+    environment:
+      POSTGRES_USER: notify
+      POSTGRES_DB: notify
+      POSTGRES_PASSWORD: ${NOTIFY_TEST_DB_PASSWORD:?generate a test password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "notify", "-d", "notify"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  nats:
+    image: nats:2.11.8-alpine
+    command: ["-js", "-sd", "/data"]
+    ports:
+      - "127.0.0.1::4222"
+    volumes:
+      - nats_data:/data
+
+  stubs:
+    image: python:3.13-slim-bookworm
+    command: ["python", "-B", "/stubs/receiver.py"]
+    volumes:
+      - ./stubs:/stubs:ro
+    ports:
+      - "127.0.0.1::8090"
+
+  notify:
+    build:
+      context: ../cna
+      dockerfile: services/notify-svc/Dockerfile
+    environment:
+      NOTIFY_DATABASE_URL: postgresql://notify:${NOTIFY_TEST_DB_PASSWORD:?generate a test password}@postgres:5432/notify
+      NOTIFY_ENCRYPTION_KEY: ${NOTIFY_ENCRYPTION_KEY:?generate a Fernet key}
+      NOTIFY_ALLOW_PRIVATE_TARGETS: ${NOTIFY_ALLOW_PRIVATE_TARGETS:-0}
+      NOTIFY_NATS_URL: nats://nats:4222
+    ports:
+      - "127.0.0.1::8000"
+    depends_on:
+      nats:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  gateway:
+    image: nginx:1.28-alpine
+    ports:
+      - "127.0.0.1::80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      notify:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/v2/subscriptions"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  postgres_data:
+  nats_data:

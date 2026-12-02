@@ -31,3 +31,15 @@ __pycache__/
 
 # Solo cna/INFORME.pdf es la publicación del informe; salida local de compilación.
 /cna/docs/informe/Informe_TP_I_II.pdf
+
+# Automatización del examen y material privado local
+/.venv-examen/
+/resultados/
+/examen/evidencias/salidas/
+*.secret
+*.token
+*.p12
+*.pfx
+credentials.json
+secrets/
+.secrets/

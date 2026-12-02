@@ -1,0 +1,282 @@
+openapi: 3.1.0
+info:
+  title: notify-svc
+  version: 0.2.0
+paths:
+  /healthz:
+    get:
+      summary: Health
+      operationId: health_healthz_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /readyz:
+    get:
+      summary: Readiness
+      operationId: readiness_readyz_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /v2/subscriptions:
+    get:
+      summary: List Subscriptions
+      operationId: list_subscriptions_v2_subscriptions_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/SubscriptionView'
+                type: array
+                title: Response List Subscriptions V2 Subscriptions Get
+        '503':
+          description: Storage unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    post:
+      summary: Create Subscription
+      operationId: create_subscription_v2_subscriptions_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubscriptionInput'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                const: no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubscriptionCreated'
+        '422':
+          description: Invalid input or destination
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Storage unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /v2/subscriptions/{id}:
+    delete:
+      summary: Delete Subscription
+      operationId: delete_subscription_v2_subscriptions__id__delete
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Id
+      responses:
+        '204':
+          description: Successful Response
+        '404':
+          description: Subscription not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Invalid subscription ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Storage unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /v2/subscriptions/{id}/deliveries:
+    get:
+      summary: List Deliveries
+      operationId: list_deliveries_v2_subscriptions__id__deliveries_get
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DeliveryView'
+                title: Response List Deliveries V2 Subscriptions  Id  Deliveries Get
+        '404':
+          description: Subscription not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Invalid subscription ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Storage unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /metrics:
+    get:
+      summary: Metrics
+      operationId: metrics_metrics_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            text/plain:
+              schema:
+                type: string
+components:
+  schemas:
+    DeliveryView:
+      properties:
+        event_id:
+          type: string
+          format: uuid
+          title: Event Id
+        state:
+          type: string
+          enum:
+          - pending
+          - in_flight
+          - delivered
+          - failed
+          - cancelled
+          title: State
+        attempts:
+          type: integer
+          maximum: 5.0
+          minimum: 0.0
+          title: Attempts
+        last_http_status:
+          anyOf:
+          - type: integer
+            maximum: 599.0
+            minimum: 100.0
+          - type: 'null'
+          title: Last Http Status
+      type: object
+      required:
+      - event_id
+      - state
+      - attempts
+      - last_http_status
+      title: DeliveryView
+    ErrorResponse:
+      properties:
+        detail:
+          type: string
+          title: Detail
+      type: object
+      required:
+      - detail
+      title: ErrorResponse
+    SubscriptionCreated:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        secret:
+          type: string
+          title: Secret
+      type: object
+      required:
+      - id
+      - secret
+      title: SubscriptionCreated
+    SubscriptionInput:
+      properties:
+        target_url:
+          type: string
+          maxLength: 2083
+          minLength: 1
+          format: uri
+          title: Target Url
+        events:
+          items:
+            type: string
+            enum:
+            - bookstack.page.created
+            - bookstack.page.updated
+            - bookstack.page.deleted
+          type: array
+          maxItems: 3
+          minItems: 1
+          title: Events
+      additionalProperties: false
+      type: object
+      required:
+      - target_url
+      - events
+      title: SubscriptionInput
+    SubscriptionView:
+      properties:
+        target_url:
+          type: string
+          maxLength: 2083
+          minLength: 1
+          format: uri
+          title: Target Url
+        events:
+          items:
+            type: string
+            enum:
+            - bookstack.page.created
+            - bookstack.page.updated
+            - bookstack.page.deleted
+          type: array
+          maxItems: 3
+          minItems: 1
+          title: Events
+        id:
+          type: string
+          format: uuid
+          title: Id
+      additionalProperties: false
+      type: object
+      required:
+      - target_url
+      - events
+      - id
+      title: SubscriptionView

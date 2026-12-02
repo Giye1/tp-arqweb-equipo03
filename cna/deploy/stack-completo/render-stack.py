@@ -2,6 +2,7 @@
 
 Solo configura rutas a secretos externos; no recibe valores de credenciales.
 """
+import argparse
 import copy
 import json
 
@@ -17,12 +18,16 @@ IMAGES = {
 }
 
 
-def manifest():
+def manifest(notify_image=None, allow_private_targets=False):
+    images = dict(IMAGES)
+    vm1_ip = '192.168.95.128' if notify_image else '192.168.145.129'
+    if notify_image:
+        images['notify'] = notify_image
     services = {}
     secrets = set()
 
     def service(name, memory, cpu='0.50', **fields):
-        item = {'image': IMAGES[name], 'networks': ['backend'],
+        item = {'image': images[name], 'networks': ['backend'],
                 'deploy': {'replicas': 1, 'placement': {'constraints': ['node.hostname == cna-node1']},
                            'restart_policy': {'condition': 'any', 'delay': '5s'},
                            'update_config': {'parallelism': 1, 'order': 'stop-first'},
@@ -89,7 +94,7 @@ def manifest():
                    PGPASSWORD_FILE='/run/secrets/'+password,
                    SERVICE_API_KEY_FILE='/run/secrets/'+('webhook_token' if name=='bridge' else api_key),
                    MAX_EVENT_ATTEMPTS='5',
-                   OTEL_EXPORTER_OTLP_TRACES_ENDPOINT='http://192.168.145.129:9088/v1/traces')
+                   OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=f'http://{vm1_ip}:9088/v1/traces')
         mounted = ['nats_token', password, api_key]
         configs = []
         extra = {}
@@ -101,7 +106,7 @@ def manifest():
             env.update(book_env, BOOKSTACK_TOKEN_FILE='/run/secrets/bookstack_api_token',
                        BOOKSTACK_PAGE_SIZE='100', RECONCILE_SECONDS='60')
             configs.append(ca)
-            extra['extra_hosts'] = ['bookstack.local:192.168.145.129']
+            extra['extra_hosts'] = [f'bookstack.local:{vm1_ip}']
         service(name, memory, cpu, **copy.deepcopy(app), environment=env,
                 secrets=mounted, configs=configs, ports=ports, **extra)
 
@@ -116,13 +121,13 @@ def manifest():
                    S3_ACCESS_KEY_FILE='/run/secrets/export_s3_access_key',
                    S3_SECRET_KEY_FILE='/run/secrets/export_s3_secret_key', EXPORT_URL_TTL='60')
         service(name, memory, **copy.deepcopy(app), environment=env,
-            extra_hosts=['bookstack.local:192.168.145.129'], configs=[ca],
+            extra_hosts=[f'bookstack.local:{vm1_ip}'], configs=[ca],
             secrets=['export_api_key', 'export_redis_password', 'export_s3_access_key',
                      'export_s3_secret_key', 'nats_token', {'source': token, 'target': 'bookstack_token'}],
             **({'ports': [port(8083)]} if role=='api' else {}))
     media = copy.deepcopy(app)
     media['volumes'] = [tmpfs(33554432)]
-    service('media', 320, **media, configs=[ca], extra_hosts=['bookstack.local:192.168.145.129'],
+    service('media', 320, **media, configs=[ca], extra_hosts=[f'bookstack.local:{vm1_ip}'],
         ports=[port(8084)], secrets=['media_api_key', 'media_s3_access_key', 'media_s3_secret_key',
                                   'nats_token', {'source': 'bookstack_api_token', 'target': 'bookstack_token'}],
         environment=dict(nats_env, **book_env, SERVICE_API_KEY_FILE='/run/secrets/media_api_key',
@@ -130,6 +135,24 @@ def manifest():
             S3_ACCESS_KEY_FILE='/run/secrets/media_s3_access_key',
             S3_SECRET_KEY_FILE='/run/secrets/media_s3_secret_key',
             BOOKSTACK_TOKEN_FILE='/run/secrets/bookstack_token'))
+    if notify_image:
+        def notify_secret(name):
+            return {'source': name, 'target': name, 'uid': '10001', 'gid': '10001', 'mode': 256}
+
+        service('notify', 192, **copy.deepcopy(app),
+            ports=[port(8087)],
+            secrets=[notify_secret(name) for name in ('notify_db_password', 'notify_encryption_key', 'nats_token')],
+            environment={
+                'PGHOST': 'postgres', 'PGDATABASE': 'notify_db', 'PGUSER': 'notify_owner',
+                'NOTIFY_DB_PASSWORD_FILE': '/run/secrets/notify_db_password',
+                'NOTIFY_ENCRYPTION_KEY_FILE': '/run/secrets/notify_encryption_key',
+                'NOTIFY_NATS_URL': 'nats://nats:4222',
+                'NOTIFY_NATS_TOKEN_FILE': '/run/secrets/nats_token',
+                'NOTIFY_ALLOW_PRIVATE_TARGETS': '1' if allow_private_targets else '0',
+                'NOTIFY_WORKERS': '4',
+            },
+            healthcheck=health(['CMD', 'python', '-c',
+                "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=2)"]))
     configs = {name: {'external': True, 'name': '${'+name.upper()+'_CONFIG}'}
                for name in ['postgres_init', 'nats_config', 'nats_start', 'redis_start']}
     configs['bookstack_ca'] = {'external': True, 'name': 'cna_bookstack_ca_v1'}
@@ -142,4 +165,14 @@ def manifest():
 
 
 if __name__ == '__main__':
-    print(json.dumps(manifest(), indent=2))
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--notify-image', help='Imagen notify-svc con etiqueta explícita o digest')
+    parser.add_argument('--allow-private-targets', action='store_true')
+    args = parser.parse_args()
+    if args.notify_image:
+        image_ref = args.notify_image.rsplit('/', 1)[-1]
+        if ':' not in image_ref or image_ref.endswith(':latest'):
+            parser.error('--notify-image requiere una etiqueta explícita distinta de latest o un digest')
+    elif args.allow_private_targets:
+        parser.error('--allow-private-targets requiere --notify-image')
+    print(json.dumps(manifest(args.notify_image, args.allow_private_targets), indent=2))
