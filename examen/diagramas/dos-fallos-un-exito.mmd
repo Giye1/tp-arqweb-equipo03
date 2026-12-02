@@ -4,7 +4,7 @@ sequenceDiagram
     participant P as PostgreSQL
     participant R as Receptor
     J->>N: evento de página
-    N->>P: Guardar evento y entrega pendiente
+    N->>P: Guardar evento y entrega pendiente en una transacción
     P-->>N: Commit
     N-->>J: ACK
     N->>R: POST firmado, intento 1
@@ -16,3 +16,4 @@ sequenceDiagram
     N->>R: POST firmado, intento 3
     R-->>N: HTTP 200
     N->>P: Guardar intento 3 y estado delivered
+    Note over N,R: Una caída tras el HTTP 200 y antes del commit puede provocar otro POST

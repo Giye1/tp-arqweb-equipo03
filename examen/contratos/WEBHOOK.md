@@ -31,4 +31,6 @@ signature = "sha256=" + hex(HMAC_SHA256(
 - T3 verifica un único intento para 400 y estado `failed`. Un receptor de
   10 segundos no debe retrasar a un receptor sano más de un segundo.
 - T4 reinicia el servicio con un reintento pendiente y comprueba recuperación
-  y ausencia de duplicados registrados como exitosos.
+  y ausencia de duplicados registrados como exitosos en ese escenario.
+  Para la ventana entre aceptación HTTP y persistencia de `delivered`,
+  véase el [límite distribuido en ADR-011](../adr/ADR-011.md#límite-de-exactamente-una-vez).

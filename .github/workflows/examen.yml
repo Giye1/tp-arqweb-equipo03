@@ -2,7 +2,13 @@ name: Examen · notify-svc
 
 on:
   pull_request:
+    branches:
+      - Primer-Final-CNA
   push:
+    branches:
+      - Primer-Final-CNA
+    tags:
+      - examen-final
   workflow_dispatch:
 
 permissions:

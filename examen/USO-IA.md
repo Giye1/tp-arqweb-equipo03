@@ -37,3 +37,24 @@ Compose. El verificador terminó con código 0 y registró R1–R5 y T1–T4
 como aprobados, con cero errores, fallos u omisiones en las tres suites.
 El operador reportó una diferencia de **0,173 s** entre recepciones en
 T3. El XML confirma que T3 pasó y la medición puntual procede de consola.
+
+## Cierre de evidencias operativas
+
+El operador realizó las ediciones reales y recuperó los registros de
+Docker para E1-02. Codex usó Git para comprobar la rama y el alcance de
+los cambios, SHA-256 para verificar la integridad de los originales y
+un visor local para revisar las dos capturas. Contrastó el colector con
+el logger de notify-svc, corrigió la lectura de stderr y usó Python y
+`unittest` para probar la corrección con un subproceso local. La
+conciliación offline leyó los tres archivos de E1-02 y reprodujo 30
+intentos y cinco recuperaciones. Las firmas se validaron en el receptor
+durante la ejecución real y quedaron registradas en las recepciones.
+
+Codex contrastó la implementación, ADR, contratos, diagrama y cobertura
+R1–R5 mediante los archivos del repositorio. Validó sintaxis de Python y
+YAML, comprobó el diff y revisó los archivos de entrega mediante
+patrones de credenciales y revisión visual de capturas. Las pruebas
+offline de cierre se realizaron sin nuevas ediciones ni intervenciones
+en las VM. También se volvieron a comprobar los SHA-256 de los tres
+JUnit y su correspondencia con las 110 pruebas aprobadas en el informe
+existente. La ejecución de GitHub Actions queda pendiente.

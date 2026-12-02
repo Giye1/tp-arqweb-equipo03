@@ -1,0 +1,482 @@
+{
+  "resultado": "incompleto",
+  "libro_id": 2,
+  "contenedor": "ex-b-e1-f2388613c35a40759a19b6d7429b095c",
+  "imagen": "python:3.13-slim-bookworm",
+  "paginas": [
+    {
+      "indice": 1,
+      "nombre": "EX-B-E1-02 f2388613c35a40759a19b6d7429b095c 01",
+      "page_id": 26,
+      "fase": "activo",
+      "inicio": 1796227182.1915224,
+      "inicio_monotonico": 20807.833956472,
+      "edicion_confirmada": 1796227182.6360097,
+      "confirmacion_monotonica": 20808.278445234,
+      "event_id": "2c0aa911-d23d-464d-80f8-456d1ab8b2dd",
+      "entrega": {
+        "event_id": "2c0aa911-d23d-464d-80f8-456d1ab8b2dd",
+        "state": "delivered",
+        "attempts": 1,
+        "last_http_status": 200
+      },
+      "recepciones": [
+        {
+          "event_id": "2c0aa911-d23d-464d-80f8-456d1ab8b2dd",
+          "page_id": 26,
+          "received_at": 1796227182.9979367,
+          "hmac_valido": true,
+          "http_status": 200
+        }
+      ],
+      "latencia_edicion_a_recepcion_ms": 806.414,
+      "intentos": [],
+      "intentos_conciliados": false
+    },
+    {
+      "indice": 2,
+      "nombre": "EX-B-E1-02 f2388613c35a40759a19b6d7429b095c 02",
+      "page_id": 27,
+      "fase": "activo",
+      "inicio": 1796227184.7676682,
+      "inicio_monotonico": 20810.410101719,
+      "edicion_confirmada": 1796227185.0408885,
+      "confirmacion_monotonica": 20810.683323166,
+      "event_id": "19509e6f-3216-4144-8357-326378707811",
+      "entrega": {
+        "event_id": "19509e6f-3216-4144-8357-326378707811",
+        "state": "delivered",
+        "attempts": 1,
+        "last_http_status": 200
+      },
+      "recepciones": [
+        {
+          "event_id": "19509e6f-3216-4144-8357-326378707811",
+          "page_id": 27,
+          "received_at": 1796227185.3458474,
+          "hmac_valido": true,
+          "http_status": 200
+        }
+      ],
+      "latencia_edicion_a_recepcion_ms": 578.179,
+      "intentos": [],
+      "intentos_conciliados": false
+    },
+    {
+      "indice": 3,
+      "nombre": "EX-B-E1-02 f2388613c35a40759a19b6d7429b095c 03",
+      "page_id": 28,
+      "fase": "activo",
+      "inicio": 1796227185.8042858,
+      "inicio_monotonico": 20811.446718867,
+      "edicion_confirmada": 1796227186.0775223,
+      "confirmacion_monotonica": 20811.719956081,
+      "event_id": "26b2fa39-ab91-4f3f-9e49-5b27a2ea9609",
+      "entrega": {
+        "event_id": "26b2fa39-ab91-4f3f-9e49-5b27a2ea9609",
+        "state": "delivered",
+        "attempts": 1,
+        "last_http_status": 200
+      },
+      "recepciones": [
+        {
+          "event_id": "26b2fa39-ab91-4f3f-9e49-5b27a2ea9609",
+          "page_id": 28,
+          "received_at": 1796227186.295407,
+          "hmac_valido": true,
+          "http_status": 200
+        }
+      ],
+      "latencia_edicion_a_recepcion_ms": 491.121,
+      "intentos": [],
+      "intentos_conciliados": false
+    },
+    {
+      "indice": 4,
+      "nombre": "EX-B-E1-02 f2388613c35a40759a19b6d7429b095c 04",
+      "page_id": 29,
+      "fase": "activo",
+      "inicio": 1796227186.8743923,
+      "inicio_monotonico": 20812.516825542,
+      "edicion_confirmada": 1796227187.2168012,
+      "confirmacion_monotonica": 20812.859235995,
+      "event_id": "65510d25-cdb4-4614-996e-bcbc245dffc1",
+      "entrega": {
+        "event_id": "65510d25-cdb4-4614-996e-bcbc245dffc1",
+        "state": "delivered",
+        "attempts": 1,
+        "last_http_status": 200
+      },
+      "recepciones": [
+        {
+          "event_id": "65510d25-cdb4-4614-996e-bcbc245dffc1",
+          "page_id": 29,
+          "received_at": 1796227187.546983,
+          "hmac_valido": true,
+          "http_status": 200
+        }
+      ],
+      "latencia_edicion_a_recepcion_ms": 672.591,
+      "intentos": [],
+      "intentos_conciliados": false
+    },
+    {
+      "indice": 5,
+      "nombre": "EX-B-E1-02 f2388613c35a40759a19b6d7429b095c 05",
+      "page_id": 30,
+      "fase": "activo",
+      "inicio": 1796227187.7754772,
+      "inicio_monotonico": 20813.417910335,
+      "edicion_confirmada": 1796227188.1156366,
+      "confirmacion_monotonica": 20813.758070662,
+      "event_id": "ca929c93-66b9-4b45-8d89-3366c976a6c0",
+      "entrega": {
+        "event_id": "ca929c93-66b9-4b45-8d89-3366c976a6c0",
+        "state": "delivered",
+        "attempts": 1,
+        "last_http_status": 200
+      },
+      "recepciones": [
+        {
+          "event_id": "ca929c93-66b9-4b45-8d89-3366c976a6c0",
+          "page_id": 30,
+          "received_at": 1796227188.3261485,
+          "hmac_valido": true,
+          "http_status": 200
+        }
+      ],
+      "latencia_edicion_a_recepcion_ms": 550.671,
+      "intentos": [],
+      "intentos_conciliados": false
+    },
+    {
+      "indice": 6,
+      "nombre": "EX-B-E1-02 f2388613c35a40759a19b6d7429b095c 06",
+      "page_id": 31,
+      "fase": "activo",
+      "inicio": 1796227188.835223,
+      "inicio_monotonico": 20814.47765624,
+      "edicion_confirmada": 1796227189.0918736,
+      "confirmacion_monotonica": 20814.734307379,
+      "event_id": "fa8686aa-3887-4e70-b73c-a623a6db5a78",
+      "entrega": {
+        "event_id": "fa8686aa-3887-4e70-b73c-a623a6db5a78",
+        "state": "delivered",
+        "attempts": 1,
+        "last_http_status": 200
+      },
+      "recepciones": [
+        {
+          "event_id": "fa8686aa-3887-4e70-b73c-a623a6db5a78",
+          "page_id": 31,
+          "received_at": 1796227189.4164243,
+          "hmac_valido": true,
+          "http_status": 200
+        }
+      ],
+      "latencia_edicion_a_recepcion_ms": 581.201,
+      "intentos": [],
+      "intentos_conciliados": false
+    },
+    {
+      "indice": 7,
+      "nombre": "EX-B-E1-02 f2388613c35a40759a19b6d7429b095c 07",
+      "page_id": 32,
+      "fase": "activo",
+      "inicio": 1796227189.8772178,
+      "inicio_monotonico": 20815.519651181,
+      "edicion_confirmada": 1796227190.1306155,
+      "confirmacion_monotonica": 20815.773048918,
+      "event_id": "c116f198-52c8-4ca0-98c5-ec13cba2ed99",
+      "entrega": {
+        "event_id": "c116f198-52c8-4ca0-98c5-ec13cba2ed99",
+        "state": "delivered",
+        "attempts": 1,
+        "last_http_status": 200
+      },
+      "recepciones": [
+        {
+          "event_id": "c116f198-52c8-4ca0-98c5-ec13cba2ed99",
+          "page_id": 32,
+          "received_at": 1796227190.3091028,
+          "hmac_valido": true,
+          "http_status": 200
+        }
+      ],
+      "latencia_edicion_a_recepcion_ms": 431.885,
+      "intentos": [],
+      "intentos_conciliados": false
+    },
+    {
+      "indice": 8,
+      "nombre": "EX-B-E1-02 f2388613c35a40759a19b6d7429b095c 08",
+      "page_id": 33,
+      "fase": "activo",
+      "inicio": 1796227190.864112,
+      "inicio_monotonico": 20816.506545352,
+      "edicion_confirmada": 1796227191.1264033,
+      "confirmacion_monotonica": 20816.768838089,
+      "event_id": "ee5ebc50-7549-4bb3-b8f3-83c1556702bd",
+      "entrega": {
+        "event_id": "ee5ebc50-7549-4bb3-b8f3-83c1556702bd",
+        "state": "delivered",
+        "attempts": 1,
+        "last_http_status": 200
+      },
+      "recepciones": [
+        {
+          "event_id": "ee5ebc50-7549-4bb3-b8f3-83c1556702bd",
+          "page_id": 33,
+          "received_at": 1796227191.4442322,
+          "hmac_valido": true,
+          "http_status": 200
+        }
+      ],
+      "latencia_edicion_a_recepcion_ms": 580.12,
+      "intentos": [],
+      "intentos_conciliados": false
+    },
+    {
+      "indice": 9,
+      "nombre": "EX-B-E1-02 f2388613c35a40759a19b6d7429b095c 09",
+      "page_id": 34,
+      "fase": "activo",
+      "inicio": 1796227191.9054334,
+      "inicio_monotonico": 20817.547867094,
+      "edicion_confirmada": 1796227192.1697745,
+      "confirmacion_monotonica": 20817.812208888,
+      "event_id": "309b7ec9-7e55-48d4-b25c-e6ea420d0058",
+      "entrega": {
+        "event_id": "309b7ec9-7e55-48d4-b25c-e6ea420d0058",
+        "state": "delivered",
+        "attempts": 1,
+        "last_http_status": 200
+      },
+      "recepciones": [
+        {
+          "event_id": "309b7ec9-7e55-48d4-b25c-e6ea420d0058",
+          "page_id": 34,
+          "received_at": 1796227192.542031,
+          "hmac_valido": true,
+          "http_status": 200
+        }
+      ],
+      "latencia_edicion_a_recepcion_ms": 636.598,
+      "intentos": [],
+      "intentos_conciliados": false
+    },
+    {
+      "indice": 10,
+      "nombre": "EX-B-E1-02 f2388613c35a40759a19b6d7429b095c 10",
+      "page_id": 35,
+      "fase": "activo",
+      "inicio": 1796227192.9930513,
+      "inicio_monotonico": 20818.635485158,
+      "edicion_confirmada": 1796227193.2816937,
+      "confirmacion_monotonica": 20818.924127259,
+      "event_id": "f897bb51-598f-40b6-a0b3-391d2a7e46f4",
+      "entrega": {
+        "event_id": "f897bb51-598f-40b6-a0b3-391d2a7e46f4",
+        "state": "delivered",
+        "attempts": 1,
+        "last_http_status": 200
+      },
+      "recepciones": [
+        {
+          "event_id": "f897bb51-598f-40b6-a0b3-391d2a7e46f4",
+          "page_id": 35,
+          "received_at": 1796227193.6879835,
+          "hmac_valido": true,
+          "http_status": 200
+        }
+      ],
+      "latencia_edicion_a_recepcion_ms": 694.932,
+      "intentos": [],
+      "intentos_conciliados": false
+    },
+    {
+      "indice": 11,
+      "nombre": "EX-B-E1-02 f2388613c35a40759a19b6d7429b095c 11",
+      "page_id": 36,
+      "fase": "corte",
+      "inicio": 1796227249.2521653,
+      "inicio_monotonico": 20874.894599048,
+      "edicion_confirmada": 1796227249.9184396,
+      "confirmacion_monotonica": 20875.560873325,
+      "event_id": "13ea51d2-19d3-4db4-9c17-c89a506cb9c8",
+      "confirmada_durante_corte": true,
+      "entrega": {
+        "event_id": "13ea51d2-19d3-4db4-9c17-c89a506cb9c8",
+        "state": "delivered",
+        "attempts": 4,
+        "last_http_status": 200
+      },
+      "recepciones": [
+        {
+          "event_id": "13ea51d2-19d3-4db4-9c17-c89a506cb9c8",
+          "page_id": 36,
+          "received_at": 1796227258.0161123,
+          "hmac_valido": true,
+          "http_status": 200
+        }
+      ],
+      "latencia_edicion_a_recepcion_ms": 8763.947,
+      "intentos": [],
+      "intentos_conciliados": false,
+      "intentos_fallidos_durante_corte": [],
+      "entregada_tras_corte": true,
+      "recuperacion_con_reintento": false
+    },
+    {
+      "indice": 12,
+      "nombre": "EX-B-E1-02 f2388613c35a40759a19b6d7429b095c 12",
+      "page_id": 37,
+      "fase": "corte",
+      "inicio": 1796227249.2525613,
+      "inicio_monotonico": 20874.894994422,
+      "edicion_confirmada": 1796227249.7876327,
+      "confirmacion_monotonica": 20875.430066451,
+      "event_id": "e37eef1f-605a-40e1-871c-3f21839fe126",
+      "confirmada_durante_corte": true,
+      "entrega": {
+        "event_id": "e37eef1f-605a-40e1-871c-3f21839fe126",
+        "state": "delivered",
+        "attempts": 4,
+        "last_http_status": 200
+      },
+      "recepciones": [
+        {
+          "event_id": "e37eef1f-605a-40e1-871c-3f21839fe126",
+          "page_id": 37,
+          "received_at": 1796227257.8030539,
+          "hmac_valido": true,
+          "http_status": 200
+        }
+      ],
+      "latencia_edicion_a_recepcion_ms": 8550.493,
+      "intentos": [],
+      "intentos_conciliados": false,
+      "intentos_fallidos_durante_corte": [],
+      "entregada_tras_corte": true,
+      "recuperacion_con_reintento": false
+    },
+    {
+      "indice": 13,
+      "nombre": "EX-B-E1-02 f2388613c35a40759a19b6d7429b095c 13",
+      "page_id": 38,
+      "fase": "corte",
+      "inicio": 1796227249.2529385,
+      "inicio_monotonico": 20874.895371442,
+      "edicion_confirmada": 1796227249.6278403,
+      "confirmacion_monotonica": 20875.27027477,
+      "event_id": "0fe2dea0-f22d-400e-871c-e289602a1f2f",
+      "confirmada_durante_corte": true,
+      "entrega": {
+        "event_id": "0fe2dea0-f22d-400e-871c-e289602a1f2f",
+        "state": "delivered",
+        "attempts": 4,
+        "last_http_status": 200
+      },
+      "recepciones": [
+        {
+          "event_id": "0fe2dea0-f22d-400e-871c-e289602a1f2f",
+          "page_id": 38,
+          "received_at": 1796227257.695679,
+          "hmac_valido": true,
+          "http_status": 200
+        }
+      ],
+      "latencia_edicion_a_recepcion_ms": 8442.74,
+      "intentos": [],
+      "intentos_conciliados": false,
+      "intentos_fallidos_durante_corte": [],
+      "entregada_tras_corte": true,
+      "recuperacion_con_reintento": false
+    },
+    {
+      "indice": 14,
+      "nombre": "EX-B-E1-02 f2388613c35a40759a19b6d7429b095c 14",
+      "page_id": 39,
+      "fase": "corte",
+      "inicio": 1796227249.2539477,
+      "inicio_monotonico": 20874.896381895,
+      "edicion_confirmada": 1796227250.0010457,
+      "confirmacion_monotonica": 20875.643480065,
+      "event_id": "2b72f847-9c26-4ab5-9dcc-2ebb5cf3f5f0",
+      "confirmada_durante_corte": true,
+      "entrega": {
+        "event_id": "2b72f847-9c26-4ab5-9dcc-2ebb5cf3f5f0",
+        "state": "delivered",
+        "attempts": 4,
+        "last_http_status": 200
+      },
+      "recepciones": [
+        {
+          "event_id": "2b72f847-9c26-4ab5-9dcc-2ebb5cf3f5f0",
+          "page_id": 39,
+          "received_at": 1796227258.1239822,
+          "hmac_valido": true,
+          "http_status": 200
+        }
+      ],
+      "latencia_edicion_a_recepcion_ms": 8870.034,
+      "intentos": [],
+      "intentos_conciliados": false,
+      "intentos_fallidos_durante_corte": [],
+      "entregada_tras_corte": true,
+      "recuperacion_con_reintento": false
+    },
+    {
+      "indice": 15,
+      "nombre": "EX-B-E1-02 f2388613c35a40759a19b6d7429b095c 15",
+      "page_id": 40,
+      "fase": "corte",
+      "inicio": 1796227249.2551074,
+      "inicio_monotonico": 20874.897540291,
+      "edicion_confirmada": 1796227249.560668,
+      "confirmacion_monotonica": 20875.20310145,
+      "event_id": "eac1b841-470a-4358-b2b0-3b4f06b92916",
+      "confirmada_durante_corte": true,
+      "entrega": {
+        "event_id": "eac1b841-470a-4358-b2b0-3b4f06b92916",
+        "state": "delivered",
+        "attempts": 4,
+        "last_http_status": 200
+      },
+      "recepciones": [
+        {
+          "event_id": "eac1b841-470a-4358-b2b0-3b4f06b92916",
+          "page_id": 40,
+          "received_at": 1796227257.30524,
+          "hmac_valido": true,
+          "http_status": 200
+        }
+      ],
+      "latencia_edicion_a_recepcion_ms": 8050.133,
+      "intentos": [],
+      "intentos_conciliados": false,
+      "intentos_fallidos_durante_corte": [],
+      "entregada_tras_corte": true,
+      "recuperacion_con_reintento": false
+    }
+  ],
+  "limpieza": {
+    "suscripcion_desactivada": true,
+    "contenedor_eliminado": true,
+    "cliente_receptor_finalizado": true
+  },
+  "imagen_id": "sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3",
+  "subscription_id": "7e269121-0367-4be5-9dbc-d84ace7e9377",
+  "receptor_detenido": 1796227195.25128,
+  "receptor_reinicio_solicitado": 1796227255.2514632,
+  "interrupcion_segundos": 60.422,
+  "receptor_restaurado": 1796227255.6728613,
+  "resumen": {
+    "paginas_creadas": 15,
+    "ediciones_confirmadas": 15,
+    "entregadas_con_hmac": 15,
+    "fallidas": 0,
+    "intentos_observados": 0,
+    "recuperadas_con_reintento": 0
+  }
+}
