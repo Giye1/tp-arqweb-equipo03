@@ -151,7 +151,7 @@ def run(args):
         report["subscription_id"] = created["id"]
         subscription_path = SUBSCRIPTIONS + "/" + created["id"]
         start_receiver()
-        wait_for(receiver_health, 5)
+        wait_for(receiver_health, 30)
         for index in range(1, 11):
             record = edit(index, "receptor_activo")
             received = wait_for(lambda: next((entry for entry in json_lines(receiver_file)
@@ -174,7 +174,7 @@ def run(args):
         for index in range(11, 16):
             edit(index, "receptor_detenido", outage_deadline)
         timer.join()
-        wait_for(receiver_health, 5)
+        wait_for(receiver_health, 30)
         report["receptor_restaurado"] = time.time()
         report["interrupcion_segundos"] = round(report["receptor_restaurado"] - report["receptor_detenido"], 3)
         for record in report["ediciones"][10:]:

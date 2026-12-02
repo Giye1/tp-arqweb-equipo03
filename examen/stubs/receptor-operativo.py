@@ -1,4 +1,5 @@
 """Evidence receiver. Receives its subscription secret through stdin."""
+from socketserver import TCPServer
 import hashlib
 import hmac
 import json
@@ -8,6 +9,12 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 secret = sys.stdin.buffer.readline().rstrip(b"\n")
+
+
+class EvidenceServer(ThreadingHTTPServer):
+    def server_bind(self):
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
 
 
 class Receiver(BaseHTTPRequestHandler):
@@ -58,4 +65,4 @@ class Receiver(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     if not secret:
         raise SystemExit("El receptor requiere un secreto por stdin")
-    ThreadingHTTPServer((sys.argv[1], int(sys.argv[2])), Receiver).serve_forever()
+    EvidenceServer((sys.argv[1], int(sys.argv[2])), Receiver).serve_forever()
