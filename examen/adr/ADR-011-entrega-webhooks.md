@@ -46,6 +46,23 @@ outbox hasta recibir el `PubAck` de `CNA_DLQ`. Usa el ID de entrega como
 entre el PubAck y el commit puede causar una publicación repetida fuera
 de esa ventana.
 
+## Alternativas y compromiso elegido
+
+- **Como máximo una vez.** Se descartó realizar un único envío y dar por
+  consumida la oportunidad antes del POST. Evitaría reenvíos del emisor,
+  pero una caída previa al POST o un error transitorio podría perder
+  la entrega sin posibilidad de recuperación.
+- **Al menos una vez.** Se descartó reintentar hasta obtener confirmación
+  sin límite de intentos. Mantendría la entrega recuperable mientras el
+  receptor pudiera volver a estar disponible, a costa de duplicados y
+  de retener trabajo indefinidamente para destinos con fallas prolongadas.
+
+El servicio combina reintentos acotados y DLQ con una entrega persistida
+por evento y suscripción. Puede recuperarse de fallas transitorias
+dentro del presupuesto y conserva registro de los fallos terminales.
+El receptor asume la deduplicación del efecto cuando el resultado
+de un POST es incierto.
+
 ## Límite de exactamente una vez
 
 Si el receptor acepta el POST y el proceso cae antes de registrar

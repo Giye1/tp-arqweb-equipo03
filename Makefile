@@ -3,7 +3,9 @@ EXAMEN_VENV ?= .venv-examen
 EXAMEN_PYTHON = $(abspath $(EXAMEN_VENV))/bin/python
 EXAMEN_DEPS = $(EXAMEN_VENV)/.examen-deps
 
-.PHONY: examen-test examen-e2e
+.PHONY: examen-deps examen-test examen-e2e
+
+examen-deps: $(EXAMEN_DEPS)
 
 $(EXAMEN_DEPS): cna/services/requirements.lock cna/services/notify-requirements.in cna/services/export-requirements.lock cna/services/media-requirements.lock
 	$(PYTHON) -m venv --without-pip "$(EXAMEN_VENV)"
@@ -18,12 +20,13 @@ $(EXAMEN_DEPS): cna/services/requirements.lock cna/services/notify-requirements.
 
 examen-test:
 	mkdir -p resultados
-	python3 examen/junit.py --clear resultados/unit.xml resultados/verificacion.json
-	$(MAKE) $(EXAMEN_DEPS)
+	$(PYTHON) -B examen/junit.py --clear resultados/unit.xml resultados/verificacion.json
+	@test -f "$(EXAMEN_DEPS)" && test -x "$(EXAMEN_PYTHON)" || { printf '%s\n' 'Ejecuta make examen-deps para preparar el entorno.' >&2; exit 1; }
+	"$(EXAMEN_PYTHON)" -B -m unittest discover -s examen -p test_verificar.py
 	cd cna/services && $(EXAMEN_PYTHON) -B ../../examen/junit.py ../../resultados/unit.xml discover tests
 
 examen-e2e:
 	mkdir -p resultados
 	python3 examen/junit.py --clear resultados/gateway.xml resultados/deliveries.xml resultados/verificacion.json
-	$(MAKE) $(EXAMEN_DEPS)
+	@test -f "$(EXAMEN_DEPS)" && test -x "$(EXAMEN_PYTHON)" || { printf '%s\n' 'Ejecuta make examen-deps para preparar el entorno.' >&2; exit 1; }
 	NOTIFY_TEST_PYTHON="$(EXAMEN_PYTHON)" NOTIFY_RESULTS_DIR="$(CURDIR)/resultados" bash examen/test-deliveries-compose.sh

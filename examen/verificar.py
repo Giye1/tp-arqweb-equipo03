@@ -27,7 +27,10 @@ def inspect_report(path):
             else:
                 state = "aprobado"
             result["casos"][case_id] = state
-        if int(root.attrib["tests"]) != len(result["casos"]):
+        counts = {"tests": len(result["casos"])}
+        for count, tag in (("failures", "failure"), ("errors", "error"), ("skipped", "skipped")):
+            counts[count] = len(root.findall(f"testcase/{tag}"))
+        if any(int(root.attrib[key]) != count for key, count in counts.items()):
             raise ValueError("Recuento inconsistente")
     except (ET.ParseError, ValueError, KeyError):
         return result | {"estado": "invalido", "casos": {}}
@@ -68,14 +71,29 @@ def main(directory):
             suite, case_id = cases[key]
             report = reports[suite]
             state = report["casos"].get(case_id, "no_ejecutado")
+            if report["estado"] == "invalido":
+                state = "invalido"
             evidence.append({"archivo": report["archivo"], "caso": case_id, "estado": state})
         states = {entry["estado"] for entry in evidence}
-        state = ("fallido" if "fallido" in states else "omitido" if "omitido" in states
+        state = ("invalido" if "invalido" in states else "fallido" if "fallido" in states
+                 else "omitido" if "omitido" in states
                  else "no_ejecutado" if "no_ejecutado" in states else "aprobado")
         verification[requirement] = {"estado": state, "evidencias": evidence}
+    requirements = [
+        {
+            "id": requirement,
+            "resultado": "pasa" if entry["estado"] == "aprobado" else "falla",
+            "detalle": "; ".join(
+                f"{item['archivo']} / {item['caso']} ({item['estado']})"
+                for item in entry["evidencias"]
+            ),
+        }
+        for requirement, entry in verification.items()
+        if requirement.startswith("R")
+    ]
     passed = all(entry["estado"] == "aprobado" for entry in [*reports.values(), *verification.values()])
     output = {"resultado": "aprobado" if passed else "incompleto_o_fallido",
-              "informes": reports, "verificaciones": verification}
+              "requisitos": requirements, "informes": reports, "verificaciones": verification}
     directory.mkdir(parents=True, exist_ok=True)
     (directory / "verificacion.json").write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
     return 0 if passed else 1

@@ -33,4 +33,4 @@ signature = "sha256=" + hex(HMAC_SHA256(
 - T4 reinicia el servicio con un reintento pendiente y comprueba recuperación
   y ausencia de duplicados registrados como exitosos en ese escenario.
   Para la ventana entre aceptación HTTP y persistencia de `delivered`,
-  véase el [límite distribuido en ADR-011](../adr/ADR-011.md#límite-de-exactamente-una-vez).
+  véase el [límite distribuido en ADR-011](../adr/ADR-011-entrega-webhooks.md#límite-de-exactamente-una-vez).

@@ -7,7 +7,7 @@ y preparar y ejecutar pruebas de la Fase 1.
 El usuario aprobó el diagnóstico inicial y proporcionó los requisitos
 oficiales que fijan las rutas, la firma HTTP, el límite de intentos y las
 pruebas de aceptación. Las decisiones de implementación y sus motivos se
-registran en [ADR-011](adr/ADR-011.md). Las pruebas T1–T4 son los criterios de aceptación de la Fase 2.
+registran en [ADR-011](adr/ADR-011-entrega-webhooks.md). Las pruebas T1–T4 son los criterios de aceptación de la Fase 2.
 
 ## Fase 2
 

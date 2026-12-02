@@ -1,11 +1,17 @@
 # Arquitectura Web 2026 · Variante B
 
+- Estudiante: Guillermo Tobias Gonzalez Gimenez
+- Equipo de origen: 03
+- Variante B: Webhooks Salientes Firmados (notify-svc)
+- Commit base: `3d9aefbcc65c2a7bad04dfdaf4213e03469b6b6c`
+- Rama de entrega: `Primer-Final-CNA`
+
 `notify-svc` administra suscripciones, consume eventos de página de
 BookStack desde JetStream y envía webhooks firmados. PostgreSQL conserva
 entregas, intentos, reintentos pendientes y el outbox para DLQ.
 
 - [Contrato OpenAPI](contratos/notify-svc.openapi.yaml)
-- [ADR-011 · Persistencia y entrega de webhooks](adr/ADR-011.md)
+- [ADR-011 · Persistencia y entrega de webhooks](adr/ADR-011-entrega-webhooks.md)
 - [Formato y secuencia del webhook saliente](contratos/WEBHOOK.md)
 - [Registro de uso de IA](USO-IA.md)
 
@@ -65,13 +71,16 @@ T4 y E1 acreditan lo observado en sus respectivos escenarios.
 En un runner Linux con Python 3.13, Make y Docker Compose:
 
 ```bash
+make examen-deps
 make examen-test
 make examen-e2e
 bash examen/verificar.sh
 ```
 
-Make instala automáticamente las dependencias en un entorno virtual
-ignorado por Git. E2E levanta un proyecto Compose de nombre aleatorio,
+`make examen-deps` prepara el entorno virtual ignorado por Git y requiere
+acceso a los repositorios de dependencias. Con el entorno preparado,
+`make examen-test` ejecuta las pruebas del verificador y la regresión sin acceso a
+red externa. E2E levanta un proyecto Compose de nombre aleatorio,
 genera valores de prueba, usa puertos de loopback asignados por Docker
 y elimina solamente los recursos de ese proyecto al terminar. Ante un
 fallo guarda los logs y el estado de la red en `resultados/diagnosticos/`
@@ -82,13 +91,13 @@ terminal. Solo los comandos de Docker se elevan:
 
 ```bash
 sudo -v
-make examen-test
 NOTIFY_DOCKER_SUDO=1 make examen-e2e
 bash examen/verificar.sh
 ```
 
-El verificador genera `resultados/verificacion.json` con el vínculo entre
-R1–R5, T1–T4 y los casos JUnit. Los informes faltantes y las pruebas
+El verificador genera `resultados/verificacion.json` con la lista
+`requisitos` para R1–R5 y el detalle de las comprobaciones de R1–R5
+y T1–T4 por caso JUnit. Los informes faltantes y las pruebas
 omitidas impiden aprobar la verificación. GitHub Actions publica el
 artefacto `resultados-examen` con los JUnit, la verificación y los
 diagnósticos disponibles. El workflow se activa por push o PR hacia
@@ -97,7 +106,7 @@ diagnósticos disponibles. El workflow se activa por push o PR hacia
 - [Captura de evidencias operativas](evidencias/README.md)
 - [Preparación del despliegue Swarm](../cna/deploy/notify/README.md)
 
-## Resultados de aceptación · 2 de diciembre de 2026
+## Resultados de aceptación de `8da86dc` · 2 de diciembre de 2026
 
 | Suite | Entorno del informe | Aprobadas |
 |---|---|---:|
@@ -115,7 +124,8 @@ el valor del verificador. Los archivos de evidencia local están en
 La salida de consola reportada por el operador registró una diferencia
 de **0,173 s** entre las recepciones de T3. El JUnit confirma la aprobación
 del caso y guarda su duración total. La medición puntual se emite por
-consola. La ejecución de GitHub Actions queda pendiente.
+consola. GitHub Actions aprobó las 110 pruebas de la versión
+`8da86dc`, etiquetada como `examen-final`.
 
 ## Evidencia operativa E1 · 2 de diciembre de 2026
 
